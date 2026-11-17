@@ -7,7 +7,9 @@ import {
   Bot,
   BrainCircuit,
   BriefcaseBusiness,
+  Check,
   Code2,
+  Copy,
   Database,
   Download,
   ExternalLink,
@@ -43,10 +45,26 @@ import {
 } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { AIAssistant } from "@/components/AIAssistant";
 import { CommandPalette } from "@/components/CommandPalette";
+import { RecruiterDock } from "@/components/RecruiterDock";
 import { SignalProgress, SignalToken } from "@/components/SignalHunt";
+import {
+  AuroraBackground,
+  ChapterDivider,
+  Counter,
+  CursorGlow,
+  Magnetic,
+  Marquee,
+  OrbitRing,
+  RevealText,
+  ScrollCue,
+  ShineOverlay,
+  Typewriter,
+} from "@/components/VisualEffects";
 import { useSignalHunt } from "@/hooks/use-signal-hunt";
+import { trackShine } from "@/lib/track-shine";
 import {
   certificates,
   education,
@@ -123,6 +141,22 @@ const profileCard = `{
   "available_for": "great ideas"
 }`;
 
+const tickerItems = [
+  ...profile.focus,
+  "Spring Boot",
+  "React",
+  "RAG / LLMs",
+  "Cloud",
+  "Fintech",
+  "Clean UX",
+];
+
+const heroStats = [
+  { to: projects.length, label: "Projects", suffix: "+" },
+  { to: new Set(skillGroups.flatMap((group) => group.items)).size, label: "Technologies" },
+  { to: certificates.length, label: "Certificates", suffix: "+" },
+];
+
 function Portfolio() {
   const [filter, setFilter] = useState("All");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -134,6 +168,7 @@ function Portfolio() {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [assistantPrompt, setAssistantPrompt] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
   const playerRef = useRef<HTMLIFrameElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -186,6 +221,29 @@ function Portfolio() {
     if (prompt) setAssistantPrompt(prompt);
     setAssistantOpen(true);
   };
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setEmailCopied(true);
+      toast.success("E-mail copié", { description: profile.email });
+      window.setTimeout(() => setEmailCopied(false), 1800);
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = profile.email;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (copied) {
+        setEmailCopied(true);
+        toast.success("E-mail copié", { description: profile.email });
+      } else {
+        toast.error("Copie impossible", { description: profile.email });
+      }
+    }
+  };
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
@@ -195,11 +253,8 @@ function Portfolio() {
         style={{ scaleX: scrollYProgress }}
         className="fixed inset-x-0 top-0 z-[85] h-0.5 origin-left bg-gradient-to-r from-primary via-primary-bright to-gold"
       />
-      <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="animate-blob absolute -left-40 top-24 size-[34rem] rounded-full bg-secondary/20 blur-[120px]" />
-        <div className="animate-blob absolute -right-32 top-[28rem] size-[32rem] rounded-full bg-primary/15 blur-[120px] [animation-delay:-8s]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--foreground)_12%,transparent)_1px,transparent_1px)] bg-[size:44px_44px] opacity-20" />
-      </div>
+      <AuroraBackground />
+      <CursorGlow />
 
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/75 backdrop-blur-xl">
         <nav
@@ -217,7 +272,7 @@ function Portfolio() {
               Ghada <span className="text-primary-bright">Bannouri</span>
             </span>
           </a>
-          <div className="hidden items-center gap-1 lg:flex">
+          <div className="hidden items-center gap-1 xl:flex">
             <button
               onClick={() => setPaletteOpen(true)}
               className="mr-2 flex items-center gap-1.5 rounded-full border border-border px-2 py-1 text-[10px] text-muted-foreground hover:border-primary hover:text-foreground"
@@ -225,7 +280,7 @@ function Portfolio() {
             >
               <span className="rounded border border-border px-1">⌘</span>K
             </button>
-            <span className="mr-2 hidden xl:inline-flex">
+            <span className="mr-2 hidden 2xl:inline-flex">
               <SignalProgress
                 count={hunt.count}
                 total={hunt.total}
@@ -258,7 +313,7 @@ function Portfolio() {
           <Button
             variant="icon"
             size="icon"
-            className="lg:hidden"
+            className="xl:hidden"
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
           >
@@ -270,7 +325,7 @@ function Portfolio() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="fixed inset-0 z-[70] bg-background/75 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-[70] bg-background/75 backdrop-blur-sm xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -331,9 +386,19 @@ function Portfolio() {
 
       <section
         id="home"
+        aria-labelledby="home-title"
         className="relative z-10 mx-auto grid min-h-[94vh] max-w-7xl items-center gap-8 px-5 pb-12 pt-28 lg:grid-cols-[1.05fr_.95fr] lg:px-8"
       >
-        <div>
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <img
+            src={profile.banner}
+            alt=""
+            className="animate-hero-pan absolute inset-0 h-full w-full object-cover object-center opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-background/60" />
+        </div>
+        <div className="relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -341,7 +406,10 @@ function Portfolio() {
           >
             <Radio className="size-3.5" /> Dossier {profile.caseNumber} · Portfolio 2026
           </motion.div>
-          <h1 className="font-display text-5xl font-bold leading-[.95] sm:text-7xl lg:text-[5.5rem]">
+          <h1
+            id="home-title"
+            className="font-display text-5xl font-bold leading-[.95] sm:text-7xl lg:text-[5.5rem]"
+          >
             Ghada <span className="text-gradient animate-shine">Bannouri</span>
           </h1>
           <motion.p
@@ -371,16 +439,24 @@ function Portfolio() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <a href="#projects">
-                <Rocket className="size-4" /> Explore my work <ArrowRight className="size-4" />
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" onClick={() => askNova()}>
-              <Sparkles className="size-4" /> Ask Nova (AI)
-            </Button>
+            <Magnetic>
+              <Button asChild size="lg">
+                <a href="#projects">
+                  <Rocket className="size-4" /> Explore my work <ArrowRight className="size-4" />
+                </a>
+              </Button>
+            </Magnetic>
+            <Magnetic strength={0.18}>
+              <Button size="lg" variant="outline" onClick={() => askNova()}>
+                <Sparkles className="size-4" /> Ask Nova (AI)
+              </Button>
+            </Magnetic>
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-4 text-[10px] text-muted-foreground">
+            <span className="flex items-center gap-1.5 font-semibold text-emerald-300">
+              <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" /> Open to
+              opportunities
+            </span>
             <span className="flex items-center gap-1.5">
               <span className="rounded border border-border px-1.5 py-0.5 font-mono">⌘ K</span>{" "}
               quick navigation
@@ -395,10 +471,17 @@ function Portfolio() {
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
-          className="relative mx-auto w-full max-w-[35rem] self-end"
+          className="relative z-10 mx-auto w-full max-w-[35rem] self-end"
         >
           <div className="absolute inset-[12%] rounded-full bg-primary/35 blur-[80px]" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[35%_35%_10%_10%] border border-primary/50 bg-surface-strong shadow-neon">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[112%] -translate-x-1/2 -translate-y-1/2"
+          >
+            <OrbitRing className="inset-0 animate-spin-slow" />
+            <OrbitRing className="inset-[13%] animate-spin-slow-reverse" />
+          </div>
+          <div className="relative aspect-[6/5] overflow-hidden rounded-[28%_28%_10%_10%] border border-primary/50 bg-surface-strong shadow-neon">
             {portraitFailed ? (
               <div className="grid h-full w-full place-items-center bg-gradient-to-br from-accent via-secondary to-primary font-display text-8xl font-bold text-primary-foreground">
                 {profile.initials}
@@ -408,11 +491,12 @@ function Portfolio() {
                 src={profile.portrait}
                 alt="Ghada Bannouri, étudiante en génie logiciel"
                 onError={() => setPortraitFailed(true)}
-                className="h-full w-full object-cover object-[63%_center]"
-                width="805"
-                height="705"
+                className="h-full w-full object-cover object-center"
+                width="1200"
+                height="997"
               />
             )}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/35 via-transparent to-transparent" />
           </div>
           <div className="font-hand absolute -left-3 top-10 rotate-[-8deg] text-3xl text-primary-bright sm:-left-12">
             Dream.
@@ -443,11 +527,20 @@ function Portfolio() {
               <span className="ml-2 font-mono">ghada.profile.json</span>
             </div>
             <pre className="overflow-x-auto px-3 py-3 text-[10px] leading-5 text-primary-bright/90">
-              {profileCard}
+              <Typewriter text={profileCard} />
             </pre>
           </motion.div>
         </motion.div>
+        <ScrollCue />
       </section>
+
+      <Marquee items={tickerItems} />
+      <ChapterDivider
+        number="01"
+        title="Dossier opened"
+        note="About · Skills · Experience"
+        stamp="CLASSIFIED"
+      />
 
       <Section
         id="about"
@@ -495,6 +588,11 @@ function Portfolio() {
                   </motion.div>
                 );
               })}
+            </div>
+            <div className="mt-6 grid grid-cols-3 gap-3 rounded-xl border border-border/60 bg-accent/20 p-4">
+              {heroStats.map((stat) => (
+                <Counter key={stat.label} {...stat} />
+              ))}
             </div>
           </div>
           <div className="relative space-y-7 border-l border-primary/40 pl-7">
@@ -553,7 +651,7 @@ function Portfolio() {
                     transition={{ delay: index * 0.04 }}
                     className="flex items-center gap-2 rounded-full border border-border bg-accent/60 px-3 py-1.5 text-[11px] font-semibold"
                   >
-                    <span className="text-base text-primary-bright">
+                    <span aria-hidden className="text-base text-primary-bright">
                       {skillIcons[skill] ?? <Sparkles />}
                     </span>
                     {skill}
@@ -567,6 +665,13 @@ function Portfolio() {
           Code. Innovate. Impact ♡
         </p>
       </Section>
+
+      <ChapterDivider
+        number="02"
+        title="Track record"
+        note="Experience · Education"
+        stamp="REVIEWED"
+      />
 
       <Section
         id="experience"
@@ -612,6 +717,13 @@ function Portfolio() {
           </motion.article>
         </div>
       </Section>
+
+      <ChapterDivider
+        number="03"
+        title="Evidence locker"
+        note="Selected work · Case studies"
+        stamp="VERIFIED"
+      />
 
       <Section
         id="projects"
@@ -667,33 +779,39 @@ function Portfolio() {
               {...reveal}
               transition={{ delay: index * 0.08 }}
               whileHover={{ y: -6 }}
-              className="glass-panel min-w-[78vw] snap-center rounded-lg p-5 hover:border-gold md:min-w-0"
+              onMouseMove={trackShine}
+              className="glass-panel relative min-w-[78vw] snap-center rounded-lg p-5 hover:border-gold md:min-w-0"
             >
-              <div className="mb-8 flex items-start justify-between">
-                <span className="grid size-14 place-items-center rounded-lg border border-gold/50 bg-gold/10 font-display text-sm font-bold text-gold">
-                  {cert.mark}
-                </span>
-                <Award className="text-gold" />
+              <ShineOverlay />
+              <div className="relative z-10">
+                <div className="mb-8 flex items-start justify-between">
+                  <span className="grid size-14 place-items-center rounded-lg border border-gold/50 bg-gold/10 font-display text-sm font-bold text-gold">
+                    {cert.mark}
+                  </span>
+                  <Award className="text-gold" />
+                </div>
+                <h3 className="font-display text-lg font-bold">{cert.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {cert.issuer} · {cert.year}
+                </p>
+                {hasRealLink(cert.link) ? (
+                  <Button asChild variant="outline" size="sm" className="mt-5">
+                    <a href={cert.link} target="_blank" rel="noreferrer">
+                      View Certificate <ExternalLink className="size-3.5" />
+                    </a>
+                  </Button>
+                ) : (
+                  <Button asChild variant="outline" size="sm" className="mt-5">
+                    <a href="#contact">Available on request</a>
+                  </Button>
+                )}
               </div>
-              <h3 className="font-display text-lg font-bold">{cert.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {cert.issuer} · {cert.year}
-              </p>
-              {hasRealLink(cert.link) ? (
-                <Button asChild variant="outline" size="sm" className="mt-5">
-                  <a href={cert.link} target="_blank" rel="noreferrer">
-                    View Certificate <ExternalLink className="size-3.5" />
-                  </a>
-                </Button>
-              ) : (
-                <Button asChild variant="outline" size="sm" className="mt-5">
-                  <a href="#contact">Available on request</a>
-                </Button>
-              )}
             </motion.article>
           ))}
         </div>
       </Section>
+
+      <ChapterDivider number="04" title="Interview room" note="Nova · Demo" stamp="LIVE" />
 
       <Section
         id="assistant"
@@ -782,7 +900,7 @@ function Portfolio() {
           <button
             onClick={() => setVideoOpen(true)}
             className="group relative aspect-video overflow-hidden text-left"
-            aria-label="Play portfolio demo"
+            aria-label="Play portfolio demo — 03:45"
           >
             <img
               src={projects[0]!.image}
@@ -823,7 +941,11 @@ function Portfolio() {
         </div>
       </Section>
 
-      <section id="contact" className="relative z-10 mx-auto max-w-7xl px-5 pb-10 pt-10 lg:px-8">
+      <section
+        id="contact"
+        aria-labelledby="contact-title"
+        className="relative z-10 mx-auto max-w-7xl scroll-mt-24 px-5 pb-10 pt-10 lg:px-8"
+      >
         <SignalToken
           id="contact"
           found={hunt.found.includes("contact")}
@@ -838,16 +960,32 @@ function Portfolio() {
             <p className="text-xs font-bold uppercase tracking-[.16em] text-primary-bright">
               Have a project in mind?
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold">Let&apos;s Work Together</h2>
+            <h2 id="contact-title" className="mt-2 font-display text-3xl font-bold">
+              Let&apos;s Work Together
+            </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               A question, an opportunity or just hello — I&apos;d love to hear from you.
             </p>
           </div>
-          <Button asChild size="lg">
-            <a href={`mailto:${profile.email}`}>
-              <Send className="size-4" /> Send Message
-            </a>
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Magnetic>
+              <Button asChild size="lg">
+                <a href={`mailto:${profile.email}`}>
+                  <Send className="size-4" /> Send Message
+                </a>
+              </Button>
+            </Magnetic>
+            <Magnetic strength={0.18}>
+              <Button variant="outline" size="lg" onClick={copyEmail}>
+                {emailCopied ? (
+                  <Check className="size-4 text-emerald-400" />
+                ) : (
+                  <Copy className="size-4" />
+                )}
+                {emailCopied ? "Copié !" : "Copy email"}
+              </Button>
+            </Magnetic>
+          </div>
           <div className="flex gap-2">
             <Social href={profile.github} label="GitHub">
               <Github />
@@ -867,6 +1005,16 @@ function Portfolio() {
           <span>Code · Learn · Build · Grow ♡</span>
         </div>
       </section>
+
+      <RecruiterDock
+        cv={profile.cv}
+        email={profile.email}
+        linkedin={profile.linkedin}
+        copied={emailCopied}
+        suppressed={assistantOpen || videoOpen || menuOpen || paletteOpen}
+        onCopyEmail={copyEmail}
+        onAsk={() => askNova()}
+      />
 
       <div className="group fixed bottom-5 left-5 z-[60] flex items-center gap-2">
         <div className="glass-panel pointer-events-none w-0 overflow-hidden rounded-full opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:w-28 group-hover:px-3 group-hover:opacity-100">
@@ -984,17 +1132,23 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="relative z-10 scroll-mt-20 py-16 md:py-20">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="relative z-10 scroll-mt-24 py-16 md:py-20"
+    >
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <motion.div {...reveal} className="mb-8 flex items-start gap-4">
           <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-primary/50 bg-accent text-primary-bright">
             {icon}
           </span>
-          <div>
+          <div className="min-w-0">
             <p className="mb-1 font-mono text-[10px] uppercase tracking-[.2em] text-gold">
               {number} / 07
             </p>
-            <h2 className="font-display text-3xl font-bold sm:text-4xl">{title}</h2>
+            <h2 id={`${id}-title`} className="font-display text-3xl font-bold sm:text-4xl">
+              <RevealText text={title} />
+            </h2>
             <p className="mt-1 text-sm text-muted-foreground">{eyebrow}</p>
           </div>
         </motion.div>
@@ -1012,6 +1166,7 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
       x: ((event.clientY - box.top) / box.height - 0.5) * -4,
       y: ((event.clientX - box.left) / box.width - 0.5) * 4,
     });
+    trackShine(event);
   };
   return (
     <motion.article
@@ -1020,9 +1175,10 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
       onMouseMove={move}
       onMouseLeave={() => setTilt({ x: 0, y: 0 })}
       animate={{ rotateX: tilt.x, rotateY: tilt.y }}
-      className="glass-panel group overflow-hidden rounded-lg [transform-style:preserve-3d] hover:border-primary hover:shadow-neon"
+      className="glass-panel group relative overflow-hidden rounded-lg [transform-style:preserve-3d] hover:border-primary hover:shadow-neon"
     >
-      <div className="relative aspect-[16/9] overflow-hidden">
+      <ShineOverlay />
+      <div className="relative z-10 aspect-[16/9] overflow-hidden">
         <img
           src={project.image}
           alt={`Aperçu du projet ${project.title}`}
@@ -1039,7 +1195,7 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
         </span>
         <ExternalLink className="absolute bottom-3 right-4 opacity-0 transition-opacity group-hover:opacity-100" />
       </div>
-      <div className="p-5">
+      <div className="relative z-10 p-5">
         <h3 className="font-display text-xl font-bold">{project.title}</h3>
         <p className="mt-2 min-h-12 text-sm leading-6 text-muted-foreground">
           {project.description}

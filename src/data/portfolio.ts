@@ -2,7 +2,8 @@ import smartStudy from "@/assets/project-smartstudy.webp";
 import medical from "@/assets/project-medical.webp";
 import commerce from "@/assets/project-commerce.webp";
 import agent from "@/assets/project-agent.webp";
-import portraitAsset from "@/assets/ghada-portrait.webp.asset.json";
+import portrait from "@/assets/ghada-portrait.webp";
+import banner from "@/assets/ghada-banner.webp";
 
 /**
  * Single source of truth for the portfolio.
@@ -23,7 +24,8 @@ export const profile = {
   github: "https://github.com/ghadabannourii",
   linkedin: "https://www.linkedin.com",
   cv: "/ghada-bannouri-cv.pdf",
-  portrait: portraitAsset.url,
+  portrait,
+  banner,
   focus: ["Web Development", "AI & Machine Learning", "LLM & RAG", "Tool Calling"],
   traits: ["Problem Solver", "Fast Learner", "Team Player", "Dream Big"],
   caseNumber: "GB-2026",
