@@ -479,7 +479,7 @@ function Portfolio() {
                     id="case-map-title"
                     className="mt-3 font-editorial text-4xl leading-none sm:text-5xl"
                   >
-                    The case <span className="text-gradient animate-shine italic">map.</span>
+                    The case <span className="text-gradient animate-shine">map.</span>
                   </h2>
                   <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
                     Five signals are hidden across the dossier. Follow the files, collect the clues,
@@ -597,10 +597,10 @@ function Portfolio() {
             </p>
           </div>
 
-          {/* Name — oversized editorial style */}
+          {/* Name — kept bold and straight, as before */}
           <h1
             id="home-title"
-            className="font-editorial text-6xl leading-[.88] tracking-[-.025em] sm:text-8xl lg:text-[6rem] xl:text-[6.6rem]"
+            className="font-display text-5xl font-bold leading-[.92] tracking-tight sm:text-7xl lg:text-[5.2rem] xl:text-[5.8rem]"
           >
             <motion.span
               initial={{ opacity: 0, y: 20 }}
@@ -614,7 +614,7 @@ function Portfolio() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-gradient animate-shine block italic"
+              className="text-gradient animate-shine block"
             >
               Bannouri
             </motion.span>
@@ -716,7 +716,7 @@ function Portfolio() {
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
-          className="group relative z-10 mx-auto w-full max-w-[25rem] self-end sm:max-w-[29rem] lg:max-w-[27rem] xl:max-w-[29rem]"
+          className="group relative z-10 mx-auto w-full max-w-[28rem] self-center sm:max-w-[32rem] lg:max-w-[32rem] xl:max-w-[34rem]"
         >
           <div className="absolute inset-[12%] rounded-full bg-primary/40 blur-[90px] transition-opacity duration-700 group-hover:opacity-80" />
           <div
@@ -726,7 +726,7 @@ function Portfolio() {
             <OrbitRing className="inset-0 animate-spin-slow" />
             <OrbitRing className="inset-[13%] animate-spin-slow-reverse" />
           </div>
-          <div className="relative aspect-[6/5] overflow-hidden rounded-[28%_28%_10%_10%] border border-primary/50 bg-surface-strong shadow-neon transition-colors duration-500 group-hover:border-primary-bright/70">
+          <div className="relative aspect-square overflow-hidden rounded-[28%_28%_10%_10%] border border-primary/50 bg-surface-strong shadow-neon transition-colors duration-500 group-hover:border-primary-bright/70">
             {portraitFailed ? (
               <div className="grid h-full w-full place-items-center bg-gradient-to-br from-accent via-secondary to-primary font-display text-8xl font-bold text-primary-foreground">
                 {profile.initials}
@@ -764,7 +764,7 @@ function Portfolio() {
           <motion.div
             {...reveal}
             transition={{ delay: 0.7 }}
-            className="glass-panel absolute bottom-3 left-2 right-2 overflow-hidden rounded-xl border-primary/40 shadow-neon backdrop-blur-md sm:-left-10 sm:right-auto sm:w-60 lg:-left-16 lg:w-64"
+            className="glass-panel absolute bottom-3 left-2 right-2 overflow-hidden rounded-xl border-primary/40 shadow-neon backdrop-blur-md sm:-left-10 sm:right-auto sm:w-64 lg:-left-16 lg:w-72"
           >
             <div className="flex items-center gap-1.5 border-b border-border px-3 py-2 text-[9px] text-muted-foreground">
               <span className="size-2 rounded-full bg-rose-400/70" />
@@ -1243,11 +1243,11 @@ function Portfolio() {
               {/* Headline — Aya style: direct, confident */}
               <h2
                 id="contact-title"
-                className="mt-3 font-editorial text-5xl leading-[.95] tracking-[-.02em] sm:text-6xl lg:text-7xl"
+                className="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
               >
                 Let&apos;s build
                 <br />
-                <span className="text-gradient animate-shine italic">something.</span>
+                <span className="text-gradient animate-shine">something.</span>
               </h2>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground">
