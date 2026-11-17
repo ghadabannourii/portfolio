@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -299,15 +300,16 @@ export function OrbitRing({ className = "" }: { className?: string }) {
   );
 }
 
-export function ScrollCue() {
+/** Compact in-flow link to the next chapter — never overlaps the portrait. */
+export function ScrollCue({ className = "" }: { className?: string }) {
   return (
     <a
       href="#about"
-      className="group absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[9px] font-bold uppercase tracking-[.28em] text-muted-foreground transition-colors hover:text-primary-bright lg:flex"
+      className={`group inline-flex w-fit items-center gap-2 rounded-full border border-border/70 bg-background/50 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.2em] text-muted-foreground backdrop-blur-sm transition-colors hover:border-primary hover:text-primary-bright ${className}`}
     >
-      Scroll to explore
-      <span className="relative grid size-7 place-items-center rounded-full border border-border">
-        <span className="size-1.5 animate-bounce rounded-full bg-primary-bright" />
+      Follow the clues
+      <span className="grid size-5 place-items-center rounded-full border border-primary/40">
+        <ArrowDown className="size-3 text-primary-bright transition-transform group-hover:translate-y-0.5" />
       </span>
     </a>
   );

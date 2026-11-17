@@ -117,13 +117,35 @@ Génère le site en une seule page fluide, dans l'ordre : Hero → Skills → Pr
 
 ## Ce qui a été ajouté (design & UX)
 
-- **Nova**, un assistant IA vocal qui connaît le profil de Ghada. Il fonctionne en RAG local : les documents sont dans `src/lib/assistant/knowledge.ts`, la recherche (mots-clés + TF-IDF) et la composition des réponses dans `src/lib/assistant/engine.ts`. Aucune clé API n'est nécessaire. Il répond en français, anglais et arabe, détecte la langue de la question, parle via la synthèse vocale du navigateur et peut écouter via le microphone quand le navigateur le permet.
+- **Nova**, un assistant IA vocal qui connaît le profil de Ghada. Par défaut, il fonctionne en RAG local : les documents sont dans `src/lib/assistant/knowledge.ts`, la recherche (mots-clés + TF-IDF) et la composition des réponses dans `src/lib/assistant/engine.ts`. **Aucune clé API n'est nécessaire.** Il répond en français, anglais et arabe, détecte la langue de la question, parle via la synthèse vocale du navigateur (voix locale, vitesse réglable, réécoute par message) et peut écouter via le microphone quand le navigateur le permet.
 - **Signal hunt** : 5 signaux cachés dans les sections, avec compteur dans la navbar et notifications. Les signaux trouvés sont mémorisés dans la session.
 - **Palette de commandes** `⌘K` / `Ctrl+K` pour naviguer, ouvrir l'assistant, télécharger le CV ou envoyer un email.
 - **Nouvelles sections** : Experience, Meet Nova, barre de progression de lecture, cartes projets améliorées (highlights, liens sécurisés), état "Available on request" pour les certificats sans URL réelle.
 - **Source unique de vérité** : toutes les informations sont dans `src/data/portfolio.ts`. L'interface et l'assistant lisent ce fichier : modifiez-le une seule fois pour mettre à jour les deux.
 
-> Pour brancher un vrai LLM plus tard : remplacer la fonction `answer()` dans `src/lib/assistant/engine.ts` par un appel serveur (TanStack Start server function) en envoyant les chunks pertinents de `knowledgeBase` comme contexte, et garder la réponse locale en fallback.
+### Nova : Ollama optionnel et voix avancée
+
+Le panneau **Réglages** de Nova permet de choisir le moteur de réponse :
+
+- **RAG local** (par défaut) : réponses déterministes, sans réseau, sans clé API.
+- **Ollama** : si un démon Ollama tourne sur `http://localhost:11434`, Nova détecte
+  automatiquement les modèles installés et sélectionne le meilleur disponible.
+  L'adresse et le modèle sont mémorisés dans le navigateur. Le contexte envoyé au
+  modèle vient exactement du même index RAG que le mode local (`retrieveDocs`),
+  et le prompt impose la langue (FR / EN / AR) interdit toute invention.
+  Si Ollama ne répond pas, Nova revient automatiquement au RAG local avec une
+  notice discrète dans la conversation.
+
+Modèles recommandés, par ordre de préférence : `qwen2.5:7b`, `qwen2.5:3b`,
+`qwen3:8b`, puis `llama3.3`, `llama3.2`, `mistral:latest`. Qwen est le meilleur
+choix pour le français, l'anglais et l'arabe ; installez-le quand vous avez
+de l'espace disque (`ollama pull qwen2.5:3b`, ~2 Go). Le modèle déjà présent
+(`llama3.2:latest`) fonctionne très bien en attendant.
+
+La voix utilise les locales `fr-FR`, `en-US` et `ar-SA`, choisit une voix locale
+quand c'est possible, nettoie le Markdown/émojis avant lecture, et propose
+vitesse réglable, arrêt et rejeu de chaque réponse. La reconnaissance vocale
+exploite les résultats intermédiaires quand le navigateur les prend en charge.
 
 This project was built with [Lovable](https://lovable.dev).
 
@@ -149,7 +171,7 @@ npm run dev
 ## Qualité & CI
 
 ```sh
-npm run verify      # typecheck + lint + tests + build (26 tests unitaires)
+npm run verify      # typecheck + lint + tests + build (44 tests unitaires)
 ```
 
 La CI [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute exactement

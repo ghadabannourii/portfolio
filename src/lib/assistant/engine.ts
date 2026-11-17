@@ -74,7 +74,7 @@ const idf = (token: string) =>
   1 + Math.log((docTokenSets.length + 1) / ((documentFrequency.get(token) ?? 0) + 1));
 
 /** Retrieval: keyword phrase matching + weighted TF-IDF similarity. */
-function retrieve(query: string, lang: Lang): KnowledgeDoc[] {
+function retrieve(query: string, lang: Lang, limit = 3): KnowledgeDoc[] {
   const normalizedQuery = normalize(query);
   const queryTokens = tokenize(query);
 
@@ -105,8 +105,13 @@ function retrieve(query: string, lang: Lang): KnowledgeDoc[] {
     })
     .filter((entry) => entry.score > 1.5)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
+    .slice(0, limit)
     .map((entry) => entry.doc);
+}
+
+/** Exposed for the optional local Ollama adapter so both modes share the same RAG index. */
+export function retrieveDocs(query: string, lang: Lang, limit = 3): KnowledgeDoc[] {
+  return retrieve(query, lang, limit);
 }
 
 function detectIntent(query: string): Intent {

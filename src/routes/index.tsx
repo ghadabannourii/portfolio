@@ -143,12 +143,9 @@ const reveal = {
 
 const profileCard = `{
   "name": "${profile.name}",
-  "role": "${profile.role}",
-  "current": "${profile.current}",
+  "focus": "Web · AI · Cloud",
   "email": "${profile.email}",
-  "phone": "${profile.phone}",
-  "focus": ["Web", "AI / LLM", "Cloud"],
-  "available_for": "great ideas"
+  "status": "open to opportunities"
 }`;
 
 const tickerItems = [
@@ -407,7 +404,7 @@ function Portfolio() {
       <section
         id="home"
         aria-labelledby="home-title"
-        className="relative z-10 mx-auto grid min-h-[94vh] max-w-7xl items-center gap-8 px-5 pb-12 pt-28 lg:grid-cols-[1.05fr_.95fr] lg:px-8"
+        className="relative z-10 mx-auto grid min-h-[92vh] max-w-7xl items-center gap-10 px-5 pb-10 pt-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-10 lg:px-8 xl:pb-16 xl:pt-24"
       >
         <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <img
@@ -424,7 +421,7 @@ function Portfolio() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-6 flex flex-wrap items-center gap-3"
+            className="mb-4 flex flex-wrap items-center gap-3"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-gold">
               <Radio className="size-3.5" /> {profile.caseNumber} · 2026
@@ -442,7 +439,7 @@ function Portfolio() {
           {/* Name — oversized editorial style */}
           <h1
             id="home-title"
-            className="font-display text-5xl font-bold leading-[.92] tracking-tight sm:text-7xl lg:text-[5.8rem]"
+            className="font-display text-5xl font-bold leading-[.92] tracking-tight sm:text-7xl lg:text-[5.2rem] xl:text-[5.8rem]"
           >
             <motion.span
               initial={{ opacity: 0, y: 20 }}
@@ -467,7 +464,7 @@ function Portfolio() {
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.35, duration: 0.5 }}
-            className="mt-5 font-display text-lg font-semibold text-muted-foreground sm:text-xl"
+            className="mt-4 font-display text-lg font-semibold text-muted-foreground sm:text-xl"
           >
             Software Engineering Student
             <span className="mx-3 text-primary/50">·</span>
@@ -479,7 +476,7 @@ function Portfolio() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="mt-4 max-w-[46ch] text-sm leading-7 text-muted-foreground"
+            className="mt-3 max-w-[46ch] text-sm leading-7 text-muted-foreground"
           >
             I build intelligent, scalable web applications — from RAG pipelines and LLM agents to
             full-stack products. Currently interning at{" "}
@@ -487,7 +484,7 @@ function Portfolio() {
           </motion.p>
 
           {/* Focus tags — horizontal, spaced */}
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             {profile.focus.map((word, index) => (
               <motion.span
                 key={word}
@@ -502,7 +499,7 @@ function Portfolio() {
           </div>
 
           {/* CTAs */}
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Magnetic>
               <Button asChild size="lg">
                 <a href="#projects">
@@ -522,7 +519,7 @@ function Portfolio() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9 }}
-            className="mt-6 flex flex-wrap items-center gap-4 text-[10px] text-muted-foreground/70"
+            className="mt-4 flex flex-wrap items-center gap-4 text-[10px] text-muted-foreground/70"
           >
             <span className="flex items-center gap-1.5">
               <span className="rounded border border-border px-1.5 py-0.5 font-mono">⌘ K</span>
@@ -550,13 +547,15 @@ function Portfolio() {
               {profile.phone}
             </button>
           </motion.div>
+
+          <ScrollCue className="mt-4" />
         </div>
 
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
-          className="relative z-10 mx-auto w-full max-w-[35rem] self-end"
+          className="relative z-10 mx-auto w-full max-w-[24rem] self-end sm:max-w-[28rem] lg:max-w-[25rem] xl:max-w-[27rem]"
         >
           <div className="absolute inset-[12%] rounded-full bg-primary/35 blur-[80px]" />
           <div
@@ -566,7 +565,7 @@ function Portfolio() {
             <OrbitRing className="inset-0 animate-spin-slow" />
             <OrbitRing className="inset-[13%] animate-spin-slow-reverse" />
           </div>
-          <div className="relative aspect-[6/5] overflow-hidden rounded-[28%_28%_10%_10%] border border-primary/50 bg-surface-strong shadow-neon">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-[28%_28%_10%_10%] border border-primary/50 bg-surface-strong shadow-neon">
             {portraitFailed ? (
               <div className="grid h-full w-full place-items-center bg-gradient-to-br from-accent via-secondary to-primary font-display text-8xl font-bold text-primary-foreground">
                 {profile.initials}
@@ -595,28 +594,27 @@ function Portfolio() {
               key={index}
               animate={reduceMotion ? {} : { y: [0, -12, 0] }}
               transition={{ duration: 3 + index, repeat: Infinity }}
-              className={`glass-panel absolute grid size-11 place-items-center rounded-xl text-primary-bright ${index === 0 ? "right-0 top-12" : index === 1 ? "-right-3 top-32" : "left-2 top-1/3"}`}
+              className={`glass-panel absolute grid size-9 place-items-center rounded-xl text-primary-bright ${index === 0 ? "right-0 top-10" : index === 1 ? "-right-3 top-28" : "left-1 top-1/3"}`}
             >
-              <Icon className="size-5" />
+              <Icon className="size-4" />
             </motion.div>
           ))}
           <motion.div
             {...reveal}
             transition={{ delay: 0.7 }}
-            className="glass-panel absolute -bottom-6 left-2 right-2 hidden overflow-hidden rounded-xl border-primary/40 sm:block lg:-left-16 lg:right-auto lg:w-72"
+            className="glass-panel absolute bottom-2 left-2 right-2 overflow-hidden rounded-xl border-primary/40 sm:-left-8 sm:right-auto sm:w-56 lg:-left-14 lg:w-60"
           >
-            <div className="flex items-center gap-1.5 border-b border-border px-3 py-2 text-[10px] text-muted-foreground">
+            <div className="flex items-center gap-1.5 border-b border-border px-3 py-2 text-[9px] text-muted-foreground">
               <span className="size-2 rounded-full bg-rose-400/70" />
               <span className="size-2 rounded-full bg-gold/70" />
               <span className="size-2 rounded-full bg-emerald-400/70" />
               <span className="ml-2 font-mono">ghada.profile.json</span>
             </div>
-            <pre className="overflow-x-auto px-3 py-3 text-[10px] leading-5 text-primary-bright/90">
+            <pre className="overflow-x-auto px-3 py-2.5 text-[9px] leading-4 text-primary-bright/90">
               <Typewriter text={profileCard} />
             </pre>
           </motion.div>
         </motion.div>
-        <ScrollCue />
       </section>
 
       <Marquee items={tickerItems} />
