@@ -102,5 +102,6 @@ describe("grounding", () => {
     expect(prompt).toContain("Do not invent facts");
     expect(prompt).toContain("translate every fragment that is not in Arabic into Arabic");
     expect(prompt).toContain("لا تتوفر هذه المعلومة");
+    expect(prompt).toContain("Modern Standard Arabic");
   });
 });

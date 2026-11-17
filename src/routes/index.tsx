@@ -555,9 +555,9 @@ function Portfolio() {
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
-          className="relative z-10 mx-auto w-full max-w-[24rem] self-end sm:max-w-[28rem] lg:max-w-[25rem] xl:max-w-[27rem]"
+          className="group relative z-10 mx-auto w-full max-w-[25rem] self-end sm:max-w-[29rem] lg:max-w-[27rem] xl:max-w-[29rem]"
         >
-          <div className="absolute inset-[12%] rounded-full bg-primary/35 blur-[80px]" />
+          <div className="absolute inset-[12%] rounded-full bg-primary/40 blur-[90px] transition-opacity duration-700 group-hover:opacity-80" />
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[112%] -translate-x-1/2 -translate-y-1/2"
@@ -565,7 +565,7 @@ function Portfolio() {
             <OrbitRing className="inset-0 animate-spin-slow" />
             <OrbitRing className="inset-[13%] animate-spin-slow-reverse" />
           </div>
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[28%_28%_10%_10%] border border-primary/50 bg-surface-strong shadow-neon">
+          <div className="relative aspect-[6/5] overflow-hidden rounded-[28%_28%_10%_10%] border border-primary/50 bg-surface-strong shadow-neon transition-colors duration-500 group-hover:border-primary-bright/70">
             {portraitFailed ? (
               <div className="grid h-full w-full place-items-center bg-gradient-to-br from-accent via-secondary to-primary font-display text-8xl font-bold text-primary-foreground">
                 {profile.initials}
@@ -575,14 +575,15 @@ function Portfolio() {
                 src={profile.portrait}
                 alt="Ghada Bannouri, étudiante en génie logiciel"
                 onError={() => setPortraitFailed(true)}
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                 width="1200"
                 height="997"
               />
             )}
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_22%,color-mix(in_oklab,var(--primary-bright)_18%,transparent),transparent_62%)]" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/35 via-transparent to-transparent" />
           </div>
-          <div className="font-hand absolute -left-3 top-10 rotate-[-8deg] text-3xl text-primary-bright sm:-left-12">
+          <div className="font-hand absolute -left-3 top-12 rotate-[-8deg] text-3xl text-primary-bright sm:-left-12">
             Dream.
             <br />
             Code.
@@ -602,7 +603,7 @@ function Portfolio() {
           <motion.div
             {...reveal}
             transition={{ delay: 0.7 }}
-            className="glass-panel absolute bottom-2 left-2 right-2 overflow-hidden rounded-xl border-primary/40 sm:-left-8 sm:right-auto sm:w-56 lg:-left-14 lg:w-60"
+            className="glass-panel absolute bottom-3 left-2 right-2 overflow-hidden rounded-xl border-primary/40 shadow-neon backdrop-blur-md sm:-left-10 sm:right-auto sm:w-60 lg:-left-16 lg:w-64"
           >
             <div className="flex items-center gap-1.5 border-b border-border px-3 py-2 text-[9px] text-muted-foreground">
               <span className="size-2 rounded-full bg-rose-400/70" />

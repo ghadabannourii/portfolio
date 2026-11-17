@@ -29,7 +29,14 @@ import {
   listModels,
   pickBestModel,
 } from "@/lib/assistant/ollama";
-import { createUtterance, pickVoice, preferredLang, SPEECH_LOCALE } from "@/lib/assistant/speech";
+import { playOnlineVoice } from "@/lib/assistant/onlineSpeech";
+import {
+  createUtterances,
+  hasVoiceFor,
+  pickVoice,
+  preferredLang,
+  SPEECH_LOCALE,
+} from "@/lib/assistant/speech";
 import { profile } from "@/data/portfolio";
 
 type ChatMessage = {
@@ -90,6 +97,10 @@ const ui = {
     fallback: "Ollama indisponible — réponse locale",
     offline: "hors ligne",
     micError: "Micro indisponible",
+    onlineArabic: "Voix arabe en ligne",
+    noArabicVoice:
+      "Aucune voix arabe installée : activez la voix en ligne ci-dessous ou ajoutez la langue arabe dans les paramètres du système.",
+    voiceError: "Voix en ligne indisponible — réponse affichée sans audio.",
   },
   en: {
     title: "Nova",
@@ -118,6 +129,10 @@ const ui = {
     fallback: "Ollama unavailable — local answer",
     offline: "offline",
     micError: "Microphone unavailable",
+    onlineArabic: "Online Arabic voice",
+    noArabicVoice:
+      "No Arabic voice installed: enable the online voice below or add Arabic in your system language settings.",
+    voiceError: "Online voice unavailable — answer shown without audio.",
   },
   ar: {
     title: "نوفا",
@@ -146,6 +161,10 @@ const ui = {
     fallback: "أولاما غير متاح — إجابة محلية",
     offline: "غير متصل",
     micError: "الميكروفون غير متاح",
+    onlineArabic: "صوت عربي عبر الإنترنت",
+    noArabicVoice:
+      "لا يوجد صوت عربي مثبّت: فعّل الصوت عبر الإنترنت أدناه أو أضف اللغة العربية في إعدادات النظام.",
+    voiceError: "الصوت عبر الإنترنت غير متاح — الإجابة معروضة بدون صوت.",
   },
 } as const;
 
@@ -252,12 +271,18 @@ export function AIAssistant({
   const [model, setModel] = useState("");
   const [ollamaState, setOllamaState] = useState<"idle" | "scanning" | "ready" | "offline">("idle");
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [voiceRate, setVoiceRate] = useState(1.02);
+  const [voiceRate, setVoiceRate] = useState(1.04);
   const [speakingId, setSpeakingId] = useState<number | null>(null);
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [voicesLoaded, setVoicesLoaded] = useState(false);
+  const [onlineArabic, setOnlineArabic] = useState(true);
+  const [voiceError, setVoiceError] = useState(false);
   const recognitionRef = useRef<Recognition | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const requestRef = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const speakTokenRef = useRef(0);
+  const stopOnlineRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     setSpeechSupported(
@@ -269,8 +294,23 @@ export function AIAssistant({
     );
     return () => {
       recognitionRef.current?.stop();
+      stopOnlineRef.current?.();
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     };
+  }, []);
+
+  // Voices are loaded asynchronously by the browser; Aya-style natural voices
+  // are only usable once the voiceschanged event has fired.
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    const refresh = () => {
+      const available = window.speechSynthesis.getVoices();
+      setVoices(available);
+      if (available.length > 0) setVoicesLoaded(true);
+    };
+    refresh();
+    window.speechSynthesis.addEventListener("voiceschanged", refresh);
+    return () => window.speechSynthesis.removeEventListener("voiceschanged", refresh);
   }, []);
 
   // Restore the preferred engine locally — no network call until Ollama is enabled.
@@ -280,6 +320,7 @@ export function AIAssistant({
       if (saved === "ollama" || saved === "local") setEngine(saved);
       const savedModel = localStorage.getItem("nova-ollama-model");
       if (savedModel) setModel(savedModel);
+      if (localStorage.getItem("nova-online-arabic") === "0") setOnlineArabic(false);
     } catch {
       // Private browsing: keep the defaults.
     }
@@ -324,6 +365,14 @@ export function AIAssistant({
   }, [engine]);
 
   useEffect(() => {
+    try {
+      localStorage.setItem("nova-online-arabic", onlineArabic ? "1" : "0");
+    } catch {
+      // Non-critical preference.
+    }
+  }, [onlineArabic]);
+
+  useEffect(() => {
     if (messages.length === 1 && messages[0]?.role === "assistant") {
       const extra =
         signalsFound === 5
@@ -348,6 +397,9 @@ export function AIAssistant({
   }, [open]);
 
   const stopSpeaking = () => {
+    speakTokenRef.current += 1;
+    stopOnlineRef.current?.();
+    stopOnlineRef.current = null;
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
@@ -357,16 +409,49 @@ export function AIAssistant({
   const speak = (text: string, language: Lang, id?: number, force = false) => {
     if ((!force && !autoSpeak) || typeof window === "undefined" || !("speechSynthesis" in window))
       return;
-    stopSpeaking();
-    const utterance = createUtterance(text, language, voiceRate);
-    const voice = pickVoice(window.speechSynthesis.getVoices(), language);
-    if (voice) utterance.voice = voice;
-    if (id !== undefined) {
-      utterance.onend = () => setSpeakingId(null);
-      utterance.onerror = () => setSpeakingId(null);
-      setSpeakingId(id);
+
+    const token = speakTokenRef.current + 1;
+    speakTokenRef.current = token;
+    stopOnlineRef.current?.();
+    stopOnlineRef.current = null;
+    window.speechSynthesis.cancel();
+    setVoiceError(false);
+
+    const clearWhenDone = () => {
+      if (speakTokenRef.current === token) setSpeakingId(null);
+    };
+
+    // No Arabic engine in the browser: fall back to a public audio voice.
+    if (language === "ar" && !hasVoiceFor(voices, "ar")) {
+      if (!onlineArabic) return;
+      if (id !== undefined) setSpeakingId(id);
+      stopOnlineRef.current = playOnlineVoice(text, language, {
+        onEnd: clearWhenDone,
+        onError: () => {
+          if (speakTokenRef.current !== token) return;
+          setSpeakingId(null);
+          setVoiceError(true);
+        },
+      });
+      return;
     }
-    window.speechSynthesis.speak(utterance);
+
+    const voice = pickVoice(voices, language);
+    const utterances = createUtterances(text, language, voiceRate, voice);
+    if (utterances.length === 0) return;
+    if (id !== undefined) setSpeakingId(id);
+    utterances.forEach((utterance, index) => {
+      if (id !== undefined && index === 0) {
+        utterance.onstart = () => {
+          if (speakTokenRef.current === token) setSpeakingId(id);
+        };
+      }
+      if (id !== undefined && index === utterances.length - 1) {
+        utterance.onend = clearWhenDone;
+        utterance.onerror = clearWhenDone;
+      }
+      window.speechSynthesis.speak(utterance);
+    });
   };
 
   const send = async (value?: string) => {
@@ -526,6 +611,13 @@ export function AIAssistant({
   };
 
   const t = ui[lang];
+  const missingArabicVoice = voicesLoaded && lang === "ar" && !hasVoiceFor(voices, "ar");
+  const voiceNotice =
+    missingArabicVoice && (voiceError || !onlineArabic)
+      ? voiceError
+        ? t.voiceError
+        : t.noArabicVoice
+      : "";
   const lastAssistant = [...messages].reverse().find((m) => m.role === "assistant");
   const ollamaStatusLabel =
     ollamaState === "ready"
@@ -780,6 +872,19 @@ export function AIAssistant({
                         className="w-full accent-[var(--primary)]"
                       />
                     </label>
+
+                    <label className="flex cursor-pointer items-center justify-between gap-2 text-muted-foreground">
+                      {t.onlineArabic}
+                      <input
+                        type="checkbox"
+                        checked={onlineArabic}
+                        onChange={(event) => {
+                          setOnlineArabic(event.target.checked);
+                          if (!event.target.checked) stopSpeaking();
+                        }}
+                        className="size-3.5 accent-[var(--primary)]"
+                      />
+                    </label>
                   </div>
                 </motion.div>
               )}
@@ -850,6 +955,12 @@ export function AIAssistant({
                   </div>
                 </motion.div>
               ))}
+
+              {voiceNotice && (
+                <p className="rounded-lg border border-amber-400/25 bg-amber-400/5 px-3 py-2 text-[10px] leading-4 text-amber-200/85">
+                  {voiceNotice}
+                </p>
+              )}
 
               {/* Thinking animation */}
               {thinking && <ThinkingBubble label={t.thinking} />}

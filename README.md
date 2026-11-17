@@ -142,10 +142,20 @@ choix pour le français, l'anglais et l'arabe ; installez-le quand vous avez
 de l'espace disque (`ollama pull qwen2.5:3b`, ~2 Go). Le modèle déjà présent
 (`llama3.2:latest`) fonctionne très bien en attendant.
 
-La voix utilise les locales `fr-FR`, `en-US` et `ar-SA`, choisit une voix locale
-quand c'est possible, nettoie le Markdown/émojis avant lecture, et propose
-vitesse réglable, arrêt et rejeu de chaque réponse. La reconnaissance vocale
-exploite les résultats intermédiaires quand le navigateur les prend en charge.
+La voix utilise les locales `fr-FR`, `en-US` et `ar-SA`. Comme sur le portfolio
+d'Aya Aidi, Nova privilégie une voix **natural / online / google**, sinon une
+voix locale, puis décompose chaque réponse en phrases (pitch 1.12, rate 1.04) :
+la prononciation est plus naturelle et les longues réponses ne se figent plus
+dans Chrome. Le Markdown, les émojis et les tirets sont retirés avant lecture ;
+vitesse, arrêt et rejeu restent disponibles.
+
+Quand aucune voix arabe n'est installée dans le navigateur (cas fréquent sur
+Windows), Nova tente automatiquement une **voix arabe en ligne** — sans clé API —
+via `playOnlineVoice` (`src/lib/assistant/onlineSpeech.ts`). Cette option peut
+être désactivée dans les réglages ; si elle échoue, un message discret invitant
+à ajouter la langue arabe dans les paramètres du système s'affiche. La
+reconnaissance vocale exploite les résultats intermédiaires quand le navigateur
+les prend en charge.
 
 This project was built with [Lovable](https://lovable.dev).
 

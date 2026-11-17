@@ -1,8 +1,16 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { cleanForSpeech, pickVoice, preferredLang, SPEECH_LOCALE } from "./speech";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  cleanForSpeech,
+  createUtterances,
+  hasVoiceFor,
+  pickVoice,
+  preferredLang,
+  splitSentences,
+  SPEECH_LOCALE,
+} from "./speech";
 
-const voice = (lang: string, localService = false) =>
-  ({ lang, localService }) as SpeechSynthesisVoice;
+const voice = (lang: string, localService = false, name = "System") =>
+  ({ lang, localService, name }) as SpeechSynthesisVoice;
 
 const originalLanguage = navigator.language;
 afterEach(() => {
@@ -10,13 +18,18 @@ afterEach(() => {
     value: originalLanguage,
     configurable: true,
   });
+  vi.unstubAllGlobals();
 });
 
 describe("cleanForSpeech", () => {
   it("removes markdown syntax and emoji but keeps the words", () => {
-    expect(cleanForSpeech("**Nova** 👋 —UNIVERSITY— ghada@esprit.tn • phone")).toBe(
-      "Nova —UNIVERSITY— ghada@esprit.tn , phone",
+    expect(cleanForSpeech("**Nova** 👋 ghada@esprit.tn • phone")).toBe(
+      "Nova ghada@esprit.tn , phone",
     );
+  });
+
+  it("turns em dashes into pauses instead of reading them out", () => {
+    expect(cleanForSpeech("Salut — ça va ?")).toBe("Salut, ça va ?");
   });
 
   it("collapses line breaks into a single readable sentence", () => {
@@ -24,9 +37,35 @@ describe("cleanForSpeech", () => {
   });
 });
 
+describe("splitSentences", () => {
+  it("splits Latin and Arabic sentences and drops empty fragments", () => {
+    expect(splitSentences("Bonjour ! Comment ça va ? مرحبا، كيف حالك؟")).toEqual([
+      "Bonjour !",
+      "Comment ça va ?",
+      "مرحبا، كيف حالك؟",
+    ]);
+  });
+
+  it("drops the comma left by a markdown heading before the next sentence", () => {
+    expect(splitSentences("**Titre**\n\nUne réponse.")).toEqual(["Titre", "Une réponse."]);
+  });
+
+  it("returns nothing for emoji-only answers", () => {
+    expect(splitSentences("👋 ✨")).toEqual([]);
+  });
+});
+
 describe("pickVoice", () => {
   it("uses the exact locale first", () => {
     expect(pickVoice([voice("fr-CA"), voice("fr-FR")], "fr")?.lang).toBe("fr-FR");
+  });
+
+  it("prefers a natural/online voice over a local legacy voice", () => {
+    const voices = [
+      voice("fr-FR", true, "Microsoft Hortense"),
+      voice("fr-FR", false, "Google français"),
+    ];
+    expect(pickVoice(voices, "fr")?.name).toBe("Google français");
   });
 
   it("prefers a local voice when the exact locale is missing", () => {
@@ -37,8 +76,39 @@ describe("pickVoice", () => {
     expect(pickVoice([voice("en-US"), voice("ar-SA")], "fr")).toBeUndefined();
   });
 
+  it("detects when a language can be spoken locally", () => {
+    expect(hasVoiceFor([voice("en-US"), voice("ar-SA")], "ar")).toBe(true);
+    expect(hasVoiceFor([voice("en-US")], "ar")).toBe(false);
+  });
+
   it("maps every language to a BCP-47 locale", () => {
     expect(SPEECH_LOCALE).toEqual({ fr: "fr-FR", en: "en-US", ar: "ar-SA" });
+  });
+});
+
+describe("createUtterances", () => {
+  it("queues one configured utterance per sentence", () => {
+    class UtteranceStub {
+      text: string;
+      lang = "";
+      pitch = 1;
+      rate = 1;
+      volume = 1;
+      voice?: SpeechSynthesisVoice;
+      constructor(text: string) {
+        this.text = text;
+      }
+    }
+    vi.stubGlobal("SpeechSynthesisUtterance", UtteranceStub);
+
+    const french = voice("fr-FR", true, "Microsoft Hortense");
+    const utterances = createUtterances("Salut ! Comment ça va ?", "fr", 1.04, french);
+    expect(utterances.map((item) => item.text)).toEqual(["Salut !", "Comment ça va ?"]);
+    expect(utterances[0]?.lang).toBe("fr-FR");
+    expect(utterances[0]?.voice).toBe(french);
+    expect(utterances[0]?.pitch).toBe(1.12);
+    expect(utterances[0]?.rate).toBe(1.04);
+    expect(utterances[0]?.volume).toBe(1);
   });
 });
 
