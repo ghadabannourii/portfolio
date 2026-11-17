@@ -581,11 +581,11 @@ function Portfolio() {
             transition={{ duration: 0.5 }}
             className="mb-4 flex flex-wrap items-center gap-3"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-gold">
-              <Radio className="size-3.5" /> {profile.caseNumber} · 2026
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gradient-to-r from-gold/10 via-gold/5 to-gold/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-gold shadow-[0_0_20px_color-mix(in_oklab,var(--gold)_15%,transparent)] backdrop-blur-sm transition-all hover:shadow-[0_0_30px_color-mix(in_oklab,var(--gold)_25%,transparent)] hover:scale-105">
+              <Radio className="size-3.5 animate-pulse" /> {profile.caseNumber} · 2026
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-emerald-300">
-              <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/5 px-3 py-1.5 text-[10px] font-semibold text-emerald-300 backdrop-blur-sm">
+              <span className="size-1.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_rgb(52,211,153)]" />
               Open to opportunities
             </span>
           </motion.div>
@@ -652,9 +652,11 @@ function Portfolio() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.6 + index * 0.08 }}
-                className="rounded-full border border-border/60 bg-accent/40 px-3.5 py-1.5 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:bg-accent/60"
+                whileHover={{ scale: 1.05, y: -2 }}
+                className="group relative overflow-hidden rounded-full border border-border/60 bg-gradient-to-br from-accent/50 to-accent/30 px-3.5 py-1.5 text-[10px] font-semibold text-muted-foreground backdrop-blur-sm transition-all hover:border-primary/50 hover:text-foreground hover:shadow-lg"
               >
-                {word}
+                <span className="relative z-10">{word}</span>
+                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/20 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
               </motion.span>
             ))}
           </div>
@@ -662,15 +664,29 @@ function Portfolio() {
           {/* CTAs */}
           <div className="mt-7 flex flex-wrap gap-3">
             <Magnetic>
-              <Button asChild size="lg">
+              <Button
+                asChild
+                size="lg"
+                className="group relative overflow-hidden shadow-lg hover:shadow-glow"
+              >
                 <a href="#projects">
-                  <Rocket className="size-4" /> See my work <ArrowRight className="size-4" />
+                  <span className="absolute inset-0 bg-gradient-to-r from-primary-bright/20 via-purple/20 to-primary-bright/20 opacity-0 transition-opacity group-hover:opacity-100" />
+                  <Rocket className="size-4 transition-transform group-hover:translate-y-[-2px]" />
+                  <span className="relative">See my work</span>
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                 </a>
               </Button>
             </Magnetic>
             <Magnetic strength={0.18}>
-              <Button size="lg" variant="outline" onClick={() => askNova()}>
-                <Sparkles className="size-4" /> Ask Nova
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={() => askNova()}
+                className="group relative overflow-hidden border-primary/40 hover:border-primary-bright hover:shadow-lg"
+              >
+                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/10 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                <Sparkles className="size-4 transition-transform group-hover:rotate-12" />
+                <span className="relative">Ask Nova</span>
               </Button>
             </Magnetic>
           </div>
@@ -824,24 +840,32 @@ function Portfolio() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ delay: index * 0.1, duration: 0.5 }}
-                    whileHover={{ y: -4, transition: { duration: 0.25, ease: "easeOut" } }}
-                    className="glass-panel group flex flex-col items-center gap-2.5 rounded-xl p-5 text-center"
+                    whileHover={{
+                      y: -6,
+                      scale: 1.02,
+                      transition: { duration: 0.25, ease: "easeOut" },
+                    }}
+                    className="glass-panel group relative overflow-hidden flex flex-col items-center gap-2.5 rounded-xl p-5 text-center"
                   >
-                    <span className="grid size-10 place-items-center rounded-full border border-primary/30 bg-primary/10 text-primary-bright transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/20 group-hover:scale-110">
-                      <I className="size-4.5" />
+                    <span className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-purple/5 opacity-0 transition-opacity group-hover:opacity-100" />
+                    <span className="relative grid size-11 place-items-center rounded-full border border-primary/30 bg-gradient-to-br from-primary/15 to-purple/10 text-primary-bright transition-all duration-300 group-hover:border-primary/60 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/20">
+                      <I className="size-5" />
                     </span>
-                    <span className="text-xs font-bold leading-tight">{label}</span>
-                    <span className="text-[9px] leading-[1.4] text-muted-foreground/70">
+                    <span className="relative text-xs font-bold leading-tight">{label}</span>
+                    <span className="relative text-[9px] leading-[1.4] text-muted-foreground/70">
                       {sublabel}
                     </span>
                   </motion.div>
                 );
               })}
             </div>
-            <div className="mt-7 grid grid-cols-3 gap-4 rounded-xl border border-border/60 bg-accent/20 p-5">
-              {heroStats.map((stat) => (
-                <Counter key={stat.label} {...stat} />
-              ))}
+            <div className="mt-7 relative overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-accent/30 via-accent/20 to-accent/30 p-5 shadow-lg backdrop-blur-sm">
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-purple/5 to-cyan/5 opacity-50" />
+              <div className="relative grid grid-cols-3 gap-4">
+                {heroStats.map((stat) => (
+                  <Counter key={stat.label} {...stat} />
+                ))}
+              </div>
             </div>
           </div>
           <div className="relative space-y-8 border-l border-primary/40 pl-7">
@@ -889,10 +913,13 @@ function Portfolio() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: groupIndex * 0.12, duration: 0.55 }}
-              className="glass-panel rounded-xl p-6"
+              className="glass-panel group relative overflow-hidden rounded-xl p-6 shadow-lg hover:shadow-[0_12px_40px_color-mix(in_oklab,var(--primary)_15%,transparent)]"
             >
-              <div className="mb-5 flex items-center gap-2.5">
-                <span className="grid size-8 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary-bright">
+              {/* Gradient background on hover */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-purple/5 opacity-0 transition-opacity group-hover:opacity-100" />
+
+              <div className="relative mb-5 flex items-center gap-2.5">
+                <span className="grid size-9 place-items-center rounded-lg border border-primary/30 bg-gradient-to-br from-primary/15 to-purple/10 text-primary-bright shadow-md transition-all group-hover:scale-110 group-hover:shadow-lg">
                   {groupIndex === 0 ? (
                     <Code2 className="size-4" />
                   ) : groupIndex === 1 ? (
@@ -908,7 +935,7 @@ function Portfolio() {
                   {String(group.items.length).padStart(2, "0")}
                 </span>
               </div>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="relative flex flex-wrap gap-2.5">
                 {group.items.map((skill, index) => (
                   <motion.span
                     key={skill}
@@ -916,8 +943,8 @@ function Portfolio() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: groupIndex * 0.1 + index * 0.05 }}
-                    whileHover={{ scale: 1.06, transition: { duration: 0.2 } }}
-                    className="flex items-center gap-1.5 rounded-full border border-border/60 bg-accent/50 px-3.5 py-1.5 text-[11px] font-semibold transition-all hover:border-primary/60 hover:bg-primary/10 hover:text-foreground hover:shadow-sm"
+                    whileHover={{ scale: 1.08, y: -2, transition: { duration: 0.2 } }}
+                    className="flex items-center gap-1.5 rounded-full border border-border/60 bg-gradient-to-r from-accent/50 to-accent/40 px-3.5 py-1.5 text-[11px] font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-gradient-to-r hover:from-primary/10 hover:to-purple/10 hover:text-foreground hover:shadow-md"
                   >
                     <span aria-hidden className="text-sm text-primary-bright">
                       {skillIcons[skill] ?? <Sparkles className="size-3" />}
@@ -1070,18 +1097,22 @@ function Portfolio() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
-              whileHover={{ y: -6, transition: { duration: 0.25 } }}
+              whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.3 } }}
               onMouseMove={trackShine}
-              className="glass-panel group relative min-w-[78vw] snap-center rounded-xl p-6 md:min-w-0"
+              className="glass-panel group relative min-w-[78vw] snap-center overflow-hidden rounded-xl p-6 shadow-lg hover:shadow-[0_0_40px_color-mix(in_oklab,var(--gold)_25%,transparent),0_12px_48px_color-mix(in_oklab,var(--gold)_15%,transparent)] md:min-w-0"
             >
               <ShineOverlay />
+
+              {/* Gradient background */}
+              <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-gold/5 opacity-0 transition-opacity group-hover:opacity-100" />
+
               <div className="relative z-10 flex h-full flex-col">
                 {/* Top: mark + icon */}
                 <div className="mb-6 flex items-start justify-between">
-                  <span className="grid size-12 place-items-center rounded-xl border border-gold/40 bg-gold/8 font-display text-sm font-bold text-gold transition-all group-hover:scale-105 group-hover:bg-gold/15">
+                  <span className="grid size-12 place-items-center rounded-xl border border-gold/50 bg-gradient-to-br from-gold/15 to-gold/10 font-display text-sm font-bold text-gold shadow-md transition-all group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-gold/20">
                     {cert.mark}
                   </span>
-                  <Award className="size-4 text-gold/60 transition-colors group-hover:text-gold" />
+                  <Award className="size-4 text-gold/60 transition-all group-hover:scale-110 group-hover:text-gold group-hover:drop-shadow-glow" />
                 </div>
 
                 {/* Info */}
@@ -1693,9 +1724,12 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
       onMouseLeave={() => setTilt({ x: 0, y: 0 })}
       animate={{ rotateX: expanded ? 0 : tilt.x, rotateY: expanded ? 0 : tilt.y }}
       transition={{ type: "spring", stiffness: 280, damping: 28 }}
-      className={`glass-panel group relative overflow-hidden rounded-xl [transform-style:preserve-3d] ${expanded ? "border-primary shadow-neon" : "hover:border-primary/60"}`}
+      className={`glass-panel group relative overflow-hidden rounded-xl [transform-style:preserve-3d] transition-all duration-300 ${expanded ? "border-primary-bright shadow-[0_0_40px_color-mix(in_oklab,var(--primary)_30%,transparent),0_12px_48px_color-mix(in_oklab,var(--primary)_20%,transparent)]" : "hover:border-primary/60 hover:shadow-[0_8px_32px_color-mix(in_oklab,var(--primary)_18%,transparent)]"}`}
     >
       <ShineOverlay />
+
+      {/* Gradient overlay for depth */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-purple/5 opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none" />
 
       {/* Image with overlay */}
       <div
@@ -1713,27 +1747,27 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
           loading="lazy"
           width="1024"
           height="640"
-          className={`h-full w-full object-cover transition-all duration-500 ${expanded ? "scale-105 brightness-50" : "group-hover:scale-105"}`}
+          className={`h-full w-full object-cover transition-all duration-500 ${expanded ? "scale-105 brightness-50" : "group-hover:scale-110 group-hover:brightness-90"}`}
         />
 
         {/* Browser chrome — evidence preview frame */}
-        <div className="absolute inset-x-0 top-0 z-20 flex h-5 items-center gap-1.5 border-b border-border/50 bg-background/75 px-3 backdrop-blur-sm">
-          <span className="size-1.5 rounded-full bg-rose-400/70" />
-          <span className="size-1.5 rounded-full bg-gold/70" />
-          <span className="size-1.5 rounded-full bg-emerald-400/70" />
+        <div className="absolute inset-x-0 top-0 z-20 flex h-5 items-center gap-1.5 border-b border-border/50 bg-background/75 px-3 backdrop-blur-sm shadow-sm">
+          <span className="size-1.5 rounded-full bg-rose-400/70 shadow-[0_0_4px_rgb(251,113,133)]" />
+          <span className="size-1.5 rounded-full bg-gold/70 shadow-[0_0_4px_var(--gold)]" />
+          <span className="size-1.5 rounded-full bg-emerald-400/70 shadow-[0_0_4px_rgb(52,211,153)]" />
           <span className="ml-2 truncate font-mono text-[8px] uppercase tracking-wider text-muted-foreground/60">
             case://{project.id}
           </span>
         </div>
 
         {/* Category + year badges */}
-        <span className="absolute left-3 top-7 rounded-full border border-primary/40 bg-primary/80 px-3 py-1 text-[10px] font-bold text-primary-foreground backdrop-blur-sm">
+        <span className="absolute left-3 top-7 rounded-full border border-primary/50 bg-gradient-to-r from-primary via-primary-bright to-primary px-3 py-1 text-[10px] font-bold text-primary-foreground backdrop-blur-sm shadow-lg transition-transform hover:scale-105">
           {project.category}
         </span>
-        <span className="absolute right-3 top-7 rounded-full border border-border/60 bg-background/70 px-2.5 py-1 text-[10px] font-semibold backdrop-blur-sm">
+        <span className="absolute right-3 top-7 rounded-full border border-border/60 bg-background/80 px-2.5 py-1 text-[10px] font-semibold backdrop-blur-sm shadow-md">
           {project.year}
         </span>
-        <span className="case-stamp absolute bottom-3 left-3 z-20 rotate-[-8deg] rounded px-2 py-0.5 font-mono text-[8px]">
+        <span className="case-stamp absolute bottom-3 left-3 z-20 rotate-[-8deg] rounded px-2 py-0.5 font-mono text-[8px] shadow-md">
           verified
         </span>
 
@@ -1744,9 +1778,9 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 flex items-center justify-center bg-background/0 transition-colors duration-300 group-hover:bg-background/30"
+              className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-background/40 via-background/0 to-background/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             >
-              <span className="rounded-full border border-white/20 bg-background/60 px-3 py-1.5 text-[10px] font-semibold text-white/80 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+              <span className="rounded-full border border-primary/40 bg-background/90 px-4 py-2 text-[11px] font-semibold text-foreground backdrop-blur-md shadow-xl transition-all hover:scale-105 hover:border-primary hover:shadow-glow">
                 Click to read more ↓
               </span>
             </motion.div>
