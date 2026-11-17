@@ -1,0 +1,136 @@
+# Ghada's Tech Showcase
+
+# Prompt à copier-coller dans Lovable (version enrichie)
+
+---
+
+Crée un site portfolio one-page ultra moderne pour **Ghada Bannouri**, étudiante en 4ème année Génie Logiciel spécialisée en développement web, actuellement en stage chez Excellia Solutions (Cloud & Fintech). Style **premium, dark mode violet/magenta néon**, catchy, pensé pour convaincre un recruteur en quelques secondes de scroll. Le site doit inclure une **musique de fond**, des **démos de projets avec liens GitHub**, et une **section certificats**.
+
+## 🎨 Direction artistique
+
+- **Palette** : fond très sombre (#0D0714 / #150A24), dégradés violet → magenta → rose fuchsia (#7B2CBF → #C026D3 → #EC4899). Blanc pur pour les titres, gris clair (#C9C3D4) pour le texte secondaire.
+- **Style** : glassmorphism (cartes en verre dépoli, `backdrop-filter: blur`), bordures fines lumineuses (glow violet au hover), blobs flous en arrière-plan qui bougent lentement.
+- **Typographie** : police display bold pour les titres (type Space Grotesk / Clash Display / Poppins), police lisible pour le texte (Inter/Manrope). "Bannouri" en dégradé rose-violet.
+- **Icônes** : logos officiels pour chaque techno (Python, LLM, RAG, Spring Boot, .NET, NestJS, FastAPI, React, Next.js, MySQL, MongoDB, PostgreSQL, LangChain, OpenAI) en badges arrondis, glow au survol.
+- Petites notes manuscrites roses dispersées : "Dream. Code. Build ♡", "Code. Innovate. Impact ♡", "From idea to impact ♡", "Build Something Great ♡".
+
+## 🧭 Navbar (sticky, devient floue au scroll)
+
+Logo `</> Ghada Bannouri` à gauche | liens : Home · About · Skills · Projects · Certificates · Demo · Contact | bouton pill dégradé "⬇ Download CV" à droite.
+- Indicateur animé qui glisse sous le lien actif.
+- Sur mobile : menu hamburger animé, panneau latéral qui glisse depuis la droite (slide-in), fond glassmorphism.
+
+## 🎵 Lecteur de musique de fond (flottant, discret)
+
+- Ajouter un **bouton musical flottant** en bas à droite de l'écran (cercle glassmorphism ~56px, icône 🎵), toujours visible en `position: fixed`, au-dessus de tout le contenu.
+- Intégrer la musique via un **lecteur YouTube caché** (iframe `youtube.com/embed/xAR6N9N8e6U?autoplay=0&loop=1&playlist=xAR6N9N8e6U`), invisible à l'écran (taille 0 ou `display:none` mais fonctionnel via l'API YouTube IFrame), contrôlé en JS par le bouton flottant.
+- Comportement : au premier clic sur le bouton, la musique démarre en boucle (les navigateurs bloquent l'autoplay avec son tant qu'il n'y a pas d'interaction, donc prévoir ce bouton comme déclencheur). Un second clic met en pause.
+- Animation : quand la musique joue, afficher 3 petites barres façon égaliseur audio qui rebondissent en boucle à côté de l'icône (`keyframes` height animées, décalées). Quand en pause, les barres sont figées.
+- Le bouton pulse doucement (halo lumineux qui respire) pour attirer l'œil sans être intrusif.
+- Ajouter un slider discret (volume) qui apparaît au survol du bouton.
+
+## 1️⃣ Section Hero
+
+- Badge pill "🚀 Hello, I'm 👋".
+- Titre géant "Ghada Bannouri" avec effet typing animation (lettre par lettre) au chargement.
+- Sous-titre "Software Engineering Student" en dégradé animé (shine qui glisse en boucle).
+- Tagline "Building intelligent • Scalable • Modern Web Applications" en fade-in mot par mot (stagger).
+- 4 badges flottants : Web Development, AI & Machine Learning, LLM & RAG, Tool Calling (animation float verticale douce, décalée).
+- 2 CTA : "🚀 View My Projects" (rempli, dégradé, halo pulsé au hover, scale 1.05) et "✉️ Contact Me" (outline qui se remplit au hover).
+- Photo à droite (utiliser l'image fournie) dans une forme arrondie avec halo pulsé en fond, blobs flous en parallax léger, mini-icônes flottantes autour (`</>`, cœur, roue crantée).
+- Particules/étoiles scintillantes discrètes en arrière-plan.
+
+## 2️⃣ Section "My Skills"
+
+- Grille de badges tech (Spring Boot, NestJS, React JS, Django, Laravel, MongoDB, MySQL, PostgreSQL, LLM, RAG, Tool Calling, Python, .NET, FastAPI), apparition en scroll-reveal avec stagger.
+- Hover : léger soulèvement + glow + petit rebond de l'icône.
+- Illustration décorative (laptop, écouteurs, manette, plante) + note manuscrite "Code. Innovate. Impact ♡".
+
+## 3️⃣ Section "Top Projects" (avec démo + GitHub pour chaque projet)
+
+- Filtres pill cliquables : All / Web Apps / AI/ML / Full Stack, transition fade au clic.
+- 4 cartes projets glassmorphism, tag coloré en overlay ("Full Stack", "AI/ML") :
+  1. **SmartStudy AI** — plateforme d'apprentissage IA, plans d'étude personnalisés, RAG pour Q&A documents. Tags : Next.js, Spring Boot, PostgreSQL.
+  2. **Medical Image Classifier** — CNN pour détecter des maladies sur images médicales. Tags : Python, TensorFlow, Flask.
+  3. **E-commerce Platform** — paiement intégré, inventaire temps réel. Tags : Spring Boot, React, MySQL.
+  4. **AI Agent Assistant** — système multi-agents LLM, RAG, tool calling. Tags : LangChain, OpenAI, NestJS.
+- Chaque carte a **deux boutons clairement visibles** :
+  - "▶ Live Demo" → ouvre le lien de démo (vidéo ou déploiement live) dans une modale ou un nouvel onglet.
+  - "🐙 View on GitHub" → lien direct vers le repo GitHub (icône GitHub officielle, ouvre un nouvel onglet).
+  - Prévoir des variables/placeholders faciles à remplacer : `{{demo_link_1}}`, `{{github_link_1}}`, etc. pour chaque projet.
+- Animation carte : tilt 3D léger qui suit la souris, zoom léger de l'image, icône flèche "↗" en fade-in au hover.
+- Apparition en fade + slide-up au scroll, stagger 0.1s entre cartes.
+
+## 4️⃣ Section "Certificates" (nouvelle section)
+
+- Titre "🎓 Certificates & Achievements" + sous-titre "Continuous learning, continuous growth".
+- Grille de cartes certificats (glassmorphism, format portrait ou carte horizontale) contenant :
+  - Miniature/badge du certificat (image ou icône de la plateforme émettrice : Coursera, Udemy, Microsoft, AWS, etc. — utiliser des placeholders faciles à remplacer par les vraies images).
+  - Titre du certificat.
+  - Organisme émetteur + date.
+  - Bouton "🔗 View Certificate" qui ouvre le PDF/lien du certificat dans un nouvel onglet.
+- Animation : cartes en fade + slide-up au scroll, hover = léger zoom + glow doré/violet sur la bordure (pour rappeler la notion de "réussite").
+- Prévoir un carrousel horizontal scrollable sur mobile (swipe) si plus de 4 certificats.
+
+## 5️⃣ Section "Watch My Demo" (démo globale du portfolio/projets)
+
+- Bloc vidéo avec thumbnail, bouton play circulaire pulsé (halo qui s'étend en boucle), durée affichée.
+- Texte à droite : titre, description, boutons "▶ Watch Demo" et "🐙 View on GitHub" (lien vers le profil GitHub général).
+- Note manuscrite "From idea to impact ♡" avec flèche courbée en SVG.
+- Clic sur play → modale/lightbox vidéo, fond assombri, transition fade + scale.
+
+## 6️⃣ Section "About Me"
+
+- Texte de présentation percutant (passion pour créer des applications web innovantes et systèmes intelligents, transformer des idées en solutions avec Spring Boot, NestJS, React, Django, Laravel et l'IA).
+- 4 tags : Problem Solver, Fast Learner, Team Player, Dream Big — apparition en cascade.
+- Illustration bureau (laptop, livres "Learn / Code / Grow", plante) + note "Future Software Engineer ♡".
+- Timeline à droite (Education : Computer Science Engineering, En cours, 2023–Présent ; Experience : Internship / Personal Projects) avec ligne verticale qui se dessine progressivement au scroll.
+
+## 7️⃣ Section Contact / Footer
+
+- "Let's Work Together" + accroche + bouton "📩 Send Message" qui pulse.
+- Icônes réseaux (GitHub, LinkedIn, Email, X) en cercles glassmorphism, hover = rotation légère + glow coloré.
+- Note manuscrite "Build Something Great ♡" + flèche.
+- Footer : "© 2025 Ghada Bannouri | Software Engineering Student" à gauche, "Code · Learn · Build · Grow ♡" à droite.
+
+## ✨ Effets globaux à implémenter partout
+
+1. **Scroll reveal** (fade + translateY) via Intersection Observer sur toutes les sections, stagger sur les enfants.
+2. **Smooth scroll** natif entre les ancres.
+3. **Curseur personnalisé** optionnel (point qui suit la souris, grossit au survol des liens).
+4. **Boutons** : dégradé animé au hover, élévation avec glow, scale 1.03-1.05, transition 0.25-0.3s.
+5. **Blobs flous** en arrière-plan, déplacement lent en boucle (15-20s).
+6. **Glassmorphism cohérent** : `background: rgba(255,255,255,0.05)`, `backdrop-filter: blur(12px)`, bordure `1px solid rgba(255,255,255,0.1)`.
+7. **Responsive complet** mobile-first : navbar en hamburger, grilles en 1 colonne, hero en colonne, lecteur musique reste flottant en bas à droite même sur mobile.
+8. **Dark mode uniquement**.
+9. Utiliser Framer Motion (ou équivalent) pour toutes les animations d'entrée/hover.
+
+## 📄 Contenu et liens à utiliser
+
+- Email : ghadabannouri.221@gmail.com
+- GitHub : github.com/ghadabannourii
+- Musique de fond (lien à intégrer en embed YouTube) : https://www.youtube.com/watch?v=xAR6N9N8e6U
+- Prévoir des placeholders clairs et faciles à remplacer pour : les liens de démo de chaque projet, les liens GitHub de chaque projet, les images/fichiers des certificats.
+
+Génère le site en une seule page fluide, dans l'ordre : Hero → Skills → Projects (avec Demo + GitHub) → Certificates → Watch My Demo → About → Contact, avec le lecteur de musique flottant visible partout. Rendu final : sérieux technique + créativité, pour capter l'attention d'un recruteur en quelques secondes de scroll.
+
+This project was built with [Lovable](https://lovable.dev).
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/67693a06-1ec4-47bd-91e1-23ad5cc94dec).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+
+```sh
+git clone <this-repository-url>
+cd <repository-name>
+npm i
+npm run dev
+```
