@@ -28,8 +28,8 @@ export const profile = {
   cv: "/ghada-bannouri-cv.pdf",
   portrait,
   banner,
-  focus: ["Web Development", "AI & Machine Learning", "LLM & RAG", "Tool Calling"],
-  traits: ["Problem Solver", "Fast Learner", "Team Player", "Dream Big"],
+  focus: ["Web Development", "AI & Machine Learning", "LLM & RAG", "Tool Calling"] as const,
+  traits: ["Problem Solver", "Fast Learner", "Team Player", "Dream Big"] as const,
   caseNumber: "GB-2026",
 } as const;
 
