@@ -1,6 +1,17 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Bot, Mic, RotateCcw, Send, Sparkles, Volume2, VolumeX, X } from "lucide-react";
+import {
+  Bot,
+  Mic,
+  MicOff,
+  RotateCcw,
+  Send,
+  Sparkles,
+  Volume2,
+  VolumeX,
+  X,
+  Zap,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   answer,
@@ -40,43 +51,49 @@ const welcome: Record<Lang, string> = {
 
 const ui = {
   fr: {
-    title: "Assistant IA de Ghada",
-    subtitle: "RAG · voix · 3 langues",
-    placeholder: "Pose ta question…",
+    title: "Nova",
+    subtitle: "Assistant IA · Ghada",
+    badge: "RAG · voix · 3 langues",
+    placeholder: "Pose ta question à Nova…",
     send: "Envoyer",
     listening: "Je t'écoute…",
     sources: "Sources",
-    clear: "Effacer",
+    clear: "Nouvelle conversation",
     voice: "Voix",
     close: "Fermer",
-    open: "Ouvrir l'assistant IA",
-    thinking: "Nova réfléchit",
+    open: "Parler à Nova, l'assistant IA",
+    thinking: "Nova analyse…",
+    online: "en ligne",
   },
   en: {
-    title: "Ghada's AI assistant",
-    subtitle: "RAG · voice · 3 languages",
-    placeholder: "Ask a question…",
+    title: "Nova",
+    subtitle: "AI assistant · Ghada",
+    badge: "RAG · voice · 3 languages",
+    placeholder: "Ask Nova anything…",
     send: "Send",
     listening: "Listening…",
     sources: "Sources",
-    clear: "Clear",
+    clear: "New conversation",
     voice: "Voice",
     close: "Close",
-    open: "Open AI assistant",
-    thinking: "Nova is thinking",
+    open: "Talk to Nova, the AI assistant",
+    thinking: "Nova is thinking…",
+    online: "online",
   },
   ar: {
-    title: "المساعد الذكي لغادة",
-    subtitle: "RAG · صوت · 3 لغات",
-    placeholder: "اطرح سؤالك…",
+    title: "نوفا",
+    subtitle: "المساعد الذكي · غادة",
+    badge: "RAG · صوت · 3 لغات",
+    placeholder: "اسأل نوفا أي شيء…",
     send: "إرسال",
     listening: "أصغي إليك…",
     sources: "المصادر",
-    clear: "مسح",
+    clear: "محادثة جديدة",
     voice: "الصوت",
     close: "إغلاق",
-    open: "فتح المساعد الذكي",
-    thinking: "نوفا يفكر",
+    open: "تحدث مع نوفا",
+    thinking: "نوفا تفكر…",
+    online: "متصل",
   },
 } as const;
 
@@ -84,13 +101,13 @@ const languageName: Record<Lang, string> = { fr: "FR", en: "EN", ar: "AR" };
 let messageId = 0;
 const nextId = () => ++messageId;
 
-/** Tiny inline renderer for **bold** lines — avoids dangerouslySetInnerHTML. */
+/** Renders **bold** text and line breaks without dangerouslySetInnerHTML. */
 function RichText({ text }: { text: string }): ReactNode {
   return text.split("\n").map((line, lineIndex) => (
     <span key={lineIndex} className="block">
       {line.split(/(\*\*[^*]+\*\*)/g).map((part, partIndex) =>
         part.startsWith("**") && part.endsWith("**") ? (
-          <strong key={partIndex} className="font-bold text-foreground">
+          <strong key={partIndex} className="font-semibold text-foreground">
             {part.slice(2, -2)}
           </strong>
         ) : (
@@ -99,6 +116,53 @@ function RichText({ text }: { text: string }): ReactNode {
       )}
     </span>
   ));
+}
+
+/** Animated Nova avatar with pulse ring */
+function NovaAvatar({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+  const dims = size === "lg" ? "size-14" : size === "sm" ? "size-7" : "size-10";
+  const icon = size === "sm" ? "size-3.5" : "size-5";
+  const dot = size === "sm" ? "size-2.5" : "size-3";
+  return (
+    <span className={`relative shrink-0 grid ${dims} place-items-center`}>
+      <span
+        className={`absolute inset-0 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 animate-ping opacity-40`}
+      />
+      <span
+        className={`relative grid ${dims} place-items-center rounded-full bg-gradient-to-br from-primary to-secondary shadow-neon`}
+      >
+        <Bot className={`${icon} text-primary-foreground`} />
+      </span>
+      <span
+        className={`absolute -bottom-0.5 -right-0.5 ${dot} rounded-full border-2 border-background bg-emerald-400`}
+      />
+    </span>
+  );
+}
+
+/** Thinking indicator with animated dots */
+function ThinkingBubble({ label }: { label: string }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="flex items-start gap-2.5"
+    >
+      <NovaAvatar size="sm" />
+      <div className="flex items-center gap-2 rounded-2xl rounded-tl-sm border border-primary/20 bg-accent/40 px-4 py-2.5 text-[11px] text-muted-foreground backdrop-blur-sm">
+        <span className="flex gap-1">
+          {[0, 1, 2].map((dot) => (
+            <span
+              key={dot}
+              className="animate-bounce size-1.5 rounded-full bg-primary-bright"
+              style={{ animationDelay: `${dot * 0.18}s` }}
+            />
+          ))}
+        </span>
+        <span>{label}</span>
+      </div>
+    </motion.div>
+  );
 }
 
 export function AIAssistant({
@@ -132,6 +196,7 @@ export function AIAssistant({
   const recognitionRef = useRef<Recognition | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const langRef = useRef(lang);
   langRef.current = lang;
 
@@ -160,13 +225,19 @@ export function AIAssistant({
         { ...messages[0], text: welcome[lang] + extra, suggestions: quickPrompts[lang] },
       ]);
     }
-    // Only react to language / progress changes, not to every message.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang, signalsFound]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, thinking, open]);
+
+  // Focus input when panel opens
+  useEffect(() => {
+    if (!open) return;
+    const timer = setTimeout(() => inputRef.current?.focus(), 300);
+    return () => clearTimeout(timer);
+  }, [open]);
 
   const speak = (text: string, language: Lang) => {
     if (!autoSpeak || typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -177,8 +248,8 @@ export function AIAssistant({
     utterance.rate = 1.02;
     utterance.pitch = 1.05;
     const voices = window.speechSynthesis.getVoices();
-    const matching = voices.find((voice) =>
-      voice.lang.toLowerCase().startsWith(utterance.lang.slice(0, 2)),
+    const matching = voices.find((v) =>
+      v.lang.toLowerCase().startsWith(utterance.lang.slice(0, 2)),
     );
     if (matching) utterance.voice = matching;
     window.speechSynthesis.speak(utterance);
@@ -210,7 +281,7 @@ export function AIAssistant({
       ]);
       setThinking(false);
       speak(result.text, detected);
-    }, 420);
+    }, 480);
   };
 
   useEffect(() => {
@@ -270,64 +341,81 @@ export function AIAssistant({
   };
 
   const t = ui[lang];
-  const lastAssistant = [...messages].reverse().find((message) => message.role === "assistant");
+  const lastAssistant = [...messages].reverse().find((m) => m.role === "assistant");
 
   return (
     <>
+      {/* Floating trigger button */}
       <AnimatePresence>
         {!open && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.7 }}
+            initial={{ opacity: 0, scale: 0.6, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.6, y: 10 }}
+            transition={{ type: "spring", stiffness: 300, damping: 22 }}
             className="fixed bottom-5 right-5 z-[70]"
           >
-            <Button
+            <button
               onClick={() => onOpenChange(true)}
-              size="icon"
-              className="animate-pulse-ring size-14 border border-primary/60 bg-gradient-to-br from-primary to-secondary text-lg shadow-neon"
               aria-label={t.open}
               title={t.open}
+              className="group relative grid size-14 place-items-center rounded-full border border-primary/50 bg-gradient-to-br from-primary to-secondary shadow-neon transition-transform hover:scale-110 active:scale-95"
             >
-              <Sparkles className="size-6" />
-            </Button>
+              {/* outer pulse ring */}
+              <span className="animate-pulse-ring absolute inset-0 rounded-full border border-primary/40" />
+              <Sparkles className="size-6 text-primary-foreground transition-transform group-hover:rotate-12" />
+              {/* "Nova" label on hover */}
+              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-background/90 px-3 py-1 text-[10px] font-bold tracking-wider text-foreground opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                Ask Nova
+              </span>
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
 
+      {/* Chat panel */}
       <AnimatePresence>
         {open && (
           <motion.section
-            initial={{ opacity: 0, y: 30, scale: 0.96 }}
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.96 }}
-            transition={{ type: "spring", stiffness: 260, damping: 26 }}
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 280, damping: 28 }}
             dir={lang === "ar" ? "rtl" : "ltr"}
             aria-label={t.title}
-            className="glass-panel fixed bottom-4 right-3 z-[75] flex h-[min(76vh,38rem)] w-[min(94vw,26rem)] flex-col overflow-hidden rounded-2xl border-primary/40 shadow-neon sm:bottom-6 sm:right-6"
+            className="fixed bottom-4 right-3 z-[75] flex h-[min(80vh,42rem)] w-[min(96vw,27rem)] flex-col overflow-hidden rounded-2xl border border-primary/30 bg-[oklch(0.13_0.04_317/92%)] shadow-neon backdrop-blur-xl sm:bottom-6 sm:right-6"
           >
-            <header className="flex items-center gap-3 border-b border-border bg-accent/50 px-4 py-3">
-              <span className="relative grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-secondary text-primary-foreground">
-                <Bot className="size-5" />
-                <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-background bg-emerald-400" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <h2 className="truncate font-display text-sm font-bold">
-                  Nova{" "}
-                  <span className="font-normal text-muted-foreground">
-                    · {profile.firstName} AI
+            {/* Header */}
+            <header className="relative flex items-center gap-3 border-b border-border/60 px-4 py-3.5">
+              {/* subtle gradient glow behind header */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-secondary/10"
+              />
+
+              <NovaAvatar size="md" />
+
+              <div className="relative min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <h2 className="font-display text-sm font-bold">{t.title}</h2>
+                  <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-bright">
+                    <Zap className="mr-0.5 inline-block size-2.5" />
+                    RAG
                   </span>
-                </h2>
-                <p className="truncate text-[10px] uppercase tracking-wider text-primary-bright">
-                  {t.subtitle}
+                </div>
+                <p className="text-[10px] text-muted-foreground">
+                  {t.subtitle} <span className="text-emerald-400">· {t.online}</span>
                 </p>
               </div>
-              <div className="flex items-center gap-1">
+
+              {/* Controls */}
+              <div className="relative flex items-center gap-0.5">
+                {/* Language selector */}
                 <select
                   value={lang}
-                  onChange={(event) => setLang(event.target.value as Lang)}
+                  onChange={(e) => setLang(e.target.value as Lang)}
                   aria-label="Language"
-                  className="rounded-full border border-border bg-background/60 px-2 py-1 text-[10px] font-bold text-foreground outline-none focus:border-primary"
+                  className="cursor-pointer rounded-lg border border-border/60 bg-background/50 px-2 py-1 text-[10px] font-bold text-foreground outline-none transition-colors focus:border-primary hover:border-primary/60"
                 >
                   {(Object.keys(languageName) as Lang[]).map((code) => (
                     <option key={code} value={code}>
@@ -335,133 +423,165 @@ export function AIAssistant({
                     </option>
                   ))}
                 </select>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="size-8"
+
+                <button
                   onClick={() => {
-                    setAutoSpeak((value) => !value);
+                    setAutoSpeak((v) => !v);
                     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
                   }}
-                  aria-label={autoSpeak ? `${t.voice}: on` : `${t.voice}: off`}
+                  aria-label={autoSpeak ? "Désactiver la voix" : "Activer la voix"}
                   title={autoSpeak ? "Voice on" : "Voice off"}
+                  className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground"
                 >
                   {autoSpeak ? (
-                    <Volume2 className="size-4 text-primary-bright" />
+                    <Volume2 className="size-3.5 text-primary-bright" />
                   ) : (
-                    <VolumeX className="size-4" />
+                    <VolumeX className="size-3.5" />
                   )}
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="size-8"
+                </button>
+
+                <button
                   onClick={reset}
                   aria-label={t.clear}
                   title={t.clear}
+                  className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground"
                 >
-                  <RotateCcw className="size-4" />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="size-8"
+                  <RotateCcw className="size-3.5" />
+                </button>
+
+                <button
                   onClick={() => onOpenChange(false)}
                   aria-label={t.close}
+                  className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent/60 hover:text-rose-400"
                 >
-                  <X className="size-4" />
-                </Button>
+                  <X className="size-3.5" />
+                </button>
               </div>
             </header>
 
+            {/* Messages area */}
             <div
               ref={scrollRef}
-              className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
+              className="nova-scrollbar flex-1 space-y-4 overflow-y-auto px-4 py-5"
               aria-live="polite"
+              aria-atomic="false"
             >
-              {messages.map((message) => (
-                <div
+              {messages.map((message, idx) => (
+                <motion.div
                   key={message.id}
-                  className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: idx === messages.length - 1 ? 0 : 0 }}
+                  className={`flex items-end gap-2.5 ${message.role === "user" ? "flex-row-reverse" : "flex-row"}`}
                 >
-                  <div
-                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-6 ${message.role === "user" ? "rounded-br-sm bg-primary text-primary-foreground" : "rounded-bl-sm border border-border bg-background/70 text-muted-foreground"}`}
-                  >
-                    <RichText text={message.text} />
+                  {/* Avatar — assistant only */}
+                  {message.role === "assistant" && <NovaAvatar size="sm" />}
+
+                  <div className={`max-w-[84%] space-y-1.5`}>
+                    <div
+                      className={`rounded-2xl px-3.5 py-2.5 text-[12.5px] leading-[1.65] ${
+                        message.role === "user"
+                          ? "rounded-br-sm bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-sm"
+                          : "rounded-tl-sm border border-border/50 bg-accent/30 text-foreground/90 backdrop-blur-sm"
+                      }`}
+                    >
+                      <RichText text={message.text} />
+                    </div>
+
+                    {/* Sources */}
                     {message.sources.length > 0 && (
-                      <p className="mt-2 border-t border-border pt-1.5 text-[9px] uppercase tracking-wider text-primary-bright/80">
+                      <p className="flex items-center gap-1 px-1 text-[9px] font-semibold uppercase tracking-wider text-primary-bright/70">
+                        <span className="size-1 rounded-full bg-primary-bright/60" />
                         {t.sources}: {message.sources.join(" · ")}
                       </p>
                     )}
                   </div>
-                </div>
+                </motion.div>
               ))}
 
-              {thinking && (
-                <div className="flex justify-start">
-                  <div className="flex items-center gap-2 rounded-2xl rounded-bl-sm border border-border bg-background/70 px-4 py-3 text-[11px] text-muted-foreground">
-                    <span className="flex gap-1">
-                      {[0, 1, 2].map((dot) => (
-                        <span
-                          key={dot}
-                          className="animate-bounce size-1.5 rounded-full bg-primary-bright"
-                          style={{ animationDelay: `${dot * 0.15}s` }}
-                        />
-                      ))}
-                    </span>
-                    {t.thinking}
-                  </div>
-                </div>
-              )}
+              {/* Thinking animation */}
+              {thinking && <ThinkingBubble label={t.thinking} />}
 
-              {!thinking && lastAssistant?.suggestions.length ? (
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {lastAssistant.suggestions.map((suggestion) => (
-                    <button
-                      key={suggestion.label}
-                      onClick={() => send(suggestion.prompt)}
-                      className="rounded-full border border-primary/40 bg-accent/60 px-2.5 py-1 text-[10px] font-semibold text-foreground transition-colors hover:border-primary hover:bg-primary/20"
-                    >
-                      {suggestion.label}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
+              {/* Quick suggestion chips */}
+              <AnimatePresence>
+                {!thinking && lastAssistant?.suggestions.length ? (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="flex flex-wrap gap-1.5 pt-1"
+                  >
+                    {lastAssistant.suggestions.map((s, i) => (
+                      <motion.button
+                        key={s.label}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: i * 0.06 }}
+                        onClick={() => send(s.prompt)}
+                        className="rounded-full border border-primary/30 bg-primary/8 px-2.5 py-1 text-[10px] font-semibold text-foreground/80 transition-all hover:border-primary/60 hover:bg-primary/15 hover:text-foreground active:scale-95"
+                      >
+                        {s.label}
+                      </motion.button>
+                    ))}
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
             </div>
 
+            {/* Input bar */}
             <form
               onSubmit={onSubmit}
-              className="flex items-center gap-2 border-t border-border bg-accent/40 p-3"
+              className="relative flex items-center gap-2 border-t border-border/50 bg-background/40 px-3 py-3 backdrop-blur-sm"
             >
+              {/* Listening indicator */}
+              <AnimatePresence>
+                {listening && (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="absolute inset-x-0 -top-7 flex items-center justify-center gap-2 text-[10px] font-semibold text-rose-300"
+                  >
+                    <span className="size-1.5 animate-pulse rounded-full bg-rose-400" />
+                    {t.listening}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
               {speechSupported && (
-                <Button
+                <button
                   type="button"
-                  variant="icon"
-                  size="icon"
                   onClick={toggleListening}
                   aria-label={t.listening}
-                  title={t.listening}
-                  className={`size-9 shrink-0 ${listening ? "border-rose-400 text-rose-300" : ""}`}
+                  className={`grid size-9 shrink-0 place-items-center rounded-xl transition-all ${
+                    listening
+                      ? "border border-rose-400/60 bg-rose-400/15 text-rose-300"
+                      : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                  }`}
                 >
-                  <Mic className="size-4" />
-                </Button>
+                  {listening ? <MicOff className="size-4" /> : <Mic className="size-4" />}
+                </button>
               )}
+
               <input
+                ref={inputRef}
                 value={input}
-                onChange={(event) => setInput(event.target.value)}
+                onChange={(e) => setInput(e.target.value)}
                 placeholder={t.placeholder}
                 aria-label={t.placeholder}
-                className="h-10 min-w-0 flex-1 rounded-full border border-border bg-background/80 px-4 text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-primary"
+                disabled={thinking}
+                className="h-10 min-w-0 flex-1 rounded-xl border border-border/50 bg-background/60 px-4 text-[12.5px] text-foreground outline-none placeholder:text-muted-foreground/60 transition-colors focus:border-primary/60 disabled:opacity-60"
               />
-              <Button
+
+              <motion.button
                 type="submit"
-                size="icon"
-                className="size-10 shrink-0"
-                aria-label={t.send}
+                whileTap={{ scale: 0.9 }}
                 disabled={!input.trim() || thinking}
+                aria-label={t.send}
+                className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-sm transition-all hover:shadow-neon disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Send className="size-4" />
-              </Button>
+              </motion.button>
             </form>
           </motion.section>
         )}

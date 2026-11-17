@@ -304,27 +304,37 @@
 .aurora-one {
   left: -16%;
   top: -12%;
-  width: 46rem;
-  height: 46rem;
-  background: radial-gradient(circle, var(--primary) 0%, transparent 68%);
-  animation: aurora-drift 24s ease-in-out infinite;
+  width: 52rem;
+  height: 52rem;
+  background: radial-gradient(circle, var(--primary) 0%, transparent 65%);
+  animation: aurora-drift 22s ease-in-out infinite;
 }
 .aurora-two {
   right: -14%;
   top: 22%;
-  width: 40rem;
-  height: 40rem;
-  background: radial-gradient(circle, var(--secondary) 0%, transparent 68%);
-  animation: aurora-drift 30s ease-in-out infinite reverse;
+  width: 44rem;
+  height: 44rem;
+  background: radial-gradient(circle, var(--secondary) 0%, transparent 65%);
+  animation: aurora-drift 28s ease-in-out infinite reverse;
 }
 .aurora-three {
   left: 24%;
   bottom: -24%;
-  width: 38rem;
-  height: 38rem;
-  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
-  opacity: 0.16;
-  animation: aurora-drift 36s ease-in-out infinite;
+  width: 42rem;
+  height: 42rem;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 68%);
+  opacity: 0.18;
+  animation: aurora-drift 34s ease-in-out infinite;
+}
+/* Fourth aurora blob for more depth */
+.aurora-four {
+  right: 30%;
+  top: 55%;
+  width: 30rem;
+  height: 30rem;
+  background: radial-gradient(circle, var(--primary-bright) 0%, transparent 70%);
+  opacity: 0.12;
+  animation: aurora-drift 40s ease-in-out infinite reverse;
 }
 .noise-overlay {
   position: absolute;
@@ -392,4 +402,26 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ── Nova AI Assistant scrollbar ───────────────────────────────── */
+.nova-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--primary) 35%, transparent) transparent;
+}
+.nova-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.nova-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.nova-scrollbar::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--primary) 35%, transparent);
+  border-radius: 999px;
+}
+
+/* ── Project card expanded detail ─────────────────────────────── */
+@keyframes expand-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }

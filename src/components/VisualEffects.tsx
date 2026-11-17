@@ -15,6 +15,7 @@ export function AuroraBackground() {
       <div className="aurora aurora-one" />
       <div className="aurora aurora-two" />
       <div className="aurora aurora-three" />
+      <div className="aurora aurora-four" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--foreground)_13%,transparent)_1px,transparent_1px)] bg-[size:44px_44px] opacity-[0.14]" />
       <div className="noise-overlay" />
       <div className="scanlines" />
@@ -48,35 +49,48 @@ export function Marquee({ items }: { items: string[] }) {
   );
 }
 
-/** Editorial band between chapters, inspired by the reference's "case file" interstitials. */
+/** Editorial band between sections — clean horizontal rule with label. */
 export function ChapterDivider({
-  number,
   title,
   note,
   stamp,
+  number,
 }: {
-  number: string;
   title: string;
-  note: string;
+  note?: string;
   stamp?: string;
+  /** @deprecated number is no longer rendered; kept for backward compat */
+  number?: string;
 }) {
   return (
     <div aria-hidden className="relative z-10 mx-auto max-w-7xl px-5 lg:px-8">
-      <motion.div {...softReveal} className="relative flex items-center gap-4 overflow-hidden py-7">
-        <span className="chapter-ghost font-display text-7xl font-bold leading-none sm:text-8xl">
-          {number}
-        </span>
-        <span className="h-px flex-1 bg-gradient-to-r from-transparent via-border-strong to-transparent" />
-        <span className="flex items-center gap-2 rounded-full border border-gold/30 bg-background/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.2em] text-gold">
-          <span className="size-1.5 animate-pulse rounded-full bg-gold" />
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.5 }}
+        className="relative flex items-center gap-4 overflow-hidden py-6"
+      >
+        {/* Left line */}
+        <span className="h-px flex-1 bg-gradient-to-r from-transparent to-border-strong/70" />
+
+        {/* Centre pill */}
+        <span className="flex shrink-0 items-center gap-2.5 rounded-full border border-gold/25 bg-background/80 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[.18em] text-gold backdrop-blur-sm">
+          <span className="size-1.5 animate-pulse rounded-full bg-gold/80" />
           {title}
+          {note && (
+            <span className="hidden font-normal normal-case tracking-normal text-muted-foreground/70 sm:inline">
+              · {note}
+            </span>
+          )}
         </span>
-        <span className="hidden text-[10px] uppercase tracking-[.2em] text-muted-foreground/70 sm:block">
-          {note}
-        </span>
-        <span className="h-px flex-1 bg-gradient-to-r from-transparent via-border-strong to-transparent" />
+
+        {/* Right line */}
+        <span className="h-px flex-1 bg-gradient-to-l from-transparent to-border-strong/70" />
+
+        {/* Stamp */}
         {stamp && (
-          <span className="chapter-stamp hidden font-mono text-[10px] font-bold uppercase tracking-[.3em] text-gold/90 md:block">
+          <span className="chapter-stamp hidden font-mono text-[9px] font-bold uppercase tracking-[.3em] text-gold/70 md:block">
             {stamp}
           </span>
         )}

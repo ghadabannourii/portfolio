@@ -119,7 +119,7 @@ function detectIntent(query: string): Intent {
   if (/e.?commerce|boutique|store|payment|inventaire|inventory|متجر|تجار/.test(q)) return "project";
   if (/agent|langchain|tool calling|وكيل|وكلاء/.test(q)) return "project";
   if (
-    /comment (tu|vous|fonctionnes|fonctionnez|marches)|how (do you|does) (you|this|it) work|what are you|qui es tu assistant|من انت ايها المساعد|كيف تعمل/.test(
+    /comment (tu|vous|fonctionnes|fonctionnez|marches)|how (do you|does) (you|this|it) work|what are you|qui es tu assistant|من انت ايها المساعد|كيف تعمل|nova/.test(
       q,
     )
   )
@@ -146,6 +146,12 @@ function detectIntent(query: string): Intent {
     return "certificates";
   if (
     /contact|email|e mail|mail|joindre|reach|github|linkedin|écrire|ecrire|تواصل|بريد|ايميل/.test(q)
+  )
+    return "contact";
+  if (
+    /disponible|available|hire|recruit|recruteur|embauche|opportunité|opportunity|job|poste|cdi|توظيف|فرصة|متاح/.test(
+      q,
+    )
   )
     return "contact";
   if (
@@ -222,29 +228,29 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   overview: {
     fr: {
       text: () =>
-        `Voici le briefing sur **${profile.name}** 👋\n\n• **Qui ?** Étudiante en 4ème année de génie logiciel, actuellement en stage Cloud & Fintech chez Excellia Solutions.\n• **Quoi ?** Elle conçoit des applications web intelligentes et évolutives : ${profile.focus.join(", ")}.\n• **Avec quoi ?** ${skillGroups[0]!.items.slice(0, 5).join(", ")} côté backend, et ${skillGroups[2]!.items.join(", ")} côté IA.\n\nElle a également livré 4 projets sélectionnés et collectionne les certifications Cloud & AI. Tu veux que je détaille un point ?`,
+        `Voici le briefing sur **${profile.name}** 👋\n\n• **Qui ?** Étudiante en 4ème année de génie logiciel — actuellement en stage Cloud & Fintech chez Excellia Solutions. Ouverte aux opportunités.\n• **Ce qu'elle construit** — Applications web intelligentes : ${profile.focus.slice(0, 3).join(", ")}.\n• **Stack** — ${skillGroups[0]!.items.slice(0, 4).join(", ")} côté backend · ${skillGroups[2]!.items.join(", ")} côté IA.\n• **Projets** — 4 projets livrés, dont un système multi-agents LLM et une plateforme RAG.\n\nTu veux que j'approfondisse un point ?`,
       suggestions: [
-        { label: "Voir les projets", prompt: "Parle-moi de ses projets" },
-        { label: "Stack technique", prompt: "Quelles sont ses compétences ?" },
-        { label: "Parcours", prompt: "Parle-moi de son parcours" },
+        { label: "Ses projets", prompt: "Parle-moi de ses projets" },
+        { label: "Stack & IA", prompt: "Quelles sont ses compétences ?" },
+        { label: "La contacter", prompt: "Comment contacter Ghada ?" },
       ],
     },
     en: {
       text: () =>
-        `Here's the briefing on **${profile.name}** 👋\n\n• **Who?** Fourth-year Software Engineering student, currently a Cloud & Fintech intern at Excellia Solutions.\n• **What?** She designs intelligent, scalable web applications: ${profile.focus.join(", ")}.\n• **With what?** ${skillGroups[0]!.items.slice(0, 5).join(", ")} on the backend, plus ${skillGroups[2]!.items.join(", ")} for AI.\n\nShe has shipped four selected projects and keeps collecting Cloud & AI certifications. Want me to go deeper?`,
+        `Here's the briefing on **${profile.name}** 👋\n\n• **Who?** Fourth-year Software Engineering student — currently a Cloud & Fintech intern at Excellia Solutions. Open to opportunities.\n• **What she builds** — Intelligent web applications: ${profile.focus.slice(0, 3).join(", ")}.\n• **Stack** — ${skillGroups[0]!.items.slice(0, 4).join(", ")} on the backend · ${skillGroups[2]!.items.join(", ")} for AI.\n• **Projects** — 4 shipped projects, including a multi-agent LLM system and a RAG platform.\n\nWant me to dig deeper on any point?`,
       suggestions: [
-        { label: "See projects", prompt: "Tell me about her projects" },
-        { label: "Tech stack", prompt: "What are her skills?" },
-        { label: "Background", prompt: "Tell me about her background" },
+        { label: "Her projects", prompt: "Tell me about her projects" },
+        { label: "Stack & AI", prompt: "What are her skills?" },
+        { label: "Contact her", prompt: "How can I contact Ghada?" },
       ],
     },
     ar: {
       text: () =>
-        `إليك نبذة عن **${profile.name}** 👋\n\n• **من هي؟** طالبة في السنة الرابعة هندسة برمجيات، وتتدرب حالياً في مجال السحابة والتقنية المالية.\n• **ماذا تبني؟** تطبيقات ويب ذكية وقابلة للتوسع: ${profile.focus.join("، ")}.\n• **بماذا؟** ${skillGroups[0]!.items.slice(0, 5).join("، ")} في الخوادم، و${skillGroups[2]!.items.join("، ")} في الذكاء الاصطناعي.\n\nأنجزت أربعة مشاريع مختارة وتحصل باستمرار على شهادات في السحابة والذكاء الاصطناعي. هل تريد التفاصيل؟`,
+        `إليك نبذة عن **${profile.name}** 👋\n\n• **من هي؟** طالبة في السنة الرابعة هندسة برمجيات — تتدرب حالياً في مجال السحابة والتقنية المالية. منفتحة على الفرص.\n• **ما تبنيه** — تطبيقات ويب ذكية: ${profile.focus.slice(0, 3).join("، ")}.\n• **الأدوات** — ${skillGroups[0]!.items.slice(0, 4).join("، ")} في الخوادم · ${skillGroups[2]!.items.join("، ")} في الذكاء الاصطناعي.\n• **المشاريع** — 4 مشاريع منجزة، منها نظام وكلاء LLM متعددين ومنصة RAG.\n\nهل تريد التعمق في نقطة معينة؟`,
       suggestions: [
-        { label: "المشاريع", prompt: "حدثني عن مشاريعها" },
-        { label: "المهارات", prompt: "ما هي مهاراتها؟" },
-        { label: "المسار", prompt: "حدثني عن مسارها" },
+        { label: "مشاريعها", prompt: "حدثني عن مشاريعها" },
+        { label: "المهارات والذكاء الاصطناعي", prompt: "ما هي مهاراتها؟" },
+        { label: "التواصل", prompt: "كيف أتواصل مع غادة؟" },
       ],
     },
   },
@@ -381,7 +387,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   contact: {
     fr: {
       text: () =>
-        `Pour échanger avec Ghada :\n\n• **Email** — ${profile.email}\n• **GitHub** — ${profile.github}\n\nSon CV est téléchargeable directement depuis le portfolio.`,
+        `Pour échanger avec Ghada :\n\n• **Email** — ${profile.email}\n• **Email universitaire** — ${profile.outlook}\n• **Téléphone** — ${profile.phone}\n• **LinkedIn** — ${profile.linkedin}\n• **GitHub** — ${profile.github}\n\nSon CV est téléchargeable directement depuis le portfolio.`,
       suggestions: [
         { label: "Qui est Ghada ?", prompt: "Qui est Ghada ?" },
         { label: "Ses projets", prompt: "Parle-moi de ses projets" },
@@ -389,7 +395,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     en: {
       text: () =>
-        `To get in touch with Ghada:\n\n• **Email** — ${profile.email}\n• **GitHub** — ${profile.github}\n\nHer CV is downloadable directly from the portfolio.`,
+        `To get in touch with Ghada:\n\n• **Email** — ${profile.email}\n• **University email** — ${profile.outlook}\n• **Phone** — ${profile.phone}\n• **LinkedIn** — ${profile.linkedin}\n• **GitHub** — ${profile.github}\n\nHer CV is downloadable directly from the portfolio.`,
       suggestions: [
         { label: "Who is Ghada?", prompt: "Who is Ghada?" },
         { label: "Her projects", prompt: "Tell me about her projects" },
@@ -397,7 +403,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     ar: {
       text: () =>
-        `للتواصل مع غادة:\n\n• **البريد** — ${profile.email}\n• **جيت هاب** — ${profile.github}\n\nيمكن تحميل سيرتها الذاتية مباشرة من الموقع.`,
+        `للتواصل مع غادة:\n\n• **البريد** — ${profile.email}\n• **البريد الجامعي** — ${profile.outlook}\n• **الهاتف** — ${profile.phone}\n• **لينكد إن** — ${profile.linkedin}\n• **جيت هاب** — ${profile.github}\n\nيمكن تحميل سيرتها الذاتية مباشرة من الموقع.`,
       suggestions: [
         { label: "من هي غادة؟", prompt: "من هي غادة؟" },
         { label: "مشاريعها", prompt: "حدثني عن مشاريعها" },
@@ -407,26 +413,29 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   assistant: {
     fr: {
       text: () =>
-        `Je suis **Nova** 🤖, un assistant RAG : je récupère des passages du portfolio de Ghada (profil, projets, compétences, parcours) et je compose une réponse à partir de ces sources uniquement. Pas de clé API nécessaire, et je parle français, anglais et arabe.`,
+        `Je suis **Nova** 🤖 — un assistant RAG construit par Ghada pour son portfolio.\n\nJe récupère des passages de sa base de connaissances (profil, projets, compétences, parcours, certifications) et je compose des réponses uniquement à partir de ces sources. Aucune clé API, aucun appel externe — tout tourne en local dans ton navigateur.\n\nJe parle français, anglais et arabe, et je peux lire mes réponses à voix haute. Je suis la preuve vivante qu'elle sait construire des systèmes IA qui fonctionnent.`,
       suggestions: [
         { label: "Qui est Ghada ?", prompt: "Qui est Ghada ?" },
-        { label: "Ses projets", prompt: "Parle-moi de ses projets" },
+        { label: "Ses projets IA", prompt: "Parle-moi de ses projets IA" },
+        { label: "Sa stack AI", prompt: "Quelles sont ses compétences en IA ?" },
       ],
     },
     en: {
       text: () =>
-        `I'm **Nova** 🤖, a RAG assistant: I retrieve passages from Ghada's portfolio (profile, projects, skills, background) and compose answers only from those sources. No API key needed, and I speak English, French and Arabic.`,
+        `I'm **Nova** 🤖 — a RAG assistant built by Ghada for her portfolio.\n\nI retrieve passages from her knowledge base (profile, projects, skills, background, certifications) and compose answers only from those sources. No API key, no external call — everything runs locally in your browser.\n\nI speak French, English and Arabic, and I can read my answers aloud. I'm living proof that she knows how to build AI systems that work.`,
       suggestions: [
         { label: "Who is Ghada?", prompt: "Who is Ghada?" },
-        { label: "Her projects", prompt: "Tell me about her projects" },
+        { label: "Her AI projects", prompt: "Tell me about her AI projects" },
+        { label: "Her AI stack", prompt: "What are her AI skills?" },
       ],
     },
     ar: {
       text: () =>
-        `أنا **نوفا** 🤖، مساعد يعتمد على RAG: أسترجع مقاطع من موقع غادة (الملف الشخصي، المشاريع، المهارات، المسار) وأبني الإجابة من هذه المصادر فقط. لا يحتاج مفتاح API، وأتحدث العربية والفرنسية والإنجليزية.`,
+        `أنا **نوفا** 🤖 — مساعد RAG بناته غادة لمحفظتها.\n\nأسترجع مقاطع من قاعدة معرفتها (الملف الشخصي والمشاريع والمهارات والمسار والشهادات) وأبني الإجابات من هذه المصادر فقط. لا مفتاح API، لا نداء خارجي — كل شيء يعمل محلياً في متصفحك.\n\nأتحدث الفرنسية والإنجليزية والعربية ويمكنني قراءة إجاباتي بصوت عالٍ. أنا دليل حي على أنها تعرف كيف تبني أنظمة ذكاء اصطناعي تعمل.`,
       suggestions: [
         { label: "من هي غادة؟", prompt: "من هي غادة؟" },
-        { label: "مشاريعها", prompt: "حدثني عن مشاريعها" },
+        { label: "مشاريع الذكاء الاصطناعي", prompt: "حدثني عن مشاريعها في الذكاء الاصطناعي" },
+        { label: "مهاراتها في الذكاء الاصطناعي", prompt: "ما هي مهاراتها في الذكاء الاصطناعي؟" },
       ],
     },
   },
@@ -444,16 +453,19 @@ const DEFAULT_SUGGESTIONS: Record<Lang, Suggestion[]> = {
   fr: [
     { label: "Qui est Ghada ?", prompt: "Qui est Ghada ?" },
     { label: "Ses projets", prompt: "Parle-moi de ses projets" },
+    { label: "Stack & IA", prompt: "Quelles sont ses compétences en IA ?" },
     { label: "La contacter", prompt: "Comment contacter Ghada ?" },
   ],
   en: [
     { label: "Who is Ghada?", prompt: "Who is Ghada?" },
     { label: "Her projects", prompt: "Tell me about her projects" },
+    { label: "Stack & AI", prompt: "What are her AI skills?" },
     { label: "Contact her", prompt: "How can I contact Ghada?" },
   ],
   ar: [
     { label: "من هي غادة؟", prompt: "من هي غادة؟" },
     { label: "مشاريعها", prompt: "حدثني عن مشاريعها" },
+    { label: "مهارات الذكاء الاصطناعي", prompt: "ما هي مهاراتها في الذكاء الاصطناعي؟" },
     { label: "التواصل", prompt: "كيف أتواصل مع غادة؟" },
   ],
 };

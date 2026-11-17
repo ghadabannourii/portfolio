@@ -1,6 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion, useScroll } from "motion/react";
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import {
   ArrowRight,
   Award,
@@ -21,7 +28,7 @@ import {
   Menu,
   Mic2,
   Music2,
-  Pause,
+  Phone,
   Play,
   Radio,
   Rocket,
@@ -64,6 +71,7 @@ import {
   Typewriter,
 } from "@/components/VisualEffects";
 import { useSignalHunt } from "@/hooks/use-signal-hunt";
+import { buildMailto } from "@/lib/mailto";
 import { trackShine } from "@/lib/track-shine";
 import {
   certificates,
@@ -137,6 +145,8 @@ const profileCard = `{
   "name": "${profile.name}",
   "role": "${profile.role}",
   "current": "${profile.current}",
+  "email": "${profile.email}",
+  "phone": "${profile.phone}",
   "focus": ["Web", "AI / LLM", "Cloud"],
   "available_for": "great ideas"
 }`;
@@ -168,7 +178,8 @@ function Portfolio() {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [assistantPrompt, setAssistantPrompt] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [emailCopied, setEmailCopied] = useState(false);
+  const [copiedValue, setCopiedValue] = useState<string | null>(null);
+  const [message, setMessage] = useState({ name: "", email: "", text: "" });
   const playerRef = useRef<HTMLIFrameElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -221,28 +232,37 @@ function Portfolio() {
     if (prompt) setAssistantPrompt(prompt);
     setAssistantOpen(true);
   };
-  const copyEmail = async () => {
+  const copyText = async (value: string, label: string) => {
+    const done = () => {
+      setCopiedValue(value);
+      toast.success(`${label} copié`, { description: value });
+      window.setTimeout(() => {
+        setCopiedValue((current) => (current === value ? null : current));
+      }, 1800);
+    };
     try {
-      await navigator.clipboard.writeText(profile.email);
-      setEmailCopied(true);
-      toast.success("E-mail copié", { description: profile.email });
-      window.setTimeout(() => setEmailCopied(false), 1800);
+      await navigator.clipboard.writeText(value);
+      done();
     } catch {
       const field = document.createElement("textarea");
-      field.value = profile.email;
+      field.value = value;
       field.style.position = "fixed";
       field.style.opacity = "0";
       document.body.appendChild(field);
       field.select();
       const copied = document.execCommand("copy");
       field.remove();
-      if (copied) {
-        setEmailCopied(true);
-        toast.success("E-mail copié", { description: profile.email });
-      } else {
-        toast.error("Copie impossible", { description: profile.email });
-      }
+      if (copied) done();
+      else toast.error("Copie impossible", { description: value });
     }
+  };
+  const emailCopied = copiedValue === profile.email;
+  const copyEmail = () => copyText(profile.email, "E-mail");
+  const sendMessage = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    window.location.href = buildMailto(message.name, message.email, message.text);
+    toast.success("Message prêt", { description: "Votre messagerie va s'ouvrir." });
+    setMessage({ name: "", email: "", text: "" });
   };
 
   return (
@@ -399,72 +419,137 @@ function Portfolio() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-background/60" />
         </div>
         <div className="relative z-10">
+          {/* Status badge — editorial strip like Aya Aidi */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-gold"
+            transition={{ duration: 0.5 }}
+            className="mb-6 flex flex-wrap items-center gap-3"
           >
-            <Radio className="size-3.5" /> Dossier {profile.caseNumber} · Portfolio 2026
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-gold">
+              <Radio className="size-3.5" /> {profile.caseNumber} · 2026
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-emerald-300">
+              <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
+              Open to opportunities
+            </span>
           </motion.div>
+
+          <p className="mb-2 font-mono text-[10px] uppercase tracking-[.3em] text-muted-foreground/60">
+            Subject · The case of
+          </p>
+
+          {/* Name — oversized editorial style */}
           <h1
             id="home-title"
-            className="font-display text-5xl font-bold leading-[.95] sm:text-7xl lg:text-[5.5rem]"
+            className="font-display text-5xl font-bold leading-[.92] tracking-tight sm:text-7xl lg:text-[5.8rem]"
           >
-            Ghada <span className="text-gradient animate-shine">Bannouri</span>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="block"
+            >
+              Ghada
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-gradient animate-shine block"
+            >
+              Bannouri
+            </motion.span>
           </h1>
+
+          {/* Role — clean, single line */}
+          <motion.p
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.35, duration: 0.5 }}
+            className="mt-5 font-display text-lg font-semibold text-muted-foreground sm:text-xl"
+          >
+            Software Engineering Student
+            <span className="mx-3 text-primary/50">·</span>
+            <span className="text-primary-bright">Cloud &amp; Fintech</span>
+          </motion.p>
+
+          {/* Bio — straight and direct, no filler */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="text-gradient animate-shine mt-4 font-display text-2xl font-semibold sm:text-4xl"
+            transition={{ delay: 0.5 }}
+            className="mt-4 max-w-[46ch] text-sm leading-7 text-muted-foreground"
           >
-            Software Engineering Student
+            I build intelligent, scalable web applications — from RAG pipelines and LLM agents to
+            full-stack products. Currently interning at{" "}
+            <strong className="font-semibold text-foreground">Excellia Solutions</strong>.
           </motion.p>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">
-            {profile.headline} Currently interning in{" "}
-            <strong className="text-foreground">Cloud &amp; Fintech</strong> — and always shipping
-            something new.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[.12em] text-muted-foreground">
+
+          {/* Focus tags — horizontal, spaced */}
+          <div className="mt-5 flex flex-wrap gap-2">
             {profile.focus.map((word, index) => (
               <motion.span
                 key={word}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.65 + index * 0.15 }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.6 + index * 0.08 }}
+                className="rounded-full border border-border/60 bg-accent/40 px-3 py-1 text-[10px] font-semibold text-muted-foreground"
               >
-                {index > 0 && <span className="mr-3 text-primary">•</span>}
                 {word}
               </motion.span>
             ))}
           </div>
+
+          {/* CTAs */}
           <div className="mt-8 flex flex-wrap gap-3">
             <Magnetic>
               <Button asChild size="lg">
                 <a href="#projects">
-                  <Rocket className="size-4" /> Explore my work <ArrowRight className="size-4" />
+                  <Rocket className="size-4" /> See my work <ArrowRight className="size-4" />
                 </a>
               </Button>
             </Magnetic>
             <Magnetic strength={0.18}>
               <Button size="lg" variant="outline" onClick={() => askNova()}>
-                <Sparkles className="size-4" /> Ask Nova (AI)
+                <Sparkles className="size-4" /> Ask Nova
               </Button>
             </Magnetic>
           </div>
-          <div className="mt-5 flex flex-wrap items-center gap-4 text-[10px] text-muted-foreground">
-            <span className="flex items-center gap-1.5 font-semibold text-emerald-300">
-              <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" /> Open to
-              opportunities
+
+          {/* Footer micro-info */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.9 }}
+            className="mt-6 flex flex-wrap items-center gap-4 text-[10px] text-muted-foreground/70"
+          >
+            <span className="flex items-center gap-1.5">
+              <span className="rounded border border-border px-1.5 py-0.5 font-mono">⌘ K</span>
+              quick search
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="rounded border border-border px-1.5 py-0.5 font-mono">⌘ K</span>{" "}
-              quick navigation
+              <Radio className="size-3 text-gold" /> {hunt.total} signals hidden
             </span>
-            <span className="flex items-center gap-1.5">
-              <Radio className="size-3 text-gold" /> {hunt.total} hidden signals to find
-            </span>
-          </div>
+            <a
+              href={`mailto:${profile.email}`}
+              className="flex items-center gap-1.5 hover:text-foreground"
+            >
+              <Mail className="size-3 text-primary-bright" /> {profile.email}
+            </a>
+            <button
+              type="button"
+              onClick={() => copyText(profile.phone, "Téléphone")}
+              className="flex items-center gap-1.5 hover:text-foreground"
+            >
+              {copiedValue === profile.phone ? (
+                <Check className="size-3 text-emerald-400" />
+              ) : (
+                <Phone className="size-3 text-primary-bright" />
+              )}
+              {profile.phone}
+            </button>
+          </motion.div>
         </div>
 
         <motion.div
@@ -535,12 +620,8 @@ function Portfolio() {
       </section>
 
       <Marquee items={tickerItems} />
-      <ChapterDivider
-        number="01"
-        title="Dossier opened"
-        note="About · Skills · Experience"
-        stamp="CLASSIFIED"
-      />
+
+      <ChapterDivider title="Getting to know me" note="About · Skills" stamp="CLASSIFIED" />
 
       <Section
         id="about"
@@ -561,7 +642,7 @@ function Portfolio() {
               {...reveal}
               className="font-display text-2xl font-bold leading-snug sm:text-3xl"
             >
-              I build systems that work — and interfaces people enjoy using.
+              I build systems that reason — and interfaces people enjoy using.
             </motion.h3>
             <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">
               {profile.summary}
@@ -569,22 +650,30 @@ function Portfolio() {
             <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {(
                 [
-                  [BrainCircuit, "Problem Solver"],
-                  [Rocket, "Fast Learner"],
-                  [Heart, "Team Player"],
-                  [Sparkles, "Dream Big"],
+                  [BrainCircuit, "Problem Solver", "Tackles complex challenges head-on"],
+                  [Rocket, "Fast Learner", "Adapts quickly to new stacks"],
+                  [Heart, "Team Player", "Collaboration over competition"],
+                  [Sparkles, "Dream Big", "Ambitious ideas, real execution"],
                 ] as const
-              ).map(([Icon, label], index) => {
+              ).map(([Icon, label, sublabel], index) => {
                 const I = Icon;
                 return (
                   <motion.div
                     key={label}
-                    {...reveal}
-                    transition={{ delay: index * 0.08 }}
-                    className="glass-panel flex flex-col items-center gap-2 rounded-lg p-4 text-center text-xs font-semibold"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-60px" }}
+                    transition={{ delay: index * 0.1, duration: 0.5 }}
+                    whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                    className="glass-panel group flex flex-col items-center gap-2 rounded-xl p-4 text-center transition-shadow hover:border-primary/60 hover:shadow-neon"
                   >
-                    <I className="text-primary-bright" />
-                    {label}
+                    <span className="grid size-9 place-items-center rounded-full border border-primary/30 bg-primary/10 text-primary-bright transition-colors group-hover:bg-primary/20">
+                      <I className="size-4" />
+                    </span>
+                    <span className="text-xs font-bold">{label}</span>
+                    <span className="text-[9px] leading-4 text-muted-foreground/70">
+                      {sublabel}
+                    </span>
                   </motion.div>
                 );
               })}
@@ -636,23 +725,42 @@ function Portfolio() {
           {skillGroups.map((group, groupIndex) => (
             <motion.div
               key={group.title}
-              {...reveal}
-              transition={{ delay: groupIndex * 0.1 }}
-              className="glass-panel rounded-xl p-5 hover:border-primary hover:shadow-neon"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: groupIndex * 0.12, duration: 0.55 }}
+              className="glass-panel rounded-xl p-5 transition-shadow hover:border-primary hover:shadow-neon"
             >
-              <h3 className="font-display text-sm font-bold text-primary-bright">{group.title}</h3>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mb-4 flex items-center gap-2">
+                <span className="grid size-7 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary-bright">
+                  {groupIndex === 0 ? (
+                    <Code2 className="size-3.5" />
+                  ) : groupIndex === 1 ? (
+                    <Database className="size-3.5" />
+                  ) : (
+                    <BrainCircuit className="size-3.5" />
+                  )}
+                </span>
+                <h3 className="font-display text-sm font-bold text-primary-bright">
+                  {group.title}
+                </h3>
+                <span className="ml-auto font-mono text-[10px] text-muted-foreground/60">
+                  {String(group.items.length).padStart(2, "0")}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
                 {group.items.map((skill, index) => (
                   <motion.span
                     key={skill}
-                    initial={{ opacity: 0, scale: 0.85 }}
+                    initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.04 }}
-                    className="flex items-center gap-2 rounded-full border border-border bg-accent/60 px-3 py-1.5 text-[11px] font-semibold"
+                    transition={{ delay: groupIndex * 0.1 + index * 0.05 }}
+                    whileHover={{ scale: 1.05, transition: { duration: 0.15 } }}
+                    className="flex items-center gap-1.5 rounded-full border border-border/60 bg-accent/50 px-3 py-1.5 text-[11px] font-semibold transition-colors hover:border-primary/60 hover:bg-primary/10 hover:text-foreground"
                   >
-                    <span aria-hidden className="text-base text-primary-bright">
-                      {skillIcons[skill] ?? <Sparkles />}
+                    <span aria-hidden className="text-sm text-primary-bright">
+                      {skillIcons[skill] ?? <Sparkles className="size-3" />}
                     </span>
                     {skill}
                   </motion.span>
@@ -666,12 +774,7 @@ function Portfolio() {
         </p>
       </Section>
 
-      <ChapterDivider
-        number="02"
-        title="Track record"
-        note="Experience · Education"
-        stamp="REVIEWED"
-      />
+      <ChapterDivider title="Track record" note="Experience · Education" stamp="REVIEWED" />
 
       <Section
         id="experience"
@@ -684,13 +787,15 @@ function Portfolio() {
           {experience.map((item, index) => (
             <motion.article
               key={item.role}
-              {...reveal}
-              transition={{ delay: index * 0.1 }}
-              className="glass-panel rounded-xl p-6 hover:border-primary"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: index * 0.12, duration: 0.5 }}
+              className="glass-panel rounded-xl p-6 transition-shadow hover:border-primary hover:shadow-neon"
             >
               <div className="flex items-start justify-between gap-3">
                 <span
-                  className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${item.tag === "Current" ? "bg-primary/20 text-primary-bright" : "border border-border text-muted-foreground"}`}
+                  className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${item.tag === "Current" ? "bg-primary/20 text-primary-bright ring-1 ring-primary/30" : "border border-border text-muted-foreground"}`}
                 >
                   {item.tag}
                 </span>
@@ -699,12 +804,24 @@ function Portfolio() {
               <h3 className="mt-5 font-display text-xl font-bold">{item.role}</h3>
               <p className="mt-1 text-sm font-semibold text-primary-bright">{item.company}</p>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.detail}</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {item.highlights.map((highlight) => (
+                  <span
+                    key={highlight}
+                    className="rounded border border-border/60 bg-accent/40 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground"
+                  >
+                    {highlight}
+                  </span>
+                ))}
+              </div>
             </motion.article>
           ))}
           <motion.article
-            {...reveal}
-            transition={{ delay: 0.2 }}
-            className="glass-panel rounded-xl p-6 md:col-span-2 hover:border-primary"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ delay: 0.24, duration: 0.5 }}
+            className="glass-panel rounded-xl p-6 md:col-span-2 transition-shadow hover:border-primary hover:shadow-neon"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -719,7 +836,6 @@ function Portfolio() {
       </Section>
 
       <ChapterDivider
-        number="03"
         title="Evidence locker"
         note="Selected work · Case studies"
         stamp="VERIFIED"
@@ -759,11 +875,13 @@ function Portfolio() {
         </motion.div>
       </Section>
 
+      <ChapterDivider title="Certified & verified" note="Continuous learning" stamp="AWARDED" />
+
       <Section
         id="certificates"
         number="05"
         icon={<Award />}
-        title="Certificates & Achievements"
+        title="Certificates"
         eyebrow="Continuous learning, continuous growth"
       >
         <SignalToken
@@ -776,78 +894,104 @@ function Portfolio() {
           {certificates.map((cert, index) => (
             <motion.article
               key={cert.id}
-              {...reveal}
-              transition={{ delay: index * 0.08 }}
-              whileHover={{ y: -6 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ delay: index * 0.1, duration: 0.5 }}
+              whileHover={{ y: -6, transition: { duration: 0.2 } }}
               onMouseMove={trackShine}
-              className="glass-panel relative min-w-[78vw] snap-center rounded-lg p-5 hover:border-gold md:min-w-0"
+              className="glass-panel group relative min-w-[78vw] snap-center rounded-xl p-5 transition-shadow hover:border-gold/60 hover:shadow-[0_0_28px_color-mix(in_oklab,var(--gold)_28%,transparent)] md:min-w-0"
             >
               <ShineOverlay />
-              <div className="relative z-10">
-                <div className="mb-8 flex items-start justify-between">
-                  <span className="grid size-14 place-items-center rounded-lg border border-gold/50 bg-gold/10 font-display text-sm font-bold text-gold">
+              <div className="relative z-10 flex h-full flex-col">
+                {/* Top: mark + icon */}
+                <div className="mb-6 flex items-start justify-between">
+                  <span className="grid size-12 place-items-center rounded-xl border border-gold/40 bg-gold/8 font-display text-sm font-bold text-gold transition-colors group-hover:bg-gold/15">
                     {cert.mark}
                   </span>
-                  <Award className="text-gold" />
+                  <Award className="size-4 text-gold/60 transition-colors group-hover:text-gold" />
                 </div>
-                <h3 className="font-display text-lg font-bold">{cert.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {cert.issuer} · {cert.year}
-                </p>
-                {hasRealLink(cert.link) ? (
-                  <Button asChild variant="outline" size="sm" className="mt-5">
-                    <a href={cert.link} target="_blank" rel="noreferrer">
-                      View Certificate <ExternalLink className="size-3.5" />
-                    </a>
-                  </Button>
-                ) : (
-                  <Button asChild variant="outline" size="sm" className="mt-5">
-                    <a href="#contact">Available on request</a>
-                  </Button>
-                )}
+
+                {/* Info */}
+                <div className="flex-1">
+                  <h3 className="font-display text-base font-bold leading-snug">{cert.title}</h3>
+                  <p className="mt-1.5 text-xs text-muted-foreground">{cert.issuer}</p>
+                  <p className="mt-0.5 text-[10px] font-semibold text-gold/70">{cert.year}</p>
+                </div>
+
+                {/* CTA */}
+                <div className="mt-5">
+                  {hasRealLink(cert.link) ? (
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="sm"
+                      className="w-full border-gold/30 hover:border-gold/60"
+                    >
+                      <a href={cert.link} target="_blank" rel="noreferrer">
+                        View <ExternalLink className="size-3" />
+                      </a>
+                    </Button>
+                  ) : (
+                    <Button asChild variant="outline" size="sm" className="w-full border-border/40">
+                      <a href="#contact">On request</a>
+                    </Button>
+                  )}
+                </div>
               </div>
             </motion.article>
           ))}
         </div>
       </Section>
 
-      <ChapterDivider number="04" title="Interview room" note="Nova · Demo" stamp="LIVE" />
+      <ChapterDivider title="Interview room" note="Nova · AI assistant" stamp="LIVE" />
 
       <Section
         id="assistant"
         number="06"
         icon={<Bot />}
         title="Meet Nova"
-        eyebrow="An AI assistant that actually knows Ghada"
+        eyebrow="An AI assistant that actually knows Ghada — no hallucinations, only her portfolio"
       >
         <motion.div
-          {...reveal}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.65 }}
           className="glass-panel relative overflow-hidden rounded-2xl border-primary/40 p-6 md:p-10"
         >
+          {/* Decorative glows */}
           <div
             aria-hidden
-            className="absolute -right-16 -top-16 size-64 rounded-full bg-primary/20 blur-3xl"
+            className="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-primary/15 blur-3xl"
           />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -left-10 bottom-0 size-56 rounded-full bg-secondary/10 blur-3xl"
+          />
+
           <div className="relative grid gap-8 md:grid-cols-[1fr_.9fr] md:items-center">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-primary-bright">
                 <Sparkles className="size-3" /> RAG · Voice · FR / EN / AR
               </div>
-              <h3 className="mt-5 font-display text-3xl font-bold leading-tight">
-                Ask questions. Get real answers.
+              <h3 className="mt-5 font-display text-3xl font-bold leading-tight sm:text-4xl">
+                Ask questions.
+                <br />
+                <span className="text-gradient animate-shine">Get real answers.</span>
               </h3>
               <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground">
                 Nova retrieves information from Ghada&apos;s own portfolio — projects, skills,
-                experience, certifications — and answers out loud in your language. Try one of
-                these:
+                experience, certifications — and answers out loud in your language. No external API,
+                no hallucinations. Try one of these:
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                {["Who is Ghada?", "Ses projets", "Comment la contacter ?", "من هي غادة؟"].map(
+                {["Who is Ghada?", "Ses projets IA", "Comment la contacter ?", "من هي غادة؟"].map(
                   (prompt) => (
                     <button
                       key={prompt}
                       onClick={() => askNova(prompt)}
-                      className="rounded-full border border-border bg-accent/60 px-3 py-2 text-xs font-semibold transition-colors hover:border-primary hover:bg-primary/15"
+                      className="rounded-full border border-border/60 bg-accent/50 px-3 py-2 text-xs font-semibold transition-all hover:border-primary/60 hover:bg-primary/15 hover:shadow-sm"
                     >
                       {prompt}
                     </button>
@@ -858,30 +1002,39 @@ function Portfolio() {
                 <Mic2 className="size-4" /> Talk to Nova <ArrowRight className="size-4" />
               </Button>
             </div>
-            <div className="relative rounded-xl border border-border bg-background/60 p-4 shadow-neon">
-              <div className="flex items-center gap-2 border-b border-border pb-3">
-                <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-primary to-secondary">
+
+            {/* Chat preview */}
+            <div className="relative overflow-hidden rounded-xl border border-border/60 bg-background/50 shadow-neon backdrop-blur-sm">
+              <div className="flex items-center gap-2.5 border-b border-border/60 px-4 py-3">
+                <span className="relative grid size-8 place-items-center rounded-full bg-gradient-to-br from-primary to-secondary">
                   <Bot className="size-4 text-primary-foreground" />
+                  <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-background bg-emerald-400" />
                 </span>
-                <span className="text-xs font-bold">
-                  Nova <span className="font-normal text-muted-foreground">· online</span>
-                </span>
+                <div>
+                  <span className="text-xs font-bold">Nova</span>
+                  <span className="ml-1.5 text-[10px] text-muted-foreground">· Ghada's AI</span>
+                </div>
                 <span className="ml-auto flex gap-1">
                   {[0, 1, 2].map((dot) => (
-                    <span key={dot} className="size-1.5 rounded-full bg-primary-bright" />
+                    <span
+                      key={dot}
+                      className="size-1.5 animate-bounce rounded-full bg-primary-bright"
+                      style={{ animationDelay: `${dot * 0.18}s` }}
+                    />
                   ))}
                 </span>
               </div>
-              <div className="space-y-3 py-4 text-xs">
-                <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-primary-foreground">
+              <div className="space-y-3 p-4 text-xs">
+                <div className="ml-auto w-fit max-w-[82%] rounded-2xl rounded-br-sm bg-gradient-to-br from-primary to-primary/80 px-3 py-2 text-primary-foreground">
                   Who is Ghada?
                 </div>
-                <div className="w-fit max-w-[90%] rounded-2xl rounded-bl-sm border border-border bg-accent/50 px-3 py-2 leading-5 text-muted-foreground">
+                <div className="w-fit max-w-[90%] rounded-2xl rounded-tl-sm border border-border/50 bg-accent/30 px-3 py-2 leading-5 text-foreground/80 backdrop-blur-sm">
                   Fourth-year Software Engineering student, currently interning in Cloud &amp;
                   Fintech. She builds intelligent web apps with Spring Boot, React and RAG 🤖
                 </div>
-                <div className="flex items-center gap-2 text-[10px] text-primary-bright">
-                  <Volume2 className="size-3" /> Sources: Profile · Experience · Skills
+                <div className="flex items-center gap-1.5 text-[10px] text-primary-bright/70">
+                  <span className="size-1 rounded-full bg-primary-bright/60" />
+                  Sources: Profile · Experience · Skills
                 </div>
               </div>
             </div>
@@ -889,62 +1042,10 @@ function Portfolio() {
         </motion.div>
       </Section>
 
-      <Section
-        id="demo"
-        number="07"
-        icon={<Play />}
-        title="Watch My Demo"
-        eyebrow="See the projects in action"
-      >
-        <div className="glass-panel grid overflow-hidden rounded-lg md:grid-cols-[1.05fr_.95fr]">
-          <button
-            onClick={() => setVideoOpen(true)}
-            className="group relative aspect-video overflow-hidden text-left"
-            aria-label="Play portfolio demo — 03:45"
-          >
-            <img
-              src={projects[0]!.image}
-              alt="Aperçu de la démonstration SmartStudy AI"
-              loading="lazy"
-              width="1024"
-              height="640"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <span className="absolute inset-0 bg-background/25" />
-            <span className="animate-pulse-ring absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-primary-foreground">
-              <Play className="ml-1 fill-current" />
-            </span>
-            <span className="absolute bottom-3 right-3 rounded-full bg-background/80 px-3 py-1 text-xs">
-              03:45
-            </span>
-          </button>
-          <div className="flex flex-col justify-center p-6 md:p-10">
-            <h3 className="font-display text-3xl font-bold">From idea to impact.</h3>
-            <p className="mt-3 text-sm leading-7 text-muted-foreground">
-              A short look at how I design intelligent applications, connect robust services and
-              turn a concept into a polished experience.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button onClick={() => setVideoOpen(true)}>
-                <Play className="size-4" /> Watch Demo
-              </Button>
-              <Button asChild variant="outline">
-                <a href={profile.github} target="_blank" rel="noreferrer">
-                  <Github className="size-4" /> GitHub
-                </a>
-              </Button>
-            </div>
-            <p className="font-hand mt-7 text-right text-3xl text-primary-bright">
-              From idea to impact ♡
-            </p>
-          </div>
-        </div>
-      </Section>
-
       <section
         id="contact"
         aria-labelledby="contact-title"
-        className="relative z-10 mx-auto max-w-7xl scroll-mt-24 px-5 pb-10 pt-10 lg:px-8"
+        className="relative z-10 mx-auto max-w-7xl scroll-mt-24 px-5 pb-16 pt-10 lg:px-8"
       >
         <SignalToken
           id="contact"
@@ -952,57 +1053,227 @@ function Portfolio() {
           onCollect={hunt.collect}
           className="absolute right-6 top-6"
         />
+
         <motion.div
-          {...reveal}
-          className="glass-panel grid items-center gap-7 rounded-lg p-6 md:grid-cols-[1fr_auto_auto] md:p-9"
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-accent/30 via-background to-secondary/10 p-8 md:p-14"
         >
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-primary-bright">
-              Have a project in mind?
-            </p>
-            <h2 id="contact-title" className="mt-2 font-display text-3xl font-bold">
-              Let&apos;s Work Together
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              A question, an opportunity or just hello — I&apos;d love to hear from you.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Magnetic>
-              <Button asChild size="lg">
-                <a href={`mailto:${profile.email}`}>
-                  <Send className="size-4" /> Send Message
-                </a>
-              </Button>
-            </Magnetic>
-            <Magnetic strength={0.18}>
-              <Button variant="outline" size="lg" onClick={copyEmail}>
-                {emailCopied ? (
-                  <Check className="size-4 text-emerald-400" />
-                ) : (
-                  <Copy className="size-4" />
-                )}
-                {emailCopied ? "Copié !" : "Copy email"}
-              </Button>
-            </Magnetic>
-          </div>
-          <div className="flex gap-2">
-            <Social href={profile.github} label="GitHub">
-              <Github />
-            </Social>
-            <Social href={profile.linkedin} label="LinkedIn">
-              <Linkedin />
-            </Social>
-            <Social href={`mailto:${profile.email}`} label="Email">
-              <Mail />
-            </Social>
+          {/* Decorative glows */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-primary/10 blur-3xl"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-20 -right-20 size-72 rounded-full bg-secondary/15 blur-3xl"
+          />
+
+          <div className="relative grid gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-start">
+            <div>
+              {/* Eyebrow */}
+              <p className="text-[11px] font-bold uppercase tracking-[.2em] text-primary-bright">
+                Have a project or opportunity in mind?
+              </p>
+
+              {/* Headline — Aya style: direct, confident */}
+              <h2
+                id="contact-title"
+                className="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
+              >
+                Let&apos;s build
+                <br />
+                <span className="text-gradient animate-shine">something.</span>
+              </h2>
+
+              <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground">
+                A question, a collaboration, or just a hello — I&apos;d love to hear from you.
+                Whether it&apos;s web, AI, cloud, or something new, my inbox is open.
+              </p>
+
+              {/* CTAs */}
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Magnetic>
+                  <Button asChild size="lg" className="shadow-neon">
+                    <a href={`mailto:${profile.email}`}>
+                      <Send className="size-4" /> Write to me
+                    </a>
+                  </Button>
+                </Magnetic>
+                <Magnetic strength={0.18}>
+                  <Button variant="outline" size="lg" onClick={copyEmail}>
+                    {emailCopied ? (
+                      <Check className="size-4 text-emerald-400" />
+                    ) : (
+                      <Copy className="size-4" />
+                    )}
+                    {emailCopied ? "Copied!" : "Copy email"}
+                  </Button>
+                </Magnetic>
+              </div>
+
+              {/* Social links */}
+              <div className="mt-6 flex items-center gap-3">
+                <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/60">
+                  Find me on
+                </span>
+                <div className="flex gap-2">
+                  <Social href={profile.github} label="GitHub">
+                    <Github />
+                  </Social>
+                  <Social href={profile.linkedin} label="LinkedIn">
+                    <Linkedin />
+                  </Social>
+                  <Social href={`mailto:${profile.email}`} label="Email">
+                    <Mail />
+                  </Social>
+                </div>
+              </div>
+            </div>
+
+            {/* Right column — full contact record + message form */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="glass-panel rounded-2xl border-primary/30 p-6 md:p-7"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-[10px] font-bold uppercase tracking-[.18em] text-gold">
+                  Contact record
+                </p>
+                <span className="font-mono text-[9px] text-muted-foreground/60">
+                  {profile.caseNumber} · OPEN
+                </span>
+              </div>
+
+              <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                <ContactRow
+                  icon={<Mail className="size-3.5" />}
+                  label="Email"
+                  value={profile.email}
+                  href={`mailto:${profile.email}`}
+                  onCopy={copyEmail}
+                  copied={emailCopied}
+                />
+                <ContactRow
+                  icon={<GraduationCap className="size-3.5" />}
+                  label="University"
+                  value={profile.outlook}
+                  href={`mailto:${profile.outlook}`}
+                  onCopy={() => copyText(profile.outlook, "E-mail universitaire")}
+                  copied={copiedValue === profile.outlook}
+                />
+                <ContactRow
+                  icon={<Phone className="size-3.5" />}
+                  label="Phone"
+                  value={profile.phone}
+                  href={`tel:${profile.phone}`}
+                  onCopy={() => copyText(profile.phone, "Téléphone")}
+                  copied={copiedValue === profile.phone}
+                />
+                <ContactRow
+                  icon={<Linkedin className="size-3.5" />}
+                  label="LinkedIn"
+                  value="ghada-bannouri-9082392b4"
+                  href={profile.linkedin}
+                />
+                <ContactRow
+                  icon={<Github className="size-3.5" />}
+                  label="GitHub"
+                  value="ghadabannourii"
+                  href={profile.github}
+                />
+              </div>
+
+              <form
+                onSubmit={sendMessage}
+                className="mt-6 space-y-3 border-t border-border/50 pt-5"
+              >
+                <p className="text-[10px] font-bold uppercase tracking-[.18em] text-primary-bright">
+                  Send a message
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="mb-1 block text-[10px] text-muted-foreground">Your name</span>
+                    <input
+                      required
+                      name="name"
+                      value={message.name}
+                      onChange={(event) => setMessage({ ...message, name: event.target.value })}
+                      placeholder="Jane Doe"
+                      className="w-full rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-[10px] text-muted-foreground">Your email</span>
+                    <input
+                      required
+                      type="email"
+                      name="email"
+                      value={message.email}
+                      onChange={(event) => setMessage({ ...message, email: event.target.value })}
+                      placeholder="jane@company.com"
+                      className="w-full rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary"
+                    />
+                  </label>
+                </div>
+                <label className="block">
+                  <span className="mb-1 block text-[10px] text-muted-foreground">Message</span>
+                  <textarea
+                    required
+                    rows={3}
+                    name="message"
+                    value={message.text}
+                    onChange={(event) => setMessage({ ...message, text: event.target.value })}
+                    placeholder="Tell me about your project or opportunity…"
+                    className="w-full resize-none rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary"
+                  />
+                </label>
+                <Button type="submit" className="w-full">
+                  <Send className="size-4" /> Open email app
+                </Button>
+                <p className="text-center text-[9px] leading-4 text-muted-foreground/60">
+                  No backend — your mail app opens with the message ready to send.
+                </p>
+              </form>
+            </motion.div>
           </div>
         </motion.div>
-        <div className="mt-7 flex flex-col justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <span>
-            © 2026 {profile.name} · {profile.role}
-          </span>
-          <span>Code · Learn · Build · Grow ♡</span>
+
+        {/* Footer */}
+        <div className="mt-8 border-t border-border/40 pt-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-xs font-semibold text-muted-foreground/60">
+              © 2026 <span className="text-foreground/70">{profile.name}</span>
+            </span>
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap gap-x-5 gap-y-2 text-[11px] font-semibold text-muted-foreground/70"
+            >
+              {navItems
+                .filter((item) => item.id !== "assistant")
+                .map((item) => (
+                  <a key={item.id} href={`#${item.id}`} className="hover:text-primary-bright">
+                    {item.label}
+                  </a>
+                ))}
+              <a
+                href={profile.cv}
+                download
+                className="inline-flex items-center gap-1 hover:text-primary-bright"
+              >
+                <Download className="size-3" /> CV
+              </a>
+            </nav>
+            <span className="font-hand text-base text-primary-bright/70">Code. Build. Dream ♡</span>
+          </div>
+          <p className="mt-5 text-center font-mono text-[9px] uppercase tracking-[.15em] text-muted-foreground/40">
+            {profile.caseNumber} · Case closed — engineered with React, Tailwind CSS &amp; Motion
+          </p>
         </div>
       </section>
 
@@ -1116,6 +1387,54 @@ function Portfolio() {
   );
 }
 
+function ContactRow({
+  icon,
+  label,
+  value,
+  href,
+  onCopy,
+  copied,
+}: {
+  icon: ReactNode;
+  label: string;
+  value: string;
+  href: string;
+  onCopy?: () => void;
+  copied?: boolean;
+}) {
+  const external = href.startsWith("http");
+  return (
+    <div className="flex min-w-0 items-center gap-2.5 rounded-lg border border-border/60 bg-background/40 p-2.5 transition-colors hover:border-primary/50">
+      <span className="grid size-8 shrink-0 place-items-center rounded-md border border-primary/30 bg-primary/10 text-primary-bright">
+        {icon}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground/60">
+          {label}
+        </p>
+        <a
+          href={href}
+          {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+          className="block truncate text-[11px] font-semibold hover:text-primary-bright"
+        >
+          {value}
+        </a>
+      </div>
+      {onCopy && (
+        <button
+          type="button"
+          onClick={onCopy}
+          aria-label={`Copier ${label}`}
+          title={`Copier ${label}`}
+          className="grid size-7 shrink-0 place-items-center rounded-md border border-border/60 text-muted-foreground transition-colors hover:border-primary hover:text-primary-bright"
+        >
+          {copied ? <Check className="size-3 text-emerald-400" /> : <Copy className="size-3" />}
+        </button>
+      )}
+    </div>
+  );
+}
+
 function Section({
   id,
   number,
@@ -1135,21 +1454,27 @@ function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="relative z-10 scroll-mt-24 py-16 md:py-20"
+      className="relative z-10 scroll-mt-24 py-16 md:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <motion.div {...reveal} className="mb-8 flex items-start gap-4">
-          <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-primary/50 bg-accent text-primary-bright">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+          className="mb-10 flex items-start gap-4"
+        >
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary/40 bg-gradient-to-br from-accent to-accent/60 text-primary-bright shadow-sm">
             {icon}
           </span>
           <div className="min-w-0">
-            <p className="mb-1 font-mono text-[10px] uppercase tracking-[.2em] text-gold">
-              {number} / 07
+            <p className="mb-1 font-mono text-[10px] uppercase tracking-[.22em] text-gold/80">
+              {number} / 06
             </p>
             <h2 id={`${id}-title`} className="font-display text-3xl font-bold sm:text-4xl">
               <RevealText text={title} />
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">{eyebrow}</p>
+            <p className="mt-1.5 text-sm text-muted-foreground/80">{eyebrow}</p>
           </div>
         </motion.div>
         {children}
@@ -1159,90 +1484,186 @@ function Section({
 }
 
 function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: string) => void }) {
+  const [expanded, setExpanded] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
   const move = (event: MouseEvent<HTMLElement>) => {
+    if (expanded) return;
     const box = event.currentTarget.getBoundingClientRect();
     setTilt({
-      x: ((event.clientY - box.top) / box.height - 0.5) * -4,
-      y: ((event.clientX - box.left) / box.width - 0.5) * 4,
+      x: ((event.clientY - box.top) / box.height - 0.5) * -3,
+      y: ((event.clientX - box.left) / box.width - 0.5) * 3,
     });
     trackShine(event);
   };
+
   return (
     <motion.article
       layout
       {...reveal}
       onMouseMove={move}
       onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      animate={{ rotateX: tilt.x, rotateY: tilt.y }}
-      className="glass-panel group relative overflow-hidden rounded-lg [transform-style:preserve-3d] hover:border-primary hover:shadow-neon"
+      animate={{ rotateX: expanded ? 0 : tilt.x, rotateY: expanded ? 0 : tilt.y }}
+      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+      className={`glass-panel group relative overflow-hidden rounded-xl [transform-style:preserve-3d] transition-shadow duration-300 ${expanded ? "border-primary shadow-neon" : "hover:border-primary/60 hover:shadow-neon"}`}
     >
       <ShineOverlay />
-      <div className="relative z-10 aspect-[16/9] overflow-hidden">
+
+      {/* Image with overlay */}
+      <div
+        className="relative z-10 aspect-[16/9] cursor-pointer overflow-hidden"
+        onClick={() => setExpanded((v) => !v)}
+        role="button"
+        tabIndex={0}
+        aria-expanded={expanded}
+        onKeyDown={(e) => e.key === "Enter" && setExpanded((v) => !v)}
+        aria-label={`${expanded ? "Réduire" : "Voir les détails de"} ${project.title}`}
+      >
         <img
           src={project.image}
           alt={`Aperçu du projet ${project.title}`}
           loading="lazy"
           width="1024"
           height="640"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className={`h-full w-full object-cover transition-all duration-500 ${expanded ? "scale-105 brightness-50" : "group-hover:scale-105"}`}
         />
-        <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-[10px] font-bold text-primary-foreground">
+
+        {/* Category + year badges */}
+        <span className="absolute left-3 top-3 rounded-full border border-primary/40 bg-primary/80 px-3 py-1 text-[10px] font-bold text-primary-foreground backdrop-blur-sm">
           {project.category}
         </span>
-        <span className="absolute right-3 top-3 rounded-full bg-background/80 px-2 py-1 text-[10px] font-semibold">
+        <span className="absolute right-3 top-3 rounded-full border border-border/60 bg-background/70 px-2.5 py-1 text-[10px] font-semibold backdrop-blur-sm">
           {project.year}
         </span>
-        <ExternalLink className="absolute bottom-3 right-4 opacity-0 transition-opacity group-hover:opacity-100" />
+
+        {/* Click hint */}
+        <AnimatePresence>
+          {!expanded && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 flex items-center justify-center bg-background/0 transition-colors duration-300 group-hover:bg-background/30"
+            >
+              <span className="rounded-full border border-white/20 bg-background/60 px-3 py-1.5 text-[10px] font-semibold text-white/80 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                Click to read more ↓
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Collapse hint when expanded */}
+        <AnimatePresence>
+          {expanded && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              <span className="rounded-full border border-primary/40 bg-background/70 px-3 py-1.5 text-[10px] font-semibold text-primary-bright backdrop-blur-sm">
+                Click to collapse ↑
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
+
+      {/* Card body */}
       <div className="relative z-10 p-5">
-        <h3 className="font-display text-xl font-bold">{project.title}</h3>
-        <p className="mt-2 min-h-12 text-sm leading-6 text-muted-foreground">
-          {project.description}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {project.highlights.slice(0, 2).map((highlight) => (
-            <span key={highlight} className="text-[10px] text-gold">
-              ✦ {highlight}
-            </span>
-          ))}
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-display text-xl font-bold">{project.title}</h3>
+          <button
+            onClick={() => setExpanded((v) => !v)}
+            aria-label={expanded ? "Réduire" : "Voir les détails"}
+            className="mt-0.5 shrink-0 rounded-full border border-border/60 bg-accent/40 p-1 text-muted-foreground transition-all hover:border-primary hover:text-primary-bright"
+          >
+            <motion.div animate={{ rotate: expanded ? 180 : 0 }} transition={{ duration: 0.25 }}>
+              <ArrowRight className="size-3.5 rotate-90" />
+            </motion.div>
+          </button>
         </div>
-        <div className="mt-4 flex flex-wrap gap-2">
+
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.description}</p>
+
+        {/* Tags always visible */}
+        <div className="mt-3 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-border bg-accent/60 px-2.5 py-1 text-[10px] font-semibold"
+              className="rounded-full border border-border/50 bg-accent/50 px-2.5 py-1 text-[10px] font-semibold"
             >
               {tag}
             </span>
           ))}
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-2">
-          <Button asChild size="sm">
-            <a
-              href={hasRealLink(project.demo) ? project.demo : "#demo"}
-              target={hasRealLink(project.demo) ? "_blank" : undefined}
-              rel="noreferrer"
+
+        {/* Expanded detail panel — inspired by Aya Aidi */}
+        <AnimatePresence>
+          {expanded && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="overflow-hidden"
             >
-              <Play className="size-3.5" /> {hasRealLink(project.demo) ? "Live Demo" : "Watch Demo"}
-            </a>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <a
-              href={hasRealLink(project.github) ? project.github : profile.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Github className="size-3.5" /> GitHub
-            </a>
-          </Button>
-        </div>
-        <button
-          onClick={() => onAsk(`Parle-moi de ${project.title}`)}
-          className="mt-3 flex items-center gap-1.5 text-[10px] font-semibold text-primary-bright hover:underline"
-        >
-          <Sparkles className="size-3" /> Ask Nova about this project
-        </button>
+              <div className="mt-5 border-t border-border/50 pt-5">
+                {/* Full detail text */}
+                <p className="text-sm leading-7 text-foreground/80">{project.detail}</p>
+
+                {/* Highlights */}
+                <div className="mt-4 space-y-1.5">
+                  {project.highlights.map((h) => (
+                    <div key={h} className="flex items-start gap-2 text-[12px] text-gold">
+                      <span className="mt-0.5 shrink-0">✦</span>
+                      <span>{h}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Action buttons */}
+                <div className="mt-5 flex flex-wrap gap-2">
+                  <Button asChild size="sm">
+                    <a
+                      href={hasRealLink(project.demo) ? project.demo : "#demo"}
+                      target={hasRealLink(project.demo) ? "_blank" : undefined}
+                      rel="noreferrer"
+                    >
+                      <Play className="size-3.5" />
+                      {hasRealLink(project.demo) ? "Live Demo" : "Watch Demo"}
+                    </a>
+                  </Button>
+                  <Button asChild variant="outline" size="sm">
+                    <a
+                      href={hasRealLink(project.github) ? project.github : profile.github}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <Github className="size-3.5" /> GitHub
+                    </a>
+                  </Button>
+                  <button
+                    onClick={() => onAsk(`Parle-moi du projet ${project.title}`)}
+                    className="flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/8 px-3 py-1.5 text-[10px] font-semibold text-primary-bright transition-all hover:border-primary hover:bg-primary/15"
+                  >
+                    <Sparkles className="size-3" /> Ask Nova
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Collapsed: show Ask Nova link only */}
+        {!expanded && (
+          <button
+            onClick={() => onAsk(`Parle-moi du projet ${project.title}`)}
+            className="mt-3 flex items-center gap-1.5 text-[10px] font-semibold text-primary-bright/70 transition-colors hover:text-primary-bright"
+          >
+            <Sparkles className="size-3" /> Ask Nova about this
+          </button>
+        )}
       </div>
     </motion.article>
   );
@@ -1260,10 +1681,17 @@ function Timeline({
   secondary: string;
 }) {
   return (
-    <motion.div {...reveal}>
+    <motion.div
+      initial={{ opacity: 0, x: -12 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.5 }}
+    >
       <div className="flex items-center gap-2 text-primary-bright">
-        {icon}
-        <h3 className="font-display font-bold text-foreground">{title}</h3>
+        <span className="grid size-6 place-items-center rounded-md border border-primary/30 bg-primary/10 text-primary-bright">
+          {icon}
+        </span>
+        <h3 className="font-display text-sm font-bold text-foreground">{title}</h3>
       </div>
       <p className="mt-2 text-sm font-semibold">{primary}</p>
       <p className="mt-1 text-xs text-muted-foreground">{secondary}</p>
