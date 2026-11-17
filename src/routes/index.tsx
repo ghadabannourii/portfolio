@@ -625,7 +625,7 @@ function Portfolio() {
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.35, duration: 0.5 }}
-            className="mt-4 font-display text-lg font-semibold text-muted-foreground sm:text-xl"
+            className="mt-5 font-display text-lg font-semibold text-muted-foreground/90 sm:text-xl"
           >
             Software Engineering Student
             <span className="mx-3 text-primary/50">·</span>
@@ -637,7 +637,7 @@ function Portfolio() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="mt-3 max-w-[46ch] text-sm leading-7 text-muted-foreground"
+            className="mt-4 max-w-[48ch] text-[15px] leading-[1.7] text-muted-foreground/90 sm:text-base"
           >
             I build intelligent, scalable web applications — from RAG pipelines and LLM agents to
             full-stack products. Currently interning at{" "}
@@ -645,14 +645,14 @@ function Portfolio() {
           </motion.p>
 
           {/* Focus tags — horizontal, spaced */}
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-5 flex flex-wrap gap-2">
             {profile.focus.map((word, index) => (
               <motion.span
                 key={word}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.6 + index * 0.08 }}
-                className="rounded-full border border-border/60 bg-accent/40 px-3 py-1 text-[10px] font-semibold text-muted-foreground"
+                className="rounded-full border border-border/60 bg-accent/40 px-3.5 py-1.5 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:bg-accent/60"
               >
                 {word}
               </motion.span>
@@ -660,7 +660,7 @@ function Portfolio() {
           </div>
 
           {/* CTAs */}
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <Magnetic>
               <Button asChild size="lg">
                 <a href="#projects">
@@ -781,14 +781,14 @@ function Portfolio() {
 
       <Marquee items={tickerItems} />
 
-      <ChapterDivider title="Getting to know me" note="About · Skills" stamp="CLASSIFIED" />
+      <ChapterDivider title="Who I am" note="About · Skills · Focus" stamp="CLASSIFIED" />
 
       <Section
         id="about"
         number="01"
         icon={<Heart />}
-        title="About Me"
-        eyebrow="Curious mind, builder at heart"
+        title="About"
+        eyebrow="I build systems that reason — and interfaces people enjoy using"
       >
         <SignalToken
           id="about"
@@ -800,14 +800,14 @@ function Portfolio() {
           <div>
             <motion.h3
               {...reveal}
-              className="font-display text-2xl font-bold leading-snug sm:text-3xl"
+              className="font-display text-2xl font-bold leading-[1.15] sm:text-3xl lg:text-4xl"
             >
               I build systems that reason — and interfaces people enjoy using.
             </motion.h3>
-            <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">
+            <p className="mt-5 max-w-3xl text-base leading-[1.75] text-muted-foreground/90 sm:text-lg">
               {profile.summary}
             </p>
-            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
               {(
                 [
                   [BrainCircuit, "Problem Solver", "Tackles complex challenges head-on"],
@@ -824,28 +824,28 @@ function Portfolio() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ delay: index * 0.1, duration: 0.5 }}
-                    whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                    className="glass-panel group flex flex-col items-center gap-2 rounded-xl p-4 text-center transition-shadow hover:border-primary/60 hover:shadow-neon"
+                    whileHover={{ y: -4, transition: { duration: 0.25, ease: "easeOut" } }}
+                    className="glass-panel group flex flex-col items-center gap-2.5 rounded-xl p-5 text-center"
                   >
-                    <span className="grid size-9 place-items-center rounded-full border border-primary/30 bg-primary/10 text-primary-bright transition-colors group-hover:bg-primary/20">
-                      <I className="size-4" />
+                    <span className="grid size-10 place-items-center rounded-full border border-primary/30 bg-primary/10 text-primary-bright transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/20 group-hover:scale-110">
+                      <I className="size-4.5" />
                     </span>
-                    <span className="text-xs font-bold">{label}</span>
-                    <span className="text-[9px] leading-4 text-muted-foreground/70">
+                    <span className="text-xs font-bold leading-tight">{label}</span>
+                    <span className="text-[9px] leading-[1.4] text-muted-foreground/70">
                       {sublabel}
                     </span>
                   </motion.div>
                 );
               })}
             </div>
-            <div className="mt-6 grid grid-cols-3 gap-3 rounded-xl border border-border/60 bg-accent/20 p-4">
+            <div className="mt-7 grid grid-cols-3 gap-4 rounded-xl border border-border/60 bg-accent/20 p-5">
               {heroStats.map((stat) => (
                 <Counter key={stat.label} {...stat} />
               ))}
             </div>
           </div>
-          <div className="relative space-y-7 border-l border-primary/40 pl-7">
-            <span className="absolute -left-1 top-0 size-2 rounded-full bg-primary" />
+          <div className="relative space-y-8 border-l border-primary/40 pl-7">
+            <span className="absolute -left-1 top-0 size-2 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" />
             <Timeline
               icon={<GraduationCap />}
               title="Education"
@@ -872,8 +872,8 @@ function Portfolio() {
         id="skills"
         number="02"
         icon={<BrainCircuit />}
-        title="My Skills"
-        eyebrow="Tools I use to ship something real"
+        title="Skills"
+        eyebrow="What I work with — tools I've used to ship something real"
       >
         <SignalToken
           id="skills"
@@ -881,7 +881,7 @@ function Portfolio() {
           onCollect={hunt.collect}
           className="absolute right-2 top-1"
         />
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-3">
           {skillGroups.map((group, groupIndex) => (
             <motion.div
               key={group.title}
@@ -889,26 +889,26 @@ function Portfolio() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: groupIndex * 0.12, duration: 0.55 }}
-              className="glass-panel rounded-xl p-5 transition-shadow hover:border-primary hover:shadow-neon"
+              className="glass-panel rounded-xl p-6"
             >
-              <div className="mb-4 flex items-center gap-2">
-                <span className="grid size-7 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary-bright">
+              <div className="mb-5 flex items-center gap-2.5">
+                <span className="grid size-8 place-items-center rounded-lg border border-primary/30 bg-primary/10 text-primary-bright">
                   {groupIndex === 0 ? (
-                    <Code2 className="size-3.5" />
+                    <Code2 className="size-4" />
                   ) : groupIndex === 1 ? (
-                    <Database className="size-3.5" />
+                    <Database className="size-4" />
                   ) : (
-                    <BrainCircuit className="size-3.5" />
+                    <BrainCircuit className="size-4" />
                   )}
                 </span>
-                <h3 className="font-display text-sm font-bold text-primary-bright">
+                <h3 className="font-display text-[15px] font-bold text-foreground">
                   {group.title}
                 </h3>
                 <span className="ml-auto font-mono text-[10px] text-muted-foreground/60">
                   {String(group.items.length).padStart(2, "0")}
                 </span>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 {group.items.map((skill, index) => (
                   <motion.span
                     key={skill}
@@ -916,8 +916,8 @@ function Portfolio() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: groupIndex * 0.1 + index * 0.05 }}
-                    whileHover={{ scale: 1.05, transition: { duration: 0.15 } }}
-                    className="flex items-center gap-1.5 rounded-full border border-border/60 bg-accent/50 px-3 py-1.5 text-[11px] font-semibold transition-colors hover:border-primary/60 hover:bg-primary/10 hover:text-foreground"
+                    whileHover={{ scale: 1.06, transition: { duration: 0.2 } }}
+                    className="flex items-center gap-1.5 rounded-full border border-border/60 bg-accent/50 px-3.5 py-1.5 text-[11px] font-semibold transition-all hover:border-primary/60 hover:bg-primary/10 hover:text-foreground hover:shadow-sm"
                   >
                     <span aria-hidden className="text-sm text-primary-bright">
                       {skillIcons[skill] ?? <Sparkles className="size-3" />}
@@ -934,16 +934,20 @@ function Portfolio() {
         </p>
       </Section>
 
-      <ChapterDivider title="Track record" note="Experience · Education" stamp="REVIEWED" />
+      <ChapterDivider
+        title="Where I've been"
+        note="Experience · Education · Timeline"
+        stamp="REVIEWED"
+      />
 
       <Section
         id="experience"
         number="03"
         icon={<BriefcaseBusiness />}
-        title="Where I've Been"
-        eyebrow="Experience & education, newest first"
+        title="Experience"
+        eyebrow="Roles and projects that shaped my journey"
       >
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {experience.map((item, index) => (
             <motion.article
               key={item.role}
@@ -951,7 +955,7 @@ function Portfolio() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: index * 0.12, duration: 0.5 }}
-              className="glass-panel rounded-xl p-6 transition-shadow hover:border-primary hover:shadow-neon"
+              className="glass-panel rounded-xl p-6"
             >
               <div className="flex items-start justify-between gap-3">
                 <span
@@ -959,16 +963,18 @@ function Portfolio() {
                 >
                   {item.tag}
                 </span>
-                <span className="text-xs text-muted-foreground">{item.period}</span>
+                <span className="text-xs font-medium text-muted-foreground/80">{item.period}</span>
               </div>
-              <h3 className="mt-5 font-display text-xl font-bold">{item.role}</h3>
-              <p className="mt-1 text-sm font-semibold text-primary-bright">{item.company}</p>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.detail}</p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <h3 className="mt-5 font-display text-xl font-bold leading-tight">{item.role}</h3>
+              <p className="mt-2 text-sm font-semibold text-primary-bright">{item.company}</p>
+              <p className="mt-4 text-[14px] leading-[1.65] text-muted-foreground/90">
+                {item.detail}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
                 {item.highlights.map((highlight) => (
                   <span
                     key={highlight}
-                    className="rounded border border-border/60 bg-accent/40 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground"
+                    className="rounded-md border border-border/60 bg-accent/40 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary/40 hover:bg-accent/60"
                   >
                     {highlight}
                   </span>
@@ -981,23 +987,27 @@ function Portfolio() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ delay: 0.24, duration: 0.5 }}
-            className="glass-panel rounded-xl p-6 md:col-span-2 transition-shadow hover:border-primary hover:shadow-neon"
+            className="glass-panel rounded-xl p-6 md:col-span-2"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="font-display text-xl font-bold">{education.degree}</h3>
-                <p className="mt-1 text-sm text-primary-bright">{education.school}</p>
+                <h3 className="font-display text-xl font-bold leading-tight">{education.degree}</h3>
+                <p className="mt-2 text-sm font-semibold text-primary-bright">{education.school}</p>
               </div>
-              <span className="text-xs text-muted-foreground">{education.period}</span>
+              <span className="text-xs font-medium text-muted-foreground/80">
+                {education.period}
+              </span>
             </div>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">{education.detail}</p>
+            <p className="mt-4 text-[14px] leading-[1.65] text-muted-foreground/90">
+              {education.detail}
+            </p>
           </motion.article>
         </div>
       </Section>
 
       <ChapterDivider
-        title="Evidence locker"
-        note="Selected work · Case studies"
+        title="Things I've built"
+        note="Selected projects · Real work"
         stamp="VERIFIED"
       />
 
@@ -1005,8 +1015,8 @@ function Portfolio() {
         id="projects"
         number="04"
         icon={<Code2 />}
-        title="Top Projects"
-        eyebrow="Selected work — click a card to see what it really involved"
+        title="Projects"
+        eyebrow="Work I've shipped — not just tech stacks, but what they actually do"
       >
         <SignalToken
           id="projects"
@@ -1044,7 +1054,7 @@ function Portfolio() {
         number="05"
         icon={<Award />}
         title="Certificates"
-        eyebrow="Continuous learning, continuous growth"
+        eyebrow="Certified & verified — continuous learning, continuous growth"
       >
         <SignalToken
           id="certificates"
@@ -1052,7 +1062,7 @@ function Portfolio() {
           onCollect={hunt.collect}
           className="absolute right-2 top-1"
         />
-        <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+        <div className="-mx-5 flex snap-x gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
           {certificates.map((cert, index) => (
             <motion.article
               key={cert.id}
@@ -1060,15 +1070,15 @@ function Portfolio() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
-              whileHover={{ y: -6, transition: { duration: 0.2 } }}
+              whileHover={{ y: -6, transition: { duration: 0.25 } }}
               onMouseMove={trackShine}
-              className="glass-panel group relative min-w-[78vw] snap-center rounded-xl p-5 transition-shadow hover:border-gold/60 hover:shadow-[0_0_28px_color-mix(in_oklab,var(--gold)_28%,transparent)] md:min-w-0"
+              className="glass-panel group relative min-w-[78vw] snap-center rounded-xl p-6 md:min-w-0"
             >
               <ShineOverlay />
               <div className="relative z-10 flex h-full flex-col">
                 {/* Top: mark + icon */}
                 <div className="mb-6 flex items-start justify-between">
-                  <span className="grid size-12 place-items-center rounded-xl border border-gold/40 bg-gold/8 font-display text-sm font-bold text-gold transition-colors group-hover:bg-gold/15">
+                  <span className="grid size-12 place-items-center rounded-xl border border-gold/40 bg-gold/8 font-display text-sm font-bold text-gold transition-all group-hover:scale-105 group-hover:bg-gold/15">
                     {cert.mark}
                   </span>
                   <Award className="size-4 text-gold/60 transition-colors group-hover:text-gold" />
@@ -1076,13 +1086,13 @@ function Portfolio() {
 
                 {/* Info */}
                 <div className="flex-1">
-                  <h3 className="font-display text-base font-bold leading-snug">{cert.title}</h3>
-                  <p className="mt-1.5 text-xs text-muted-foreground">{cert.issuer}</p>
-                  <p className="mt-0.5 text-[10px] font-semibold text-gold/70">{cert.year}</p>
+                  <h3 className="font-display text-base font-bold leading-tight">{cert.title}</h3>
+                  <p className="mt-2 text-xs text-muted-foreground/90">{cert.issuer}</p>
+                  <p className="mt-1 text-[10px] font-semibold text-gold/70">{cert.year}</p>
                 </div>
 
                 {/* CTA */}
-                <div className="mt-5">
+                <div className="mt-6">
                   {hasRealLink(cert.link) ? (
                     <Button
                       asChild
@@ -1682,8 +1692,8 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
       onMouseMove={move}
       onMouseLeave={() => setTilt({ x: 0, y: 0 })}
       animate={{ rotateX: expanded ? 0 : tilt.x, rotateY: expanded ? 0 : tilt.y }}
-      transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className={`glass-panel group relative overflow-hidden rounded-xl [transform-style:preserve-3d] transition-shadow duration-300 ${expanded ? "border-primary shadow-neon" : "hover:border-primary/60 hover:shadow-neon"}`}
+      transition={{ type: "spring", stiffness: 280, damping: 28 }}
+      className={`glass-panel group relative overflow-hidden rounded-xl [transform-style:preserve-3d] ${expanded ? "border-primary shadow-neon" : "hover:border-primary/60"}`}
     >
       <ShineOverlay />
 
