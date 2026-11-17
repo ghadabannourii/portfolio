@@ -78,10 +78,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Ghada Bannouri — Software Engineer" },
-      { name: "description", content: "Portfolio de Ghada Bannouri, étudiante en génie logiciel spécialisée en web, cloud, fintech et intelligence artificielle." },
+      {
+        name: "description",
+        content:
+          "Portfolio de Ghada Bannouri, étudiante en génie logiciel spécialisée en web, cloud, fintech et intelligence artificielle.",
+      },
       { name: "author", content: "Ghada Bannouri" },
       { property: "og:title", content: "Ghada Bannouri — Software Engineer" },
-      { property: "og:description", content: "Découvrez mes projets web et IA, mes compétences et mon parcours en génie logiciel." },
+      {
+        property: "og:description",
+        content:
+          "Découvrez mes projets web et IA, mes compétences et mon parcours en génie logiciel.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -93,7 +101,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,

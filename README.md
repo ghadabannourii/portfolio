@@ -114,6 +114,16 @@ Logo `</> Ghada Bannouri` à gauche | liens : Home · About · Skills · Project
 
 Génère le site en une seule page fluide, dans l'ordre : Hero → Skills → Projects (avec Demo + GitHub) → Certificates → Watch My Demo → About → Contact, avec le lecteur de musique flottant visible partout. Rendu final : sérieux technique + créativité, pour capter l'attention d'un recruteur en quelques secondes de scroll.
 
+## Ce qui a été ajouté (design & UX)
+
+- **Nova**, un assistant IA vocal qui connaît le profil de Ghada. Il fonctionne en RAG local : les documents sont dans `src/lib/assistant/knowledge.ts`, la recherche (mots-clés + TF-IDF) et la composition des réponses dans `src/lib/assistant/engine.ts`. Aucune clé API n'est nécessaire. Il répond en français, anglais et arabe, détecte la langue de la question, parle via la synthèse vocale du navigateur et peut écouter via le microphone quand le navigateur le permet.
+- **Signal hunt** : 5 signaux cachés dans les sections, avec compteur dans la navbar et notifications. Les signaux trouvés sont mémorisés dans la session.
+- **Palette de commandes** `⌘K` / `Ctrl+K` pour naviguer, ouvrir l'assistant, télécharger le CV ou envoyer un email.
+- **Nouvelles sections** : Experience, Meet Nova, barre de progression de lecture, cartes projets améliorées (highlights, liens sécurisés), état "Available on request" pour les certificats sans URL réelle.
+- **Source unique de vérité** : toutes les informations sont dans `src/data/portfolio.ts`. L'interface et l'assistant lisent ce fichier : modifiez-le une seule fois pour mettre à jour les deux.
+
+> Pour brancher un vrai LLM plus tard : remplacer la fonction `answer()` dans `src/lib/assistant/engine.ts` par un appel serveur (TanStack Start server function) en envoyant les chunks pertinents de `knowledgeBase` comme contexte, et garder la réponse locale en fallback.
+
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable

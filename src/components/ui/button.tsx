@@ -8,9 +8,12 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-neon hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-primary-bright",
-        primary: "bg-primary text-primary-foreground shadow-neon hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-primary-bright",
-        outline: "border border-border-strong bg-surface text-foreground backdrop-blur-xl hover:-translate-y-0.5 hover:border-primary hover:bg-accent",
+        default:
+          "bg-primary text-primary-foreground shadow-neon hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-primary-bright",
+        primary:
+          "bg-primary text-primary-foreground shadow-neon hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-primary-bright",
+        outline:
+          "border border-border-strong bg-surface text-foreground backdrop-blur-xl hover:-translate-y-0.5 hover:border-primary hover:bg-accent",
         ghost: "text-muted-foreground hover:bg-accent hover:text-foreground",
         icon: "size-11 rounded-full border border-border-strong bg-surface p-0 text-foreground backdrop-blur-xl hover:border-primary hover:text-primary-bright hover:shadow-neon",
       },
