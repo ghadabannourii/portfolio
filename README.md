@@ -17,6 +17,7 @@ Crée un site portfolio one-page ultra moderne pour **Ghada Bannouri**, étudian
 ## 🧭 Navbar (sticky, devient floue au scroll)
 
 Logo `</> Ghada Bannouri` à gauche | liens : Home · About · Skills · Projects · Certificates · Demo · Contact | bouton pill dégradé "⬇ Download CV" à droite.
+
 - Indicateur animé qui glisse sous le lien actif.
 - Sur mobile : menu hamburger animé, panneau latéral qui glisse depuis la droite (slide-in), fond glassmorphism.
 
@@ -144,3 +145,33 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Qualité & CI
+
+```sh
+npm run verify      # typecheck + lint + tests + build (26 tests unitaires)
+```
+
+La CI [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute exactement
+cette commande sur **chaque pull request** et sur **chaque push vers `main` et
+`dev`**, et échoue si une seule étape échoue.
+
+## Déploiement sur Vercel
+
+Aucune configuration Vercel n'est versionnée dans ce dépôt : le réglage se fait
+ensuite directement dans le dashboard Vercel, une fois la CI verte.
+
+1. Attendre que `npm run verify` passe sur `dev` / `main`.
+2. Sur [vercel.com/new](https://vercel.com/new), importer le dépôt GitHub.
+3. Laisser Vercel détecter TanStack Start / Nitro et utiliser `npm run build`.
+   Aucune variable d'environnement n'est requise : Nova fonctionne sans clé API.
+4. Déployer depuis la branche `dev`. Les preview deployments sont activés pour
+   chaque PR.
+
+## Coordonnées publiques
+
+- Email : ghadabannouri.221@gmail.com
+- Email universitaire : ghada.bannouri@esprit.tn
+- Téléphone : 92000071
+- LinkedIn : https://www.linkedin.com/in/ghada-bannouri-9082392b4/
+- GitHub : https://github.com/ghadabannourii

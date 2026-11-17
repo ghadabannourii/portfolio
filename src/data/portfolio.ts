@@ -21,8 +21,10 @@ export const profile = {
   status: "4th year · Software Engineering",
   current: "Intern · Cloud & Fintech at Excellia Solutions",
   email: "ghadabannouri.221@gmail.com",
+  outlook: "ghada.bannouri@esprit.tn",
+  phone: "92000071",
   github: "https://github.com/ghadabannourii",
-  linkedin: "https://www.linkedin.com",
+  linkedin: "https://www.linkedin.com/in/ghada-bannouri-9082392b4/",
   cv: "/ghada-bannouri-cv.pdf",
   portrait,
   banner,
@@ -111,6 +113,7 @@ export const experience = [
     company: "Excellia Solutions",
     period: "Present",
     detail: "Working at the intersection of cloud infrastructure and financial technology.",
+    highlights: ["Cloud infrastructure", "Financial technology", "Reliable services"],
     tag: "Current",
   },
   {
@@ -118,6 +121,7 @@ export const experience = [
     company: "Independent & academic",
     period: "2024 — 2026",
     detail: "Shipped web and AI products, from RAG study assistants to computer vision.",
+    highlights: ["RAG assistants", "Computer vision", "Full-stack products"],
     tag: "Projects",
   },
 ] as const;
