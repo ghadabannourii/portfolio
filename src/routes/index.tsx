@@ -10,6 +10,7 @@ import {
 } from "react";
 import {
   ArrowRight,
+  ArrowUp,
   Award,
   Bot,
   BrainCircuit,
@@ -25,6 +26,7 @@ import {
   Heart,
   Linkedin,
   Mail,
+  Map,
   Menu,
   Mic2,
   Music2,
@@ -80,6 +82,7 @@ import {
   hasRealLink,
   profile,
   projects,
+  signals,
   skillGroups,
   type Project,
 } from "@/data/portfolio";
@@ -167,6 +170,7 @@ const heroStats = [
 function Portfolio() {
   const [filter, setFilter] = useState("All");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   const [active, setActive] = useState("home");
   const [videoOpen, setVideoOpen] = useState(false);
   const [portraitFailed, setPortraitFailed] = useState(false);
@@ -205,6 +209,7 @@ function Portfolio() {
       } else if (event.key === "Escape") {
         setPaletteOpen(false);
         setMenuOpen(false);
+        setMapOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -228,6 +233,11 @@ function Portfolio() {
   const askNova = (prompt?: string) => {
     if (prompt) setAssistantPrompt(prompt);
     setAssistantOpen(true);
+  };
+  const goToSection = (id: string) => {
+    setMenuOpen(false);
+    setMapOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
   const copyText = async (value: string, label: string) => {
     const done = () => {
@@ -297,13 +307,11 @@ function Portfolio() {
             >
               <span className="rounded border border-border px-1">⌘</span>K
             </button>
-            <span className="mr-2 hidden 2xl:inline-flex">
+            <span className="mr-2 inline-flex">
               <SignalProgress
                 count={hunt.count}
                 total={hunt.total}
-                onClick={() =>
-                  document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })
-                }
+                onClick={() => setMapOpen(true)}
               />
             </span>
             {navItems.map((item) => (
@@ -321,21 +329,39 @@ function Portfolio() {
                 )}
               </a>
             ))}
-            <Button asChild size="sm" className="ml-2">
+            <Button
+              variant="icon"
+              size="icon"
+              className="ml-1.5"
+              onClick={() => setMapOpen(true)}
+              aria-label="Open case map"
+              title="Case map"
+            >
+              <Map />
+            </Button>
+            <Button asChild size="sm" className="ml-1.5">
               <a href={profile.cv} download>
                 <Download className="size-4" /> CV
               </a>
             </Button>
           </div>
-          <Button
-            variant="icon"
-            size="icon"
-            className="xl:hidden"
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
-          >
-            <Menu />
-          </Button>
+          <div className="flex items-center justify-end gap-2 xl:hidden">
+            <span className="hidden sm:inline-flex">
+              <SignalProgress
+                count={hunt.count}
+                total={hunt.total}
+                onClick={() => setMapOpen(true)}
+              />
+            </span>
+            <Button
+              variant="icon"
+              size="icon"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu />
+            </Button>
+          </div>
         </nav>
       </header>
 
@@ -356,7 +382,11 @@ function Portfolio() {
               onClick={(event) => event.stopPropagation()}
             >
               <div className="flex items-center justify-between">
-                <SignalProgress count={hunt.count} total={hunt.total} />
+                <SignalProgress
+                  count={hunt.count}
+                  total={hunt.total}
+                  onClick={() => setMapOpen(true)}
+                />
                 <Button
                   variant="icon"
                   size="icon"
@@ -366,7 +396,22 @@ function Portfolio() {
                   <X />
                 </Button>
               </div>
-              <div className="mt-8 flex flex-col">
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setMapOpen(true);
+                }}
+                className="mt-6 flex items-center justify-between border-b border-border py-3.5 text-left font-mono text-[11px] uppercase tracking-widest text-gold"
+              >
+                <span className="flex items-center gap-2">
+                  <Map className="size-4" /> Case map
+                </span>
+                <span>
+                  {hunt.count}/{hunt.total}
+                </span>
+              </button>
+              <div className="flex flex-col">
                 {navItems.map((item) =>
                   item.id === "assistant" ? (
                     <button
@@ -397,6 +442,119 @@ function Portfolio() {
                 </a>
               </Button>
             </motion.nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Case map — a compact evidence index inspired by investigation dossiers */}
+      <AnimatePresence>
+        {mapOpen && (
+          <motion.div
+            className="fixed inset-0 z-[75] flex items-center justify-center bg-background/80 p-4 backdrop-blur-md"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setMapOpen(false)}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="case-map-title"
+              initial={{ opacity: 0, y: 24, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.98 }}
+              transition={{ duration: 0.25 }}
+              onClick={(event) => event.stopPropagation()}
+              className="glass-panel relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-primary/30 p-6 shadow-neon sm:p-8"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <span className="kicker-rule" />
+                    <p className="font-mono text-[10px] uppercase tracking-[.28em] text-gold/80">
+                      Evidence index · {profile.caseNumber}
+                    </p>
+                  </div>
+                  <h2
+                    id="case-map-title"
+                    className="mt-3 font-editorial text-4xl leading-none sm:text-5xl"
+                  >
+                    The case <span className="text-gradient animate-shine italic">map.</span>
+                  </h2>
+                  <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
+                    Five signals are hidden across the dossier. Follow the files, collect the clues,
+                    then ask Nova for the full briefing.
+                  </p>
+                </div>
+                <Button
+                  variant="icon"
+                  size="icon"
+                  onClick={() => setMapOpen(false)}
+                  aria-label="Close case map"
+                >
+                  <X />
+                </Button>
+              </div>
+
+              <div className="mt-6 flex items-center gap-4">
+                <SignalProgress count={hunt.count} total={hunt.total} />
+                <span className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent" />
+              </div>
+
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {signals.map((signal, index) => {
+                  const found = hunt.found.includes(signal.id);
+                  return (
+                    <button
+                      key={signal.id}
+                      type="button"
+                      onClick={() => goToSection(signal.id)}
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-background/40 p-4 text-left transition-all hover:border-primary/50 hover:bg-primary/5"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-mono text-[9px] uppercase tracking-[.2em] text-muted-foreground/50">
+                          File {String(index + 1).padStart(2, "0")} /{" "}
+                          {String(signals.length).padStart(2, "0")}
+                        </p>
+                        <p className="mt-1 font-display text-base font-semibold">
+                          {signal.section}
+                        </p>
+                        <p
+                          className={`mt-1 font-mono text-[9px] uppercase tracking-wider ${found ? "text-emerald-300" : "text-muted-foreground/50"}`}
+                        >
+                          {found ? "Signal collected" : "Signal pending"}
+                        </p>
+                      </div>
+                      <span
+                        className={`grid size-8 shrink-0 place-items-center rounded-full border transition-colors ${
+                          found
+                            ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-300"
+                            : "border-border text-muted-foreground group-hover:border-primary group-hover:text-primary-bright"
+                        }`}
+                      >
+                        {found ? <Check className="size-4" /> : <ArrowRight className="size-4" />}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-6 flex flex-col gap-3 border-t border-border/40 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <Button
+                  onClick={() => {
+                    setMapOpen(false);
+                    askNova();
+                  }}
+                >
+                  <Bot className="size-4" /> Ask Nova for the briefing
+                </Button>
+                <Button asChild variant="outline">
+                  <a href={profile.cv} download>
+                    <Download className="size-4" /> Download CV
+                  </a>
+                </Button>
+              </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -432,14 +590,17 @@ function Portfolio() {
             </span>
           </motion.div>
 
-          <p className="mb-2 font-mono text-[10px] uppercase tracking-[.3em] text-muted-foreground/60">
-            Subject · The case of
-          </p>
+          <div className="mb-2 flex items-center gap-3">
+            <span className="kicker-rule" />
+            <p className="font-mono text-[10px] uppercase tracking-[.28em] text-muted-foreground/60">
+              Subject · The case of
+            </p>
+          </div>
 
           {/* Name — oversized editorial style */}
           <h1
             id="home-title"
-            className="font-display text-5xl font-bold leading-[.92] tracking-tight sm:text-7xl lg:text-[5.2rem] xl:text-[5.8rem]"
+            className="font-editorial text-6xl leading-[.88] tracking-[-.025em] sm:text-8xl lg:text-[6rem] xl:text-[6.6rem]"
           >
             <motion.span
               initial={{ opacity: 0, y: 20 }}
@@ -453,7 +614,7 @@ function Portfolio() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-gradient animate-shine block"
+              className="text-gradient animate-shine block italic"
             >
               Bannouri
             </motion.span>
@@ -860,6 +1021,8 @@ function Portfolio() {
               size="sm"
               variant={filter === item ? "primary" : "outline"}
               onClick={() => setFilter(item)}
+              aria-pressed={filter === item}
+              className="font-mono text-[10px] uppercase tracking-wider"
             >
               {item}
             </Button>
@@ -1080,11 +1243,11 @@ function Portfolio() {
               {/* Headline — Aya style: direct, confident */}
               <h2
                 id="contact-title"
-                className="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
+                className="mt-3 font-editorial text-5xl leading-[.95] tracking-[-.02em] sm:text-6xl lg:text-7xl"
               >
                 Let&apos;s build
                 <br />
-                <span className="text-gradient animate-shine">something.</span>
+                <span className="text-gradient animate-shine italic">something.</span>
               </h2>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground">
@@ -1267,11 +1430,18 @@ function Portfolio() {
               >
                 <Download className="size-3" /> CV
               </a>
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="inline-flex items-center gap-1 hover:text-primary-bright"
+              >
+                <ArrowUp className="size-3" /> Top
+              </button>
             </nav>
             <span className="font-hand text-base text-primary-bright/70">Code. Build. Dream ♡</span>
           </div>
           <p className="mt-5 text-center font-mono text-[9px] uppercase tracking-[.15em] text-muted-foreground/40">
-            {profile.caseNumber} · Case closed — engineered with React, Tailwind CSS &amp; Motion
+            {profile.caseNumber} · Case closed · TanStack Start · React · Tailwind · Motion
           </p>
         </div>
       </section>
@@ -1281,7 +1451,7 @@ function Portfolio() {
         email={profile.email}
         linkedin={profile.linkedin}
         copied={emailCopied}
-        suppressed={assistantOpen || videoOpen || menuOpen || paletteOpen}
+        suppressed={assistantOpen || videoOpen || menuOpen || paletteOpen || mapOpen}
         onCopyEmail={copyEmail}
         onAsk={() => askNova()}
       />
@@ -1461,19 +1631,28 @@ function Section({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="mb-10 flex items-start gap-4"
+          className="relative mb-10 flex items-start gap-4"
         >
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -top-6 right-0 font-display text-[5.5rem] font-bold leading-none text-primary/[0.07] sm:text-[7rem]"
+          >
+            {number}
+          </span>
           <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary/40 bg-gradient-to-br from-accent to-accent/60 text-primary-bright shadow-sm">
             {icon}
           </span>
           <div className="min-w-0">
-            <p className="mb-1 font-mono text-[10px] uppercase tracking-[.22em] text-gold/80">
-              {number} / 06
-            </p>
+            <div className="mb-1.5 flex items-center gap-3">
+              <span className="kicker-rule" />
+              <p className="font-mono text-[10px] uppercase tracking-[.24em] text-gold/80">
+                File {number} / 06
+              </p>
+            </div>
             <h2 id={`${id}-title`} className="font-display text-3xl font-bold sm:text-4xl">
               <RevealText text={title} />
             </h2>
-            <p className="mt-1.5 text-sm text-muted-foreground/80">{eyebrow}</p>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground/80">{eyebrow}</p>
           </div>
         </motion.div>
         {children}
@@ -1527,12 +1706,25 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
           className={`h-full w-full object-cover transition-all duration-500 ${expanded ? "scale-105 brightness-50" : "group-hover:scale-105"}`}
         />
 
+        {/* Browser chrome — evidence preview frame */}
+        <div className="absolute inset-x-0 top-0 z-20 flex h-5 items-center gap-1.5 border-b border-border/50 bg-background/75 px-3 backdrop-blur-sm">
+          <span className="size-1.5 rounded-full bg-rose-400/70" />
+          <span className="size-1.5 rounded-full bg-gold/70" />
+          <span className="size-1.5 rounded-full bg-emerald-400/70" />
+          <span className="ml-2 truncate font-mono text-[8px] uppercase tracking-wider text-muted-foreground/60">
+            case://{project.id}
+          </span>
+        </div>
+
         {/* Category + year badges */}
-        <span className="absolute left-3 top-3 rounded-full border border-primary/40 bg-primary/80 px-3 py-1 text-[10px] font-bold text-primary-foreground backdrop-blur-sm">
+        <span className="absolute left-3 top-7 rounded-full border border-primary/40 bg-primary/80 px-3 py-1 text-[10px] font-bold text-primary-foreground backdrop-blur-sm">
           {project.category}
         </span>
-        <span className="absolute right-3 top-3 rounded-full border border-border/60 bg-background/70 px-2.5 py-1 text-[10px] font-semibold backdrop-blur-sm">
+        <span className="absolute right-3 top-7 rounded-full border border-border/60 bg-background/70 px-2.5 py-1 text-[10px] font-semibold backdrop-blur-sm">
           {project.year}
+        </span>
+        <span className="case-stamp absolute bottom-3 left-3 z-20 rotate-[-8deg] rounded px-2 py-0.5 font-mono text-[8px]">
+          verified
         </span>
 
         {/* Click hint */}

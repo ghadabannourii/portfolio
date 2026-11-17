@@ -22,6 +22,7 @@
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Manrope", sans-serif;
   --font-hand: "Caveat", cursive;
+  --font-editorial: "Instrument Serif", Georgia, serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -245,6 +246,9 @@
 @utility font-hand {
   font-family: var(--font-hand);
 }
+@utility font-editorial {
+  font-family: var(--font-editorial);
+}
 @utility animate-shine {
   animation: shine 7s linear infinite;
 }
@@ -369,6 +373,20 @@
   color: transparent;
   -webkit-text-stroke: 1px color-mix(in oklab, var(--primary-bright) 32%, transparent);
   opacity: 0.65;
+}
+.kicker-rule {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--primary-bright), transparent);
+}
+.case-stamp {
+  border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent);
+  color: color-mix(in oklab, var(--gold) 85%, var(--foreground));
+  font-family: var(--font-body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
 }
 .chapter-stamp {
   transform: rotate(-8deg);
