@@ -5,6 +5,7 @@ import {
   profile,
   projects,
   skillGroups,
+  type Project,
 } from "@/data/portfolio";
 
 export type Lang = "fr" | "en" | "ar";
@@ -16,6 +17,43 @@ export type KnowledgeDoc = {
   keywords: string[];
   content: Record<Lang, string>;
   boost?: number;
+};
+
+/** Extra case-study details, kept in the same single source of truth. */
+const caseStudy = (project: Project, lang: Lang) => {
+  const labels = {
+    fr: {
+      challenge: "Défi :",
+      contribution: "Contribution :",
+      workflow: "Déroulé :",
+      outcome: "Résultat :",
+      status: "Statut :",
+    },
+    en: {
+      challenge: "Challenge:",
+      contribution: "Contribution:",
+      workflow: "Workflow:",
+      outcome: "Outcome:",
+      status: "Status:",
+    },
+    ar: {
+      challenge: "التحدي:",
+      contribution: "مساهمتها:",
+      workflow: "الخطوات:",
+      outcome: "النتيجة:",
+      status: "الحالة:",
+    },
+  }[lang];
+  const steps = project.workflow?.map((step) => step.title).join(" → ");
+  return [
+    project.challenge && `${labels.challenge} ${project.challenge}`,
+    project.contribution && `${labels.contribution} ${project.contribution}`,
+    steps && `${labels.workflow} ${steps}`,
+    project.outcome && `${labels.outcome} ${project.outcome}`,
+    project.status && `${labels.status} ${project.status}`,
+  ]
+    .filter(Boolean)
+    .join(" ");
 };
 
 /** The "vector store": human-written chunks grounded in portfolio.ts. */
@@ -351,9 +389,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "مشروع",
     ],
     content: {
-      fr: `SmartStudy AI (2026) est une plateforme d'apprentissage intelligent. ${projects[0]!.detail} L'idée centrale : l'étudiant upload ses documents, et le système répond à ses questions en se basant uniquement sur ces documents (RAG). Points clés : ${projects[0]!.highlights.join(", ")}.`,
-      en: `SmartStudy AI (2026) is an intelligent learning platform. ${projects[0]!.detail} The core idea: the student uploads their documents, and the system answers questions based only on those documents (RAG). Highlights: ${projects[0]!.highlights.join(", ")}.`,
-      ar: `SmartStudy AI (2026) منصة تعلم ذكية. ${projects[0]!.detail} الفكرة الأساسية: يرفع الطالب مستنداته، ويجيب النظام على أسئلته استناداً فقط إلى تلك المستندات (RAG). أبرز النقاط: ${projects[0]!.highlights.join("، ")}.`,
+      fr: `SmartStudy AI (2026) est une plateforme d'apprentissage intelligent. ${projects[0]!.detail} L'idée centrale : l'étudiant upload ses documents, et le système répond à ses questions en se basant uniquement sur ces documents (RAG). Points clés : ${projects[0]!.highlights.join(", ")}. ${caseStudy(projects[0]!, "fr")}`,
+      en: `SmartStudy AI (2026) is an intelligent learning platform. ${projects[0]!.detail} The core idea: the student uploads their documents, and the system answers questions based only on those documents (RAG). Highlights: ${projects[0]!.highlights.join(", ")}. ${caseStudy(projects[0]!, "en")}`,
+      ar: `SmartStudy AI (2026) منصة تعلم ذكية. ${projects[0]!.detail} الفكرة الأساسية: يرفع الطالب مستنداته، ويجيب النظام على أسئلته استناداً فقط إلى تلك المستندات (RAG). أبرز النقاط: ${projects[0]!.highlights.join("، ")}. ${caseStudy(projects[0]!, "ar")}`,
     },
   },
   {
@@ -379,9 +417,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "مرض",
     ],
     content: {
-      fr: `Medical Image Classifier (2025) : ${projects[1]!.detail} Ce projet démontre sa capacité à faire passer un modèle de deep learning (CNN) du notebook à une application utilisable. Points clés : ${projects[1]!.highlights.join(", ")}.`,
-      en: `Medical Image Classifier (2025): ${projects[1]!.detail} This project shows her ability to take a deep learning model (CNN) from notebook to a usable application. Highlights: ${projects[1]!.highlights.join(", ")}.`,
-      ar: `Medical Image Classifier (2025): ${projects[1]!.detail} يُظهر هذا المشروع قدرتها على نقل نموذج تعلم عميق (CNN) من الدفاتر إلى تطبيق قابل للاستخدام. أبرز النقاط: ${projects[1]!.highlights.join("، ")}.`,
+      fr: `Medical Image Classifier (2025) : ${projects[1]!.detail} Ce projet démontre sa capacité à faire passer un modèle de deep learning (CNN) du notebook à une application utilisable. Points clés : ${projects[1]!.highlights.join(", ")}. ${caseStudy(projects[1]!, "fr")}`,
+      en: `Medical Image Classifier (2025): ${projects[1]!.detail} This project shows her ability to take a deep learning model (CNN) from notebook to a usable application. Highlights: ${projects[1]!.highlights.join(", ")}. ${caseStudy(projects[1]!, "en")}`,
+      ar: `Medical Image Classifier (2025): ${projects[1]!.detail} يُظهر هذا المشروع قدرتها على نقل نموذج تعلم عميق (CNN) من الدفاتر إلى تطبيق قابل للاستخدام. أبرز النقاط: ${projects[1]!.highlights.join("، ")}. ${caseStudy(projects[1]!, "ar")}`,
     },
   },
   {
@@ -407,9 +445,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "دفع",
     ],
     content: {
-      fr: `E-commerce Platform (2025) : ${projects[2]!.detail} Un projet full-stack complet qui couvre le frontend React, le backend Spring Boot et une gestion des stocks en temps réel. Points clés : ${projects[2]!.highlights.join(", ")}.`,
-      en: `E-commerce Platform (2025): ${projects[2]!.detail} A complete full-stack project covering the React frontend, Spring Boot backend and real-time inventory management. Highlights: ${projects[2]!.highlights.join(", ")}.`,
-      ar: `E-commerce Platform (2025): ${projects[2]!.detail} مشروع full-stack متكامل يشمل واجهة React وخادم Spring Boot وإدارة مخزون في الوقت الفعلي. أبرز النقاط: ${projects[2]!.highlights.join("، ")}.`,
+      fr: `E-commerce Platform (2025) : ${projects[2]!.detail} Un projet full-stack complet qui couvre le frontend React, le backend Spring Boot et une gestion des stocks en temps réel. Points clés : ${projects[2]!.highlights.join(", ")}. ${caseStudy(projects[2]!, "fr")}`,
+      en: `E-commerce Platform (2025): ${projects[2]!.detail} A complete full-stack project covering the React frontend, Spring Boot backend and real-time inventory management. Highlights: ${projects[2]!.highlights.join(", ")}. ${caseStudy(projects[2]!, "en")}`,
+      ar: `E-commerce Platform (2025): ${projects[2]!.detail} مشروع full-stack متكامل يشمل واجهة React وخادم Spring Boot وإدارة مخزون في الوقت الفعلي. أبرز النقاط: ${projects[2]!.highlights.join("، ")}. ${caseStudy(projects[2]!, "ar")}`,
     },
   },
   {
@@ -435,9 +473,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "مساعد",
     ],
     content: {
-      fr: `AI Agent Assistant (2026) est son projet le plus avancé côté IA. ${projects[3]!.detail} Il s'agit d'un système multi-agents expérimental où des agents LLM collaborent, récupèrent des informations (RAG) et appellent des outils pour accomplir des tâches complexes d'automatisation. Points clés : ${projects[3]!.highlights.join(", ")}.`,
-      en: `AI Agent Assistant (2026) is her most advanced AI project. ${projects[3]!.detail} It is an experimental multi-agent system where LLM agents collaborate, retrieve information (RAG) and call tools to accomplish complex automation tasks. Highlights: ${projects[3]!.highlights.join(", ")}.`,
-      ar: `AI Agent Assistant (2026) هو مشروعها الأكثر تقدماً في الذكاء الاصطناعي. ${projects[3]!.detail} نظام متعدد الوكلاء تجريبي تتعاون فيه وكلاء LLM وتسترجع المعلومات (RAG) وتستدعي أدوات لإنجاز مهام أتمتة معقدة. أبرز النقاط: ${projects[3]!.highlights.join("، ")}.`,
+      fr: `AI Agent Assistant (2026) est son projet le plus avancé côté IA. ${projects[3]!.detail} Il s'agit d'un système multi-agents expérimental où des agents LLM collaborent, récupèrent des informations (RAG) et appellent des outils pour accomplir des tâches complexes d'automatisation. Points clés : ${projects[3]!.highlights.join(", ")}. ${caseStudy(projects[3]!, "fr")}`,
+      en: `AI Agent Assistant (2026) is her most advanced AI project. ${projects[3]!.detail} It is an experimental multi-agent system where LLM agents collaborate, retrieve information (RAG) and call tools to accomplish complex automation tasks. Highlights: ${projects[3]!.highlights.join(", ")}. ${caseStudy(projects[3]!, "en")}`,
+      ar: `AI Agent Assistant (2026) هو مشروعها الأكثر تقدماً في الذكاء الاصطناعي. ${projects[3]!.detail} نظام متعدد الوكلاء تجريبي تتعاون فيه وكلاء LLM وتسترجع المعلومات (RAG) وتستدعي أدوات لإنجاز مهام أتمتة معقدة. أبرز النقاط: ${projects[3]!.highlights.join("، ")}. ${caseStudy(projects[3]!, "ar")}`,
     },
   },
   {

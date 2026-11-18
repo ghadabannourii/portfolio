@@ -46,6 +46,9 @@ describe("answer", () => {
     expect(result.intent).toBe("project");
     expect(result.text).toContain("SmartStudy AI");
     expect(result.text).toContain("RAG");
+    expect(result.text).toContain("Défi");
+    expect(result.text).toContain("Contribution");
+    expect(result.text).toContain("Résultat");
     expect(result.sources.length).toBeGreaterThan(0);
   });
 

@@ -182,9 +182,48 @@ const projectAnswerFor = (query: string, lang: Lang): string | null => {
   if (!match) return null;
   const label = { fr: "Projet", en: "Project", ar: "مشروع" }[lang];
   const highlights = { fr: "Points clés", en: "Highlights", ar: "أبرز النقاط" }[lang];
+  const caseLabels = {
+    fr: {
+      challenge: "Défi",
+      contribution: "Contribution",
+      workflow: "Déroulé",
+      outcome: "Résultat",
+      status: "Statut",
+    },
+    en: {
+      challenge: "Challenge",
+      contribution: "Contribution",
+      workflow: "Workflow",
+      outcome: "Outcome",
+      status: "Status",
+    },
+    ar: {
+      challenge: "التحدي",
+      contribution: "مساهمتها",
+      workflow: "الخطوات",
+      outcome: "النتيجة",
+      status: "الحالة",
+    },
+  }[lang];
   const separator = lang === "fr" ? " : " : ": ";
   const stack = { fr: "Stack", en: "Stack", ar: "الأدوات" }[lang];
-  return `**${label} · ${match.title} (${match.year})**\n${match.detail}\n\n${highlights}${separator}${match.highlights.join(" · ")}\n${stack}${separator}${match.tags.join(", ")}.`;
+  const lines = [
+    `**${label} · ${match.title} (${match.year})**`,
+    match.detail,
+    "",
+    `${highlights}${separator}${match.highlights.join(" · ")}`,
+  ];
+  if (match.challenge) lines.push(`${caseLabels.challenge}${separator}${match.challenge}`);
+  if (match.contribution) lines.push(`${caseLabels.contribution}${separator}${match.contribution}`);
+  if (match.workflow?.length) {
+    lines.push(
+      `${caseLabels.workflow}${separator}${match.workflow.map((step) => step.title).join(" → ")}`,
+    );
+  }
+  if (match.outcome) lines.push(`${caseLabels.outcome}${separator}${match.outcome}`);
+  if (match.status) lines.push(`${caseLabels.status}${separator}${match.status}`);
+  lines.push(`${stack}${separator}${match.tags.join(", ")}.`);
+  return lines.join("\n");
 };
 
 type Copy = Record<Lang, { text: (hits: KnowledgeDoc[]) => string; suggestions: Suggestion[] }>;

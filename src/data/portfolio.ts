@@ -45,6 +45,10 @@ export type Project = {
   highlights: string[];
   challenge?: string;
   solution?: string;
+  contribution?: string;
+  workflow?: { title: string; detail: string }[];
+  outcome?: string;
+  status?: string;
   learnings?: string[];
   architecture?: {
     frontend?: string;
@@ -72,6 +76,33 @@ export const projects: Project[] = [
       "Students struggle to organize their study materials and get quick, accurate answers from their own documents. Traditional study tools don't understand context or adapt to individual learning patterns.",
     solution:
       "Built a RAG pipeline that indexes student documents using vector embeddings, enabling semantic search and contextual Q&A. The system generates personalized study plans based on document analysis, learning goals, and progress tracking. Integrated LLM for natural language interactions.",
+    contribution:
+      "Designed the document ingestion and retrieval flow, connected the Next.js interface to the Spring Boot API, and shaped the study-plan generator around document analysis, learning goals and progress signals.",
+    workflow: [
+      {
+        title: "Ingest & chunk documents",
+        detail:
+          "PDF, DOCX and image inputs are cleaned, split into meaningful chunks and stored as embeddings in pgvector.",
+      },
+      {
+        title: "Retrieve grounded context",
+        detail:
+          "A question is embedded and matched against the student's own material before being sent to the LLM.",
+      },
+      {
+        title: "Generate the study plan",
+        detail:
+          "Goals, document topics and progress are combined into a plan the student can actually follow.",
+      },
+      {
+        title: "Serve the experience",
+        detail:
+          "Next.js handles the interface while Spring Boot exposes the RAG and planning endpoints with real-time updates.",
+      },
+    ],
+    outcome:
+      "A full-stack study companion where answers stay tied to the student's documents instead of drifting into generic LLM responses.",
+    status: "Functional prototype · accuracy not benchmarked",
     learnings: [
       "Implementing production-ready RAG systems with chunking strategies and retrieval optimization",
       "Balancing LLM response quality with latency and cost constraints",
@@ -100,6 +131,32 @@ export const projects: Project[] = [
       "Medical image analysis requires high accuracy and explainability. The model needed to handle class imbalance in medical datasets and provide confidence scores that doctors can trust.",
     solution:
       "Trained a custom CNN architecture with transfer learning from pre-trained medical imaging models. Implemented data augmentation to handle class imbalance, and added Grad-CAM visualization to show which regions influenced the prediction. Built a Flask API with confidence thresholding.",
+    contribution:
+      "Prepared and augmented the dataset, fine-tuned the CNN, implemented the Grad-CAM explanation layer and wrapped everything in a small Flask app so predictions could be inspected end to end.",
+    workflow: [
+      {
+        title: "Prepare the data",
+        detail:
+          "Images are normalized and augmented, with class weighting to keep minority cases from disappearing.",
+      },
+      {
+        title: "Fine-tune the CNN",
+        detail:
+          "Transfer learning adapts a pre-trained vision backbone to the specific medical imaging task.",
+      },
+      {
+        title: "Explain the prediction",
+        detail:
+          "Grad-CAM highlights the regions that drove the result, next to a confidence score.",
+      },
+      {
+        title: "Serve & log",
+        detail: "A Flask API returns the prediction and stores it locally for later review.",
+      },
+    ],
+    outcome:
+      "An explainable inference demo that shows both the predicted class and the visual evidence behind it — useful for discussion, not diagnosis.",
+    status: "Academic prototype · no clinical validation",
     learnings: [
       "Working with imbalanced medical datasets and applying SMOTE/class weighting",
       "Transfer learning techniques for domain-specific computer vision",
@@ -128,6 +185,32 @@ export const projects: Project[] = [
       "Building a production-grade e-commerce platform with real-time inventory synchronization across multiple users, secure payment processing, and smooth UX even during high traffic. Race conditions in inventory management could lead to overselling.",
     solution:
       "Implemented optimistic locking in MySQL to prevent overselling during concurrent purchases. Used Redis for cart sessions and real-time inventory caching. Integrated Stripe for secure payment processing with webhook handlers for order confirmation. Built responsive React frontend with context API for global state.",
+    contribution:
+      "Built the catalog, cart and checkout flows, implemented stock reservation with optimistic locking, wired Stripe webhooks and handled the failure paths that usually break a demo.",
+    workflow: [
+      {
+        title: "Browse & add to cart",
+        detail:
+          "React renders the catalog while Redis keeps the cart and cached stock levels fast.",
+      },
+      {
+        title: "Reserve stock",
+        detail:
+          "Checkout uses optimistic locking in MySQL so two buyers cannot claim the last item.",
+      },
+      {
+        title: "Confirm payment",
+        detail: "Stripe webhooks finalize the order only after the payment state is verified.",
+      },
+      {
+        title: "Reconcile inventory",
+        detail:
+          "Stock updates in real time, with handling for abandoned carts, failures and refunds.",
+      },
+    ],
+    outcome:
+      "A complete storefront where concurrent buyers cannot oversell the same product and payment state stays consistent with the order.",
+    status: "Working demo · production hardening remaining",
     learnings: [
       "Database transaction isolation levels and optimistic locking strategies",
       "Real-time synchronization with WebSocket and Server-Sent Events",
@@ -157,6 +240,33 @@ export const projects: Project[] = [
       "Coordinating multiple AI agents to work together on complex tasks, each with specialized roles. Agents needed to share context, call external tools reliably, and handle failures gracefully without infinite loops or hallucinations.",
     solution:
       "Built an agent orchestration layer using LangChain with ReAct pattern. Each agent has a specific role (researcher, planner, executor) and can call tools (web search, database queries, API calls). Implemented a message bus for inter-agent communication and RAG for grounding responses in factual data. Added circuit breakers to prevent runaway loops.",
+    contribution:
+      "Designed the role-based agents, their tool schemas and the message bus, then added the RAG grounding layer, circuit breakers and logging needed to keep the system observable.",
+    workflow: [
+      {
+        title: "Plan the request",
+        detail:
+          "A planner agent breaks a goal into explicit subtasks instead of improvising one giant answer.",
+      },
+      {
+        title: "Retrieve & research",
+        detail:
+          "A researcher agent pulls facts from RAG and approved tools before any action is taken.",
+      },
+      {
+        title: "Execute with guardrails",
+        detail:
+          "An executor calls validated tools; circuit breakers stop repeated failures or runaway loops.",
+      },
+      {
+        title: "Synthesize & trace",
+        detail:
+          "Results are assembled into one answer while every step stays in the logs for debugging.",
+      },
+    ],
+    outcome:
+      "A controllable multi-agent prototype that completes tool-backed tasks while leaving a readable trace of what each agent decided.",
+    status: "Experimental · reliability and cost tuning in progress",
     learnings: [
       "LLM agent design patterns: ReAct, Chain-of-Thought, function calling",
       "Managing agent state and context across multi-turn conversations",

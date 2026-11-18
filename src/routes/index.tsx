@@ -1706,6 +1706,45 @@ function Section({
   );
 }
 
+function CaseSection({
+  number,
+  title,
+  icon,
+  tone = "primary",
+  children,
+}: {
+  number: string;
+  title: string;
+  icon: ReactNode;
+  tone?: "primary" | "rose" | "emerald" | "cyan" | "purple" | "gold";
+  children: ReactNode;
+}) {
+  const tones = {
+    primary: "border-primary/40 bg-primary/10 text-primary-bright",
+    rose: "border-rose-500/30 bg-rose-500/10 text-rose-400",
+    emerald: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
+    cyan: "border-cyan/30 bg-cyan/10 text-cyan",
+    purple: "border-purple/30 bg-purple/10 text-purple",
+    gold: "border-gold/30 bg-gold/10 text-gold",
+  } as const;
+
+  return (
+    <section className="space-y-3">
+      <div className="flex items-center gap-3">
+        <span className="font-mono text-[10px] text-muted-foreground/50">{number}</span>
+        <span
+          className={`grid size-7 shrink-0 place-items-center rounded-lg border ${tones[tone]}`}
+        >
+          {icon}
+        </span>
+        <h4 className="font-display text-sm font-bold text-foreground">{title}</h4>
+        <span className="h-px flex-1 bg-gradient-to-r from-border/70 to-transparent" />
+      </div>
+      <div className="pl-10 text-[13px] leading-6 text-muted-foreground/90">{children}</div>
+    </section>
+  );
+}
+
 function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: string) => void }) {
   const [expanded, setExpanded] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -1847,89 +1886,126 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
               transition={{ duration: 0.3, ease: "easeInOut" }}
               className="overflow-hidden"
             >
-              <div className="mt-5 space-y-6 border-t border-border/50 pt-5">
-                {/* Full detail text */}
-                <p className="text-sm leading-7 text-foreground/90">{project.detail}</p>
+              <div className="mt-5 space-y-7 border-t border-border/50 pt-5">
+                <CaseSection
+                  number="01"
+                  title="The concept"
+                  icon={<BookOpen className="size-3.5" />}
+                >
+                  <p>{project.detail}</p>
+                </CaseSection>
 
-                {/* Challenge Section */}
                 {project.challenge && (
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <div className="grid size-7 place-items-center rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-400">
-                        <AlertCircle className="size-3.5" />
-                      </div>
-                      <h4 className="font-display text-sm font-bold text-foreground">
-                        The Challenge
-                      </h4>
-                    </div>
-                    <p className="pl-9 text-[13px] leading-6 text-muted-foreground/90">
-                      {project.challenge}
-                    </p>
-                  </div>
+                  <CaseSection
+                    number="02"
+                    title="The challenge"
+                    icon={<AlertCircle className="size-3.5" />}
+                    tone="rose"
+                  >
+                    <p>{project.challenge}</p>
+                  </CaseSection>
                 )}
 
-                {/* Solution Section */}
+                {project.contribution && (
+                  <CaseSection
+                    number="03"
+                    title="My contribution"
+                    icon={<Code2 className="size-3.5" />}
+                  >
+                    <p>{project.contribution}</p>
+                  </CaseSection>
+                )}
+
                 {project.solution && (
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <div className="grid size-7 place-items-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
-                        <Lightbulb className="size-3.5" />
-                      </div>
-                      <h4 className="font-display text-sm font-bold text-foreground">
-                        The Solution
-                      </h4>
-                    </div>
-                    <p className="pl-9 text-[13px] leading-6 text-muted-foreground/90">
-                      {project.solution}
-                    </p>
-                  </div>
+                  <CaseSection
+                    number="04"
+                    title="The solution"
+                    icon={<Lightbulb className="size-3.5" />}
+                    tone="emerald"
+                  >
+                    <p>{project.solution}</p>
+                  </CaseSection>
                 )}
 
-                {/* Key Learnings Section */}
+                {project.workflow && project.workflow.length > 0 && (
+                  <CaseSection
+                    number="05"
+                    title="Technical workflow"
+                    icon={<Layers className="size-3.5" />}
+                    tone="purple"
+                  >
+                    <ol className="space-y-3">
+                      {project.workflow.map((step, index) => (
+                        <li key={step.title} className="flex gap-3">
+                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-primary/40 bg-primary/10 font-mono text-[9px] text-primary-bright">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <div>
+                            <p className="font-semibold text-foreground/90">{step.title}</p>
+                            <p className="mt-0.5 text-muted-foreground/80">{step.detail}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </CaseSection>
+                )}
+
                 {project.learnings && project.learnings.length > 0 && (
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <div className="grid size-7 place-items-center rounded-lg border border-cyan/30 bg-cyan/10 text-cyan">
-                        <BookOpen className="size-3.5" />
-                      </div>
-                      <h4 className="font-display text-sm font-bold text-foreground">
-                        Key Learnings
-                      </h4>
-                    </div>
-                    <ul className="space-y-2 pl-9">
+                  <CaseSection
+                    number="06"
+                    title="What I learned"
+                    icon={<BookOpen className="size-3.5" />}
+                    tone="cyan"
+                  >
+                    <ul className="space-y-2">
                       {project.learnings.map((learning, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-2 text-[13px] leading-6 text-muted-foreground/90"
-                        >
-                          <span className="mt-1.5 shrink-0 size-1.5 rounded-full bg-cyan" />
+                        <li key={idx} className="flex items-start gap-2">
+                          <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-cyan" />
                           <span>{learning}</span>
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </CaseSection>
                 )}
 
-                {/* Architecture Section */}
+                <CaseSection
+                  number="07"
+                  title="Outcomes & status"
+                  icon={<Check className="size-3.5" />}
+                  tone="emerald"
+                >
+                  {project.outcome && <p>{project.outcome}</p>}
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {project.highlights.map((h) => (
+                      <span
+                        key={h}
+                        className="rounded-full border border-gold/30 bg-gold/5 px-2.5 py-1 text-[10px] text-gold/90"
+                      >
+                        ✦ {h}
+                      </span>
+                    ))}
+                    {project.status && (
+                      <span className="case-stamp rounded px-2 py-1 font-mono text-[9px]">
+                        {project.status}
+                      </span>
+                    )}
+                  </div>
+                </CaseSection>
+
                 {project.architecture && (
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <div className="grid size-7 place-items-center rounded-lg border border-purple/30 bg-purple/10 text-purple">
-                        <Layers className="size-3.5" />
-                      </div>
-                      <h4 className="font-display text-sm font-bold text-foreground">
-                        Technical Architecture
-                      </h4>
-                    </div>
-                    <div className="grid gap-2.5 pl-9 sm:grid-cols-2">
+                  <CaseSection
+                    number="08"
+                    title="Technical architecture"
+                    icon={<Database className="size-3.5" />}
+                    tone="purple"
+                  >
+                    <div className="grid gap-2.5 sm:grid-cols-2">
                       {project.architecture.frontend && (
                         <div className="space-y-1">
                           <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
                             Frontend
                           </p>
-                          <p className="text-[13px] leading-6 text-foreground/90">
-                            {project.architecture.frontend}
-                          </p>
+                          <p className="text-foreground/90">{project.architecture.frontend}</p>
                         </div>
                       )}
                       {project.architecture.backend && (
@@ -1937,9 +2013,7 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
                           <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
                             Backend
                           </p>
-                          <p className="text-[13px] leading-6 text-foreground/90">
-                            {project.architecture.backend}
-                          </p>
+                          <p className="text-foreground/90">{project.architecture.backend}</p>
                         </div>
                       )}
                       {project.architecture.database && (
@@ -1947,9 +2021,7 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
                           <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
                             Database
                           </p>
-                          <p className="text-[13px] leading-6 text-foreground/90">
-                            {project.architecture.database}
-                          </p>
+                          <p className="text-foreground/90">{project.architecture.database}</p>
                         </div>
                       )}
                       {project.architecture.infrastructure && (
@@ -1957,27 +2029,14 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
                           <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
                             Infrastructure
                           </p>
-                          <p className="text-[13px] leading-6 text-foreground/90">
+                          <p className="text-foreground/90">
                             {project.architecture.infrastructure}
                           </p>
                         </div>
                       )}
                     </div>
-                  </div>
+                  </CaseSection>
                 )}
-
-                {/* Highlights */}
-                <div className="space-y-2">
-                  <h4 className="font-display text-sm font-bold text-gold">Key Highlights</h4>
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {project.highlights.map((h) => (
-                      <div key={h} className="flex items-start gap-2 text-[12px] text-gold/90">
-                        <span className="mt-0.5 shrink-0">✦</span>
-                        <span>{h}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
 
                 {/* Action buttons */}
                 <div className="flex flex-wrap gap-2 border-t border-border/40 pt-4">
