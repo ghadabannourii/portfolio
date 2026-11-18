@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion, useScroll } from "motion/react";
 import {
   useEffect,
@@ -11,6 +11,7 @@ import {
 import {
   ArrowRight,
   ArrowUp,
+  ArrowUpRight,
   Award,
   Bot,
   BrainCircuit,
@@ -38,10 +39,6 @@ import {
   Sparkles,
   Volume2,
   X,
-  AlertCircle,
-  Lightbulb,
-  BookOpen,
-  Layers,
 } from "lucide-react";
 import {
   SiDjango,
@@ -1706,51 +1703,10 @@ function Section({
   );
 }
 
-function CaseSection({
-  number,
-  title,
-  icon,
-  tone = "primary",
-  children,
-}: {
-  number: string;
-  title: string;
-  icon: ReactNode;
-  tone?: "primary" | "rose" | "emerald" | "cyan" | "purple" | "gold";
-  children: ReactNode;
-}) {
-  const tones = {
-    primary: "border-primary/40 bg-primary/10 text-primary-bright",
-    rose: "border-rose-500/30 bg-rose-500/10 text-rose-400",
-    emerald: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
-    cyan: "border-cyan/30 bg-cyan/10 text-cyan",
-    purple: "border-purple/30 bg-purple/10 text-purple",
-    gold: "border-gold/30 bg-gold/10 text-gold",
-  } as const;
-
-  return (
-    <section className="space-y-3">
-      <div className="flex items-center gap-3">
-        <span className="font-mono text-[10px] text-muted-foreground/50">{number}</span>
-        <span
-          className={`grid size-7 shrink-0 place-items-center rounded-lg border ${tones[tone]}`}
-        >
-          {icon}
-        </span>
-        <h4 className="font-display text-sm font-bold text-foreground">{title}</h4>
-        <span className="h-px flex-1 bg-gradient-to-r from-border/70 to-transparent" />
-      </div>
-      <div className="pl-10 text-[13px] leading-6 text-muted-foreground/90">{children}</div>
-    </section>
-  );
-}
-
 function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: string) => void }) {
-  const [expanded, setExpanded] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const move = (event: MouseEvent<HTMLElement>) => {
-    if (expanded) return;
     const box = event.currentTarget.getBoundingClientRect();
     setTilt({
       x: ((event.clientY - box.top) / box.height - 0.5) * -3,
@@ -1765,32 +1721,32 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
       {...reveal}
       onMouseMove={move}
       onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      animate={{ rotateX: expanded ? 0 : tilt.x, rotateY: expanded ? 0 : tilt.y }}
+      animate={{ rotateX: tilt.x, rotateY: tilt.y }}
       transition={{ type: "spring", stiffness: 280, damping: 28 }}
-      className={`glass-panel group relative overflow-hidden rounded-xl [transform-style:preserve-3d] transition-all duration-300 ${expanded ? "border-primary-bright shadow-[0_0_40px_color-mix(in_oklab,var(--primary)_30%,transparent),0_12px_48px_color-mix(in_oklab,var(--primary)_20%,transparent)]" : "hover:border-primary/60 hover:shadow-[0_8px_32px_color-mix(in_oklab,var(--primary)_18%,transparent)]"}`}
+      className="glass-panel group relative overflow-hidden rounded-xl [transform-style:preserve-3d] transition-all duration-300 hover:border-primary/60 hover:shadow-[0_8px_32px_color-mix(in_oklab,var(--primary)_18%,transparent)]"
     >
       <ShineOverlay />
+
+      {/* Whole card links to the dedicated case study */}
+      <Link
+        to="/projects/$id"
+        params={{ id: project.id }}
+        aria-label={`Lire le case study de ${project.title}`}
+        className="absolute inset-0 z-20 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-bright"
+      />
 
       {/* Gradient overlay for depth */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-purple/5 opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none" />
 
       {/* Image with overlay */}
-      <div
-        className="relative z-10 aspect-[16/9] cursor-pointer overflow-hidden"
-        onClick={() => setExpanded((v) => !v)}
-        role="button"
-        tabIndex={0}
-        aria-expanded={expanded}
-        onKeyDown={(e) => e.key === "Enter" && setExpanded((v) => !v)}
-        aria-label={`${expanded ? "Réduire" : "Voir les détails de"} ${project.title}`}
-      >
+      <div className="relative z-10 aspect-[16/9] overflow-hidden">
         <img
           src={project.image}
           alt={`Aperçu du projet ${project.title}`}
           loading="lazy"
           width="1024"
           height="640"
-          className={`h-full w-full object-cover transition-all duration-500 ${expanded ? "scale-105 brightness-50" : "group-hover:scale-110 group-hover:brightness-90"}`}
+          className="h-full w-full object-cover transition-all duration-500 group-hover:scale-110 group-hover:brightness-90"
         />
 
         {/* Browser chrome — evidence preview frame */}
@@ -1814,52 +1770,21 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
           verified
         </span>
 
-        {/* Click hint */}
-        <AnimatePresence>
-          {!expanded && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-background/40 via-background/0 to-background/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            >
-              <span className="rounded-full border border-primary/40 bg-background/90 px-4 py-2 text-[11px] font-semibold text-foreground backdrop-blur-md shadow-xl transition-all hover:scale-105 hover:border-primary hover:shadow-glow">
-                Click to read more ↓
-              </span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Collapse hint when expanded */}
-        <AnimatePresence>
-          {expanded && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 flex items-center justify-center"
-            >
-              <span className="rounded-full border border-primary/40 bg-background/70 px-3 py-1.5 text-[10px] font-semibold text-primary-bright backdrop-blur-sm">
-                Click to collapse ↑
-              </span>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Case study hint */}
+        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-background/40 via-background/0 to-background/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <span className="flex items-center gap-1.5 rounded-full border border-primary/40 bg-background/90 px-4 py-2 text-[11px] font-semibold text-foreground shadow-xl backdrop-blur-md transition-all group-hover:border-primary group-hover:shadow-glow">
+            Read case study <ArrowUpRight className="size-3.5" />
+          </span>
+        </div>
       </div>
 
       {/* Card body */}
       <div className="relative z-10 p-5">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-display text-xl font-bold">{project.title}</h3>
-          <button
-            onClick={() => setExpanded((v) => !v)}
-            aria-label={expanded ? "Réduire" : "Voir les détails"}
-            className="mt-0.5 shrink-0 rounded-full border border-border/60 bg-accent/40 p-1 text-muted-foreground transition-all hover:border-primary hover:text-primary-bright"
-          >
-            <motion.div animate={{ rotate: expanded ? 180 : 0 }} transition={{ duration: 0.25 }}>
-              <ArrowRight className="size-3.5 rotate-90" />
-            </motion.div>
-          </button>
+          <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border border-primary/40 bg-primary/10 text-primary-bright">
+            <ArrowUpRight className="size-3.5" />
+          </span>
         </div>
 
         <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.description}</p>
@@ -1876,210 +1801,18 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
           ))}
         </div>
 
-        {/* Expanded detail panel — with Challenge, Solution, Learnings, Architecture */}
-        <AnimatePresence>
-          {expanded && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="overflow-hidden"
-            >
-              <div className="mt-5 space-y-7 border-t border-border/50 pt-5">
-                <CaseSection
-                  number="01"
-                  title="The concept"
-                  icon={<BookOpen className="size-3.5" />}
-                >
-                  <p>{project.detail}</p>
-                </CaseSection>
-
-                {project.challenge && (
-                  <CaseSection
-                    number="02"
-                    title="The challenge"
-                    icon={<AlertCircle className="size-3.5" />}
-                    tone="rose"
-                  >
-                    <p>{project.challenge}</p>
-                  </CaseSection>
-                )}
-
-                {project.contribution && (
-                  <CaseSection
-                    number="03"
-                    title="My contribution"
-                    icon={<Code2 className="size-3.5" />}
-                  >
-                    <p>{project.contribution}</p>
-                  </CaseSection>
-                )}
-
-                {project.solution && (
-                  <CaseSection
-                    number="04"
-                    title="The solution"
-                    icon={<Lightbulb className="size-3.5" />}
-                    tone="emerald"
-                  >
-                    <p>{project.solution}</p>
-                  </CaseSection>
-                )}
-
-                {project.workflow && project.workflow.length > 0 && (
-                  <CaseSection
-                    number="05"
-                    title="Technical workflow"
-                    icon={<Layers className="size-3.5" />}
-                    tone="purple"
-                  >
-                    <ol className="space-y-3">
-                      {project.workflow.map((step, index) => (
-                        <li key={step.title} className="flex gap-3">
-                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-primary/40 bg-primary/10 font-mono text-[9px] text-primary-bright">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <div>
-                            <p className="font-semibold text-foreground/90">{step.title}</p>
-                            <p className="mt-0.5 text-muted-foreground/80">{step.detail}</p>
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
-                  </CaseSection>
-                )}
-
-                {project.learnings && project.learnings.length > 0 && (
-                  <CaseSection
-                    number="06"
-                    title="What I learned"
-                    icon={<BookOpen className="size-3.5" />}
-                    tone="cyan"
-                  >
-                    <ul className="space-y-2">
-                      {project.learnings.map((learning, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-cyan" />
-                          <span>{learning}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CaseSection>
-                )}
-
-                <CaseSection
-                  number="07"
-                  title="Outcomes & status"
-                  icon={<Check className="size-3.5" />}
-                  tone="emerald"
-                >
-                  {project.outcome && <p>{project.outcome}</p>}
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {project.highlights.map((h) => (
-                      <span
-                        key={h}
-                        className="rounded-full border border-gold/30 bg-gold/5 px-2.5 py-1 text-[10px] text-gold/90"
-                      >
-                        ✦ {h}
-                      </span>
-                    ))}
-                    {project.status && (
-                      <span className="case-stamp rounded px-2 py-1 font-mono text-[9px]">
-                        {project.status}
-                      </span>
-                    )}
-                  </div>
-                </CaseSection>
-
-                {project.architecture && (
-                  <CaseSection
-                    number="08"
-                    title="Technical architecture"
-                    icon={<Database className="size-3.5" />}
-                    tone="purple"
-                  >
-                    <div className="grid gap-2.5 sm:grid-cols-2">
-                      {project.architecture.frontend && (
-                        <div className="space-y-1">
-                          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
-                            Frontend
-                          </p>
-                          <p className="text-foreground/90">{project.architecture.frontend}</p>
-                        </div>
-                      )}
-                      {project.architecture.backend && (
-                        <div className="space-y-1">
-                          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
-                            Backend
-                          </p>
-                          <p className="text-foreground/90">{project.architecture.backend}</p>
-                        </div>
-                      )}
-                      {project.architecture.database && (
-                        <div className="space-y-1">
-                          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
-                            Database
-                          </p>
-                          <p className="text-foreground/90">{project.architecture.database}</p>
-                        </div>
-                      )}
-                      {project.architecture.infrastructure && (
-                        <div className="space-y-1">
-                          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
-                            Infrastructure
-                          </p>
-                          <p className="text-foreground/90">
-                            {project.architecture.infrastructure}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  </CaseSection>
-                )}
-
-                {/* Action buttons */}
-                <div className="flex flex-wrap gap-2 border-t border-border/40 pt-4">
-                  <Button asChild size="sm">
-                    <a
-                      href={hasRealLink(project.demo) ? project.demo : "#demo"}
-                      target={hasRealLink(project.demo) ? "_blank" : undefined}
-                      rel="noreferrer"
-                    >
-                      <Play className="size-3.5" />
-                      {hasRealLink(project.demo) ? "Live Demo" : "Watch Demo"}
-                    </a>
-                  </Button>
-                  <Button asChild variant="outline" size="sm">
-                    <a
-                      href={hasRealLink(project.github) ? project.github : profile.github}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <Github className="size-3.5" /> GitHub
-                    </a>
-                  </Button>
-                  <button
-                    onClick={() => onAsk(`Parle-moi du projet ${project.title}`)}
-                    className="flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/8 px-3 py-1.5 text-[10px] font-semibold text-primary-bright transition-all hover:border-primary hover:bg-primary/15"
-                  >
-                    <Sparkles className="size-3" /> Ask Nova
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Collapsed: show Ask Nova link only */}
-        {!expanded && (
+        <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/40 pt-3">
+          <span className="flex items-center gap-1.5 text-[10px] font-semibold text-primary-bright">
+            Read case study <ArrowRight className="size-3" />
+          </span>
           <button
+            type="button"
             onClick={() => onAsk(`Parle-moi du projet ${project.title}`)}
-            className="mt-3 flex items-center gap-1.5 text-[10px] font-semibold text-primary-bright/70 transition-colors hover:text-primary-bright"
+            className="relative z-30 flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/8 px-2.5 py-1 text-[10px] font-semibold text-primary-bright/80 transition-all hover:border-primary hover:bg-primary/15 hover:text-primary-bright"
           >
-            <Sparkles className="size-3" /> Ask Nova about this
+            <Sparkles className="size-3" /> Ask Nova
           </button>
-        )}
+        </div>
       </div>
     </motion.article>
   );
