@@ -38,6 +38,10 @@ import {
   Sparkles,
   Volume2,
   X,
+  AlertCircle,
+  Lightbulb,
+  BookOpen,
+  Layers,
 } from "lucide-react";
 import {
   SiDjango,
@@ -1833,7 +1837,7 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
           ))}
         </div>
 
-        {/* Expanded detail panel — inspired by Aya Aidi */}
+        {/* Expanded detail panel — with Challenge, Solution, Learnings, Architecture */}
         <AnimatePresence>
           {expanded && (
             <motion.div
@@ -1843,22 +1847,140 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
               transition={{ duration: 0.3, ease: "easeInOut" }}
               className="overflow-hidden"
             >
-              <div className="mt-5 border-t border-border/50 pt-5">
+              <div className="mt-5 space-y-6 border-t border-border/50 pt-5">
                 {/* Full detail text */}
-                <p className="text-sm leading-7 text-foreground/80">{project.detail}</p>
+                <p className="text-sm leading-7 text-foreground/90">{project.detail}</p>
+
+                {/* Challenge Section */}
+                {project.challenge && (
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <div className="grid size-7 place-items-center rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-400">
+                        <AlertCircle className="size-3.5" />
+                      </div>
+                      <h4 className="font-display text-sm font-bold text-foreground">
+                        The Challenge
+                      </h4>
+                    </div>
+                    <p className="pl-9 text-[13px] leading-6 text-muted-foreground/90">
+                      {project.challenge}
+                    </p>
+                  </div>
+                )}
+
+                {/* Solution Section */}
+                {project.solution && (
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <div className="grid size-7 place-items-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                        <Lightbulb className="size-3.5" />
+                      </div>
+                      <h4 className="font-display text-sm font-bold text-foreground">
+                        The Solution
+                      </h4>
+                    </div>
+                    <p className="pl-9 text-[13px] leading-6 text-muted-foreground/90">
+                      {project.solution}
+                    </p>
+                  </div>
+                )}
+
+                {/* Key Learnings Section */}
+                {project.learnings && project.learnings.length > 0 && (
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2">
+                      <div className="grid size-7 place-items-center rounded-lg border border-cyan/30 bg-cyan/10 text-cyan">
+                        <BookOpen className="size-3.5" />
+                      </div>
+                      <h4 className="font-display text-sm font-bold text-foreground">
+                        Key Learnings
+                      </h4>
+                    </div>
+                    <ul className="space-y-2 pl-9">
+                      {project.learnings.map((learning, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2 text-[13px] leading-6 text-muted-foreground/90"
+                        >
+                          <span className="mt-1.5 shrink-0 size-1.5 rounded-full bg-cyan" />
+                          <span>{learning}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Architecture Section */}
+                {project.architecture && (
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2">
+                      <div className="grid size-7 place-items-center rounded-lg border border-purple/30 bg-purple/10 text-purple">
+                        <Layers className="size-3.5" />
+                      </div>
+                      <h4 className="font-display text-sm font-bold text-foreground">
+                        Technical Architecture
+                      </h4>
+                    </div>
+                    <div className="grid gap-2.5 pl-9 sm:grid-cols-2">
+                      {project.architecture.frontend && (
+                        <div className="space-y-1">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
+                            Frontend
+                          </p>
+                          <p className="text-[13px] leading-6 text-foreground/90">
+                            {project.architecture.frontend}
+                          </p>
+                        </div>
+                      )}
+                      {project.architecture.backend && (
+                        <div className="space-y-1">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
+                            Backend
+                          </p>
+                          <p className="text-[13px] leading-6 text-foreground/90">
+                            {project.architecture.backend}
+                          </p>
+                        </div>
+                      )}
+                      {project.architecture.database && (
+                        <div className="space-y-1">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
+                            Database
+                          </p>
+                          <p className="text-[13px] leading-6 text-foreground/90">
+                            {project.architecture.database}
+                          </p>
+                        </div>
+                      )}
+                      {project.architecture.infrastructure && (
+                        <div className="space-y-1">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
+                            Infrastructure
+                          </p>
+                          <p className="text-[13px] leading-6 text-foreground/90">
+                            {project.architecture.infrastructure}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 {/* Highlights */}
-                <div className="mt-4 space-y-1.5">
-                  {project.highlights.map((h) => (
-                    <div key={h} className="flex items-start gap-2 text-[12px] text-gold">
-                      <span className="mt-0.5 shrink-0">✦</span>
-                      <span>{h}</span>
-                    </div>
-                  ))}
+                <div className="space-y-2">
+                  <h4 className="font-display text-sm font-bold text-gold">Key Highlights</h4>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {project.highlights.map((h) => (
+                      <div key={h} className="flex items-start gap-2 text-[12px] text-gold/90">
+                        <span className="mt-0.5 shrink-0">✦</span>
+                        <span>{h}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 {/* Action buttons */}
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 border-t border-border/40 pt-4">
                   <Button asChild size="sm">
                     <a
                       href={hasRealLink(project.demo) ? project.demo : "#demo"}

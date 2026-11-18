@@ -43,6 +43,15 @@ export type Project = {
   tags: string[];
   image: string;
   highlights: string[];
+  challenge?: string;
+  solution?: string;
+  learnings?: string[];
+  architecture?: {
+    frontend?: string;
+    backend?: string;
+    database?: string;
+    infrastructure?: string;
+  };
   demo?: string;
   github?: string;
 };
@@ -59,6 +68,22 @@ export const projects: Project[] = [
     tags: ["Next.js", "Spring Boot", "PostgreSQL", "RAG"],
     image: smartStudy,
     highlights: ["Personalized study plans", "Document Q&A with RAG", "Full-stack architecture"],
+    challenge:
+      "Students struggle to organize their study materials and get quick, accurate answers from their own documents. Traditional study tools don't understand context or adapt to individual learning patterns.",
+    solution:
+      "Built a RAG pipeline that indexes student documents using vector embeddings, enabling semantic search and contextual Q&A. The system generates personalized study plans based on document analysis, learning goals, and progress tracking. Integrated LLM for natural language interactions.",
+    learnings: [
+      "Implementing production-ready RAG systems with chunking strategies and retrieval optimization",
+      "Balancing LLM response quality with latency and cost constraints",
+      "Designing intuitive AI interfaces that feel natural rather than robotic",
+      "Handling diverse document formats (PDF, DOCX, images) with consistent processing",
+    ],
+    architecture: {
+      frontend: "Next.js 14 with App Router, TypeScript, Tailwind CSS",
+      backend: "Spring Boot 3 REST API with WebSocket for real-time updates",
+      database: "PostgreSQL for structured data, pgvector for embeddings",
+      infrastructure: "Vector database for semantic search, OpenAI API for LLM inference",
+    },
   },
   {
     id: "medical",
@@ -71,6 +96,22 @@ export const projects: Project[] = [
     tags: ["Python", "TensorFlow", "Flask", "CNN"],
     image: medical,
     highlights: ["CNN model", "Medical imaging", "Flask inference app"],
+    challenge:
+      "Medical image analysis requires high accuracy and explainability. The model needed to handle class imbalance in medical datasets and provide confidence scores that doctors can trust.",
+    solution:
+      "Trained a custom CNN architecture with transfer learning from pre-trained medical imaging models. Implemented data augmentation to handle class imbalance, and added Grad-CAM visualization to show which regions influenced the prediction. Built a Flask API with confidence thresholding.",
+    learnings: [
+      "Working with imbalanced medical datasets and applying SMOTE/class weighting",
+      "Transfer learning techniques for domain-specific computer vision",
+      "Model explainability with Grad-CAM for clinical trust",
+      "Ethical considerations in medical AI: false positives vs false negatives trade-offs",
+    ],
+    architecture: {
+      frontend: "Flask templates with Bootstrap for quick prototyping",
+      backend: "Flask REST API with TensorFlow Serving",
+      database: "SQLite for predictions logging and user sessions",
+      infrastructure: "TensorFlow 2.x, Keras, NumPy for preprocessing",
+    },
   },
   {
     id: "commerce",
@@ -83,6 +124,23 @@ export const projects: Project[] = [
     tags: ["Spring Boot", "React", "MySQL"],
     image: commerce,
     highlights: ["Payments", "Real-time inventory", "React storefront"],
+    challenge:
+      "Building a production-grade e-commerce platform with real-time inventory synchronization across multiple users, secure payment processing, and smooth UX even during high traffic. Race conditions in inventory management could lead to overselling.",
+    solution:
+      "Implemented optimistic locking in MySQL to prevent overselling during concurrent purchases. Used Redis for cart sessions and real-time inventory caching. Integrated Stripe for secure payment processing with webhook handlers for order confirmation. Built responsive React frontend with context API for global state.",
+    learnings: [
+      "Database transaction isolation levels and optimistic locking strategies",
+      "Real-time synchronization with WebSocket and Server-Sent Events",
+      "Payment gateway integration and PCI compliance basics",
+      "State management patterns in React for complex e-commerce flows",
+      "Handling edge cases: abandoned carts, payment failures, refunds",
+    ],
+    architecture: {
+      frontend: "React 18 with React Router, Context API, Axios",
+      backend: "Spring Boot 3, Spring Security, Spring Data JPA",
+      database: "MySQL 8 with InnoDB engine, Redis for caching and sessions",
+      infrastructure: "Stripe API, Docker containers, Nginx reverse proxy",
+    },
   },
   {
     id: "agent",
@@ -95,6 +153,23 @@ export const projects: Project[] = [
     tags: ["LangChain", "OpenAI", "NestJS", "Tool Calling"],
     image: agent,
     highlights: ["Multi-agent orchestration", "Tool calling", "RAG grounding"],
+    challenge:
+      "Coordinating multiple AI agents to work together on complex tasks, each with specialized roles. Agents needed to share context, call external tools reliably, and handle failures gracefully without infinite loops or hallucinations.",
+    solution:
+      "Built an agent orchestration layer using LangChain with ReAct pattern. Each agent has a specific role (researcher, planner, executor) and can call tools (web search, database queries, API calls). Implemented a message bus for inter-agent communication and RAG for grounding responses in factual data. Added circuit breakers to prevent runaway loops.",
+    learnings: [
+      "LLM agent design patterns: ReAct, Chain-of-Thought, function calling",
+      "Managing agent state and context across multi-turn conversations",
+      "Tool/function calling with schema validation and error handling",
+      "Cost optimization: caching, prompt compression, model selection",
+      "Debugging non-deterministic AI systems with comprehensive logging",
+    ],
+    architecture: {
+      frontend: "NestJS server-side rendering for admin dashboard",
+      backend: "NestJS with TypeScript, LangChain, OpenAI SDK",
+      database: "PostgreSQL for conversation history, ChromaDB for vector storage",
+      infrastructure: "OpenAI GPT-4, LangChain agents, Redis for job queues",
+    },
   },
 ];
 
