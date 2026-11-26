@@ -84,8 +84,8 @@ describe("ollama helpers", () => {
 
 describe("grounding", () => {
   it("builds context from the shared RAG index", () => {
-    const result = buildContext("parle-moi de SmartStudy AI", "fr");
-    expect(result.text).toContain("SmartStudy");
+    const result = buildContext("parle-moi de SkinBeauty", "fr");
+    expect(result.text).toContain("SkinBeauty");
     expect(result.sources.length).toBeGreaterThan(0);
   });
 

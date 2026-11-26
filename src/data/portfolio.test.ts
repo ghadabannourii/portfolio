@@ -5,7 +5,8 @@ describe("profile contact details", () => {
   it("exposes every public contact channel", () => {
     expect(profile.email).toBe("ghadabannouri.221@gmail.com");
     expect(profile.outlook).toBe("ghada.bannouri@esprit.tn");
-    expect(profile.phone).toBe("92000071");
+    expect(profile.phone).toBe("+216 92 000 071");
+    expect(profile.phoneHref).toBe("tel:+21692000071");
     expect(profile.linkedin).toBe("https://www.linkedin.com/in/ghada-bannouri-9082392b4/");
     expect(profile.github).toBe("https://github.com/ghadabannourii");
   });
@@ -20,6 +21,22 @@ describe("portfolio data integrity", () => {
   it("has unique project ids", () => {
     const ids = projects.map((project) => project.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("contains the six projects listed in the CV with their stack", () => {
+    expect(projects.map((project) => project.id)).toEqual([
+      "skinbeauty",
+      "smartsite",
+      "techhub",
+      "aquasecure",
+      "solarx",
+      "hackflow",
+    ]);
+    for (const project of projects) {
+      expect(project.stack.length).toBeGreaterThan(0);
+      expect(project.image).toBeTruthy();
+      expect(project.highlights.length).toBeGreaterThan(0);
+    }
   });
 
   it("has unique certificate ids", () => {

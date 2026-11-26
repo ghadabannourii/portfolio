@@ -42,9 +42,9 @@ describe("answer", () => {
   });
 
   it("gives a grounded answer for a specific project", () => {
-    const result = answer("parle-moi de SmartStudy AI", "fr");
+    const result = answer("parle-moi de SkinBeauty", "fr");
     expect(result.intent).toBe("project");
-    expect(result.text).toContain("SmartStudy AI");
+    expect(result.text).toContain("SkinBeauty");
     expect(result.text).toContain("RAG");
     expect(result.text).toContain("Défi");
     expect(result.text).toContain("Contribution");

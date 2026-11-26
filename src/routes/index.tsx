@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion, useScroll } from "motion/react";
+import novaChatbot from "@/assets/ai-assistant.png";
 import {
   useEffect,
   useRef,
@@ -9,19 +10,23 @@ import {
   type ReactNode,
 } from "react";
 import {
+  Activity,
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
   Award,
+  BookOpen,
   Bot,
   BrainCircuit,
   BriefcaseBusiness,
+  Camera,
   Check,
   Code2,
   Copy,
   Database,
   Download,
   ExternalLink,
+  FileText,
   Github,
   GraduationCap,
   Heart,
@@ -36,22 +41,36 @@ import {
   Radio,
   Rocket,
   Send,
+  Server,
   Sparkles,
   Volume2,
   X,
+  Zap,
 } from "lucide-react";
 import {
+  SiAngular,
+  SiBootstrap,
   SiDjango,
+  SiDocker,
   SiDotnet,
   SiFastapi,
+  SiGithubactions,
+  SiHtml5,
+  SiJavascript,
+  SiKeycloak,
+  SiKubernetes,
   SiLaravel,
   SiMongodb,
   SiMysql,
   SiNestjs,
   SiPostgresql,
   SiPython,
+  SiRabbitmq,
   SiReact,
   SiSpringboot,
+  SiStripe,
+  SiTailwindcss,
+  SiTypescript,
 } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
@@ -123,19 +142,47 @@ const navItems = [
 const skillIcons: Record<string, ReactNode> = {
   "Spring Boot": <SiSpringboot />,
   NestJS: <SiNestjs />,
-  "React JS": <SiReact />,
+  React: <SiReact />,
+  Angular: <SiAngular />,
   Django: <SiDjango />,
   Laravel: <SiLaravel />,
-  MongoDB: <SiMongodb />,
-  MySQL: <SiMysql />,
-  PostgreSQL: <SiPostgresql />,
-  Python: <SiPython />,
-  ".NET": <SiDotnet />,
   FastAPI: <SiFastapi />,
-  OpenAI: <Sparkles />,
-  LLM: <BrainCircuit />,
+  "Express.js": <Code2 />,
+  ".NET": <SiDotnet />,
+  "REST APIs": <Server />,
+  TypeScript: <SiTypescript />,
+  JavaScript: <SiJavascript />,
+  "Tailwind CSS": <SiTailwindcss />,
+  Bootstrap: <SiBootstrap />,
+  HTML5: <SiHtml5 />,
+  CSS3: <Sparkles />,
+  PostgreSQL: <SiPostgresql />,
+  MySQL: <SiMysql />,
+  MongoDB: <SiMongodb />,
+  "MongoDB Atlas": <SiMongodb />,
+  ChromaDB: <Database />,
+  RabbitMQ: <SiRabbitmq />,
+  Kafka: <Radio />,
+  "Apache Jena Fuseki": <Database />,
+  Python: <SiPython />,
   RAG: <Database />,
-  "Tool Calling": <Bot />,
+  Ollama: <Bot />,
+  "Groq API": <Zap />,
+  "Machine Learning": <BrainCircuit />,
+  "scikit-learn": <BrainCircuit />,
+  "Computer Vision": <Activity />,
+  YOLOv8: <Camera />,
+  PaddleOCR: <FileText />,
+  XGBoost: <BrainCircuit />,
+  SHAP: <Activity />,
+  spaCy: <BookOpen />,
+  Git: <Code2 />,
+  GitHub: <Github />,
+  Docker: <SiDocker />,
+  "GitHub Actions": <SiGithubactions />,
+  "CI/CD": <SiGithubactions />,
+  Linux: <Server />,
+  Kubernetes: <SiKubernetes />,
 };
 
 const reveal = {
@@ -147,7 +194,7 @@ const reveal = {
 
 const profileCard = `{
   "name": "${profile.name}",
-  "focus": "Web · AI · Cloud",
+  "focus": "Web · Microservices · AI",
   "email": "${profile.email}",
   "status": "open to opportunities"
 }`;
@@ -155,10 +202,12 @@ const profileCard = `{
 const tickerItems = [
   ...profile.focus,
   "Spring Boot",
+  "NestJS",
   "React",
-  "RAG / LLMs",
-  "Cloud",
-  "Fintech",
+  "Keycloak",
+  "Kafka",
+  "RAG / Ollama",
+  "SPARQL",
   "Clean UX",
 ];
 
@@ -170,6 +219,7 @@ const heroStats = [
 
 function Portfolio() {
   const [filter, setFilter] = useState("All");
+  const [activeTech, setActiveTech] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
   const [active, setActive] = useState("home");
@@ -240,6 +290,17 @@ function Portfolio() {
     setMapOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
+  /** Clicking a technology jumps to the projects that actually use it. */
+  const pickTech = (tech: string) => {
+    setActiveTech((current) => (current === tech ? null : tech));
+    setFilter("All");
+    goToSection("projects");
+  };
+  const visibleProjects = projects.filter(
+    (project) =>
+      (filter === "All" || project.category === filter) &&
+      (!activeTech || project.stack.includes(activeTech)),
+  );
   const copyText = async (value: string, label: string) => {
     const done = () => {
       setCopiedValue(value);
@@ -630,7 +691,7 @@ function Portfolio() {
           >
             Software Engineering Student
             <span className="mx-3 text-primary/50">·</span>
-            <span className="text-primary-bright">Cloud &amp; Fintech</span>
+            <span className="text-primary-bright">Full-Stack &amp; AI</span>
           </motion.p>
 
           {/* Bio — straight and direct, no filler */}
@@ -640,8 +701,9 @@ function Portfolio() {
             transition={{ delay: 0.5 }}
             className="mt-4 max-w-[48ch] text-[15px] leading-[1.7] text-muted-foreground/90 sm:text-base"
           >
-            I build intelligent, scalable web applications — from RAG pipelines and LLM agents to
-            full-stack products. Currently interning at{" "}
+            I build intelligent, scalable web applications — from Spring Boot microservices and
+            Keycloak security to RAG assistants and computer vision. Currently interning in
+            full-stack &amp; AI at{" "}
             <strong className="font-semibold text-foreground">Excellia Solutions</strong>.
           </motion.p>
 
@@ -686,7 +748,12 @@ function Portfolio() {
                 className="group relative overflow-hidden border-primary/40 hover:border-primary-bright hover:shadow-lg"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/10 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-                <Sparkles className="size-4 transition-transform group-hover:rotate-12" />
+                <img
+                  src={novaChatbot}
+                  alt=""
+                  aria-hidden
+                  className="size-5 object-contain transition-transform group-hover:rotate-12"
+                />
                 <span className="relative">Ask Nova</span>
               </Button>
             </Magnetic>
@@ -879,15 +946,15 @@ function Portfolio() {
             />
             <Timeline
               icon={<BriefcaseBusiness />}
-              title="Experience"
+              title="Latest internship"
               primary={experience[0]!.role}
               secondary={`${experience[0]!.company} · ${experience[0]!.period}`}
             />
             <Timeline
               icon={<Code2 />}
-              title="Personal Projects"
-              primary="Web & AI products"
-              secondary="RAG, computer vision, full-stack"
+              title="CV projects"
+              primary={`${projects.length} real projects`}
+              secondary="Microservices, RAG, ontology, ML"
             />
           </div>
         </div>
@@ -938,26 +1005,48 @@ function Portfolio() {
               </div>
               <div className="relative flex flex-wrap gap-2.5">
                 {group.items.map((skill, index) => (
-                  <motion.span
+                  <motion.button
                     key={skill}
+                    type="button"
+                    onClick={() => pickTech(skill)}
+                    aria-pressed={activeTech === skill}
+                    title={`Voir les projets qui utilisent ${skill}`}
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: groupIndex * 0.1 + index * 0.05 }}
                     whileHover={{ scale: 1.08, y: -2, transition: { duration: 0.2 } }}
-                    className="flex items-center gap-1.5 rounded-full border border-border/60 bg-gradient-to-r from-accent/50 to-accent/40 px-3.5 py-1.5 text-[11px] font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-gradient-to-r hover:from-primary/10 hover:to-purple/10 hover:text-foreground hover:shadow-md"
+                    className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-gradient-to-r hover:from-primary/10 hover:to-purple/10 hover:text-foreground hover:shadow-md ${
+                      activeTech === skill
+                        ? "border-primary bg-primary/15 text-foreground shadow-glow"
+                        : "border-border/60 bg-gradient-to-r from-accent/50 to-accent/40"
+                    }`}
                   >
                     <span aria-hidden className="text-sm text-primary-bright">
                       {skillIcons[skill] ?? <Sparkles className="size-3" />}
                     </span>
                     {skill}
-                  </motion.span>
+                  </motion.button>
                 ))}
               </div>
             </motion.div>
           ))}
         </div>
-        <p className="font-hand mt-8 text-right text-3xl text-primary-bright">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3">
+          <p className="text-xs text-muted-foreground/85">
+            💡 Astuce : cliquez sur une technologie pour voir les projets où elle est utilisée.
+          </p>
+          {activeTech && (
+            <button
+              type="button"
+              onClick={() => setActiveTech(null)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-primary-bright transition-colors hover:bg-primary/25"
+            >
+              {activeTech} <X className="size-3" />
+            </button>
+          )}
+        </div>
+        <p className="font-hand mt-6 text-right text-3xl text-primary-bright">
           Code. Innovate. Impact ♡
         </p>
       </Section>
@@ -1052,7 +1141,7 @@ function Portfolio() {
           onCollect={hunt.collect}
           className="absolute right-2 top-1"
         />
-        <div className="mb-7 flex flex-wrap gap-2">
+        <div className="mb-7 flex flex-wrap items-center gap-2">
           {["All", "Web Apps", "AI/ML", "Full Stack"].map((item) => (
             <Button
               key={item}
@@ -1065,14 +1154,51 @@ function Portfolio() {
               {item}
             </Button>
           ))}
+          <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-muted-foreground/60">
+            {String(visibleProjects.length).padStart(2, "0")} /{" "}
+            {String(projects.length).padStart(2, "0")} cases
+          </span>
         </div>
+        {activeTech && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-5 flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-xs text-primary-bright"
+          >
+            <Sparkles className="size-3.5" />
+            Projets utilisant <strong className="font-bold">{activeTech}</strong>
+            <button
+              type="button"
+              onClick={() => setActiveTech(null)}
+              className="ml-auto inline-flex items-center gap-1 text-[10px] uppercase tracking-wider text-muted-foreground hover:text-foreground"
+            >
+              Tout voir <X className="size-3" />
+            </button>
+          </motion.div>
+        )}
         <motion.div layout className="grid gap-5 md:grid-cols-2">
-          {projects
-            .filter((project) => filter === "All" || project.category === filter)
-            .map((project) => (
-              <ProjectCard key={project.id} project={project} onAsk={askNova} />
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, index) => (
+              <ProjectCard key={project.id} project={project} index={index} onAsk={askNova} />
             ))}
+          </AnimatePresence>
         </motion.div>
+        {visibleProjects.length === 0 && (
+          <div className="glass-panel rounded-xl p-8 text-center text-sm text-muted-foreground">
+            Aucun projet avec cette combinaison — essayez une autre technologie ou{" "}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTech(null);
+                setFilter("All");
+              }}
+              className="font-semibold text-primary-bright hover:underline"
+            >
+              réinitialiser les filtres
+            </button>
+            .
+          </div>
+        )}
       </Section>
 
       <ChapterDivider title="Certified & verified" note="Continuous learning" stamp="AWARDED" />
@@ -1090,7 +1216,11 @@ function Portfolio() {
           onCollect={hunt.collect}
           className="absolute right-2 top-1"
         />
-        <div className="-mx-5 flex snap-x gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+        <div
+          className={`-mx-5 flex snap-x gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:overflow-visible md:px-0 ${
+            certificates.length <= 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-4"
+          }`}
+        >
           {certificates.map((cert, index) => (
             <motion.article
               key={cert.id}
@@ -1153,7 +1283,7 @@ function Portfolio() {
       <Section
         id="assistant"
         number="06"
-        icon={<Bot />}
+        icon={<img src={novaChatbot} alt="" aria-hidden className="size-8 object-contain" />}
         title="Meet Nova"
         eyebrow="An AI assistant that actually knows Ghada — no hallucinations, only her portfolio"
       >
@@ -1175,6 +1305,17 @@ function Portfolio() {
           />
 
           <div className="relative grid gap-8 md:grid-cols-[1fr_.9fr] md:items-center">
+            <motion.img
+              src={novaChatbot}
+              alt="Chatbot Nova, l'assistant IA de Ghada"
+              loading="lazy"
+              initial={{ opacity: 0, y: 30, rotate: -12 }}
+              whileInView={{ opacity: 1, y: 0, rotate: -7 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.25 }}
+              whileHover={{ rotate: 0, scale: 1.05 }}
+              className="absolute -left-10 bottom-3 z-20 hidden w-36 rounded-xl border border-primary/40 bg-background/80 p-1 shadow-neon backdrop-blur-sm md:block lg:-left-14 lg:w-40"
+            />
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-primary-bright">
                 <Sparkles className="size-3" /> RAG · Voice · FR / EN / AR
@@ -1210,8 +1351,13 @@ function Portfolio() {
             {/* Chat preview */}
             <div className="relative overflow-hidden rounded-xl border border-border/60 bg-background/50 shadow-neon backdrop-blur-sm">
               <div className="flex items-center gap-2.5 border-b border-border/60 px-4 py-3">
-                <span className="relative grid size-8 place-items-center rounded-full bg-gradient-to-br from-primary to-secondary">
-                  <Bot className="size-4 text-primary-foreground" />
+                <span className="relative grid size-9 place-items-center overflow-hidden rounded-full bg-background/80 ring-1 ring-primary/40">
+                  <img
+                    src={novaChatbot}
+                    alt=""
+                    aria-hidden
+                    className="size-full object-contain p-0.5"
+                  />
                   <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-background bg-emerald-400" />
                 </span>
                 <div>
@@ -1233,8 +1379,8 @@ function Portfolio() {
                   Who is Ghada?
                 </div>
                 <div className="w-fit max-w-[90%] rounded-2xl rounded-tl-sm border border-border/50 bg-accent/30 px-3 py-2 leading-5 text-foreground/80 backdrop-blur-sm">
-                  Fourth-year Software Engineering student, currently interning in Cloud &amp;
-                  Fintech. She builds intelligent web apps with Spring Boot, React and RAG 🤖
+                  Fourth-year Software Engineering student, currently interning in Full-Stack &amp;
+                  AI. She builds microservices, RAG assistants and semantic data apps 🤖
                 </div>
                 <div className="flex items-center gap-1.5 text-[10px] text-primary-bright/70">
                   <span className="size-1 rounded-full bg-primary-bright/60" />
@@ -1375,7 +1521,7 @@ function Portfolio() {
                   icon={<Phone className="size-3.5" />}
                   label="Phone"
                   value={profile.phone}
-                  href={`tel:${profile.phone}`}
+                  href={profile.phoneHref}
                   onCopy={() => copyText(profile.phone, "Téléphone")}
                   copied={copiedValue === profile.phone}
                 />
@@ -1703,7 +1849,15 @@ function Section({
   );
 }
 
-function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: string) => void }) {
+function ProjectCard({
+  project,
+  index,
+  onAsk,
+}: {
+  project: Project;
+  index: number;
+  onAsk: (prompt?: string) => void;
+}) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const move = (event: MouseEvent<HTMLElement>) => {
@@ -1722,7 +1876,8 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
       onMouseMove={move}
       onMouseLeave={() => setTilt({ x: 0, y: 0 })}
       animate={{ rotateX: tilt.x, rotateY: tilt.y }}
-      transition={{ type: "spring", stiffness: 280, damping: 28 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ type: "spring", stiffness: 280, damping: 28, delay: Math.min(index, 5) * 0.06 }}
       className="glass-panel group relative overflow-hidden rounded-xl [transform-style:preserve-3d] transition-all duration-300 hover:border-primary/60 hover:shadow-[0_8px_32px_color-mix(in_oklab,var(--primary)_18%,transparent)]"
     >
       <ShineOverlay />
@@ -1789,7 +1944,7 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
 
         <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.description}</p>
 
-        {/* Tags always visible */}
+        {/* Tags always visible — the full stack lives in the case study */}
         <div className="mt-3 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <span
@@ -1799,6 +1954,14 @@ function ProjectCard({ project, onAsk }: { project: Project; onAsk: (prompt?: st
               {tag}
             </span>
           ))}
+          {project.stack.length > project.tags.length && (
+            <span
+              className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] text-primary-bright"
+              title={project.stack.join(" · ")}
+            >
+              +{project.stack.length - project.tags.length} tech
+            </span>
+          )}
         </div>
 
         <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/40 pt-3">

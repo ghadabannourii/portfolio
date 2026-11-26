@@ -1,19 +1,18 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
-  Bot,
   Mic,
   MicOff,
   RotateCcw,
   Send,
   Server,
   Settings2,
-  Sparkles,
   Volume2,
   VolumeX,
   X,
   Zap,
 } from "lucide-react";
+import novaChatbot from "@/assets/ai-assistant.png";
 import { Button } from "@/components/ui/button";
 import {
   answer,
@@ -191,8 +190,7 @@ function RichText({ text }: { text: string }): ReactNode {
 
 /** Animated Nova avatar with pulse ring */
 function NovaAvatar({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const dims = size === "lg" ? "size-14" : size === "sm" ? "size-7" : "size-10";
-  const icon = size === "sm" ? "size-3.5" : "size-5";
+  const dims = size === "lg" ? "size-16" : size === "sm" ? "size-8" : "size-11";
   const dot = size === "sm" ? "size-2.5" : "size-3";
   return (
     <span className={`relative shrink-0 grid ${dims} place-items-center`}>
@@ -200,9 +198,9 @@ function NovaAvatar({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
         className={`absolute inset-0 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 animate-ping opacity-40`}
       />
       <span
-        className={`relative grid ${dims} place-items-center rounded-full bg-gradient-to-br from-primary to-secondary shadow-neon`}
+        className={`relative grid ${dims} place-items-center overflow-hidden rounded-full bg-background/80 ring-1 ring-primary/40 shadow-neon`}
       >
-        <Bot className={`${icon} text-primary-foreground`} />
+        <img src={novaChatbot} alt="" aria-hidden className="size-full object-contain p-0.5" />
       </span>
       <span
         className={`absolute -bottom-0.5 -right-0.5 ${dot} rounded-full border-2 border-background bg-emerald-400`}
@@ -249,14 +247,16 @@ export function AIAssistant({
   onPromptConsumed?: () => void;
   signalsFound?: number;
 }) {
-  const [lang, setLang] = useState<Lang>(() => preferredLang());
+  // Keep the first client render identical to the server render (French), then
+  // adopt the visitor's language after hydration to avoid attribute mismatches.
+  const [lang, setLang] = useState<Lang>("fr");
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
     {
       id: nextId(),
       role: "assistant",
-      text: welcome[preferredLang()],
+      text: welcome.fr,
       sources: [],
-      suggestions: quickPrompts[preferredLang()],
+      suggestions: quickPrompts.fr,
       notice: "",
     },
   ]);
@@ -285,6 +285,7 @@ export function AIAssistant({
   const stopOnlineRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
+    setLang(preferredLang());
     setSpeechSupported(
       Boolean(
         (window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown })
@@ -644,13 +645,18 @@ export function AIAssistant({
               onClick={() => onOpenChange(true)}
               aria-label={t.open}
               title={t.open}
-              className="group relative grid size-14 place-items-center rounded-full border border-primary/50 bg-gradient-to-br from-primary to-secondary shadow-neon transition-transform hover:scale-110 active:scale-95"
+              className="group relative grid size-16 place-items-center rounded-full border border-primary/50 bg-gradient-to-br from-primary to-secondary shadow-neon transition-transform hover:scale-110 active:scale-95"
             >
               {/* outer pulse ring */}
               <span className="animate-pulse-ring absolute inset-0 rounded-full border border-primary/40" />
-              <Sparkles className="size-6 text-primary-foreground transition-transform group-hover:rotate-12" />
+              <img
+                src={novaChatbot}
+                alt=""
+                aria-hidden
+                className="size-10 object-contain transition-transform group-hover:rotate-12"
+              />
               {/* "Nova" label on hover */}
-              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-background/90 px-3 py-1 text-[10px] font-bold tracking-wider text-foreground opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+              <span className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-background/90 px-3 py-1 text-[10px] font-bold tracking-wider text-foreground opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
                 Ask Nova
               </span>
             </button>
