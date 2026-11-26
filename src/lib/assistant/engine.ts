@@ -74,7 +74,7 @@ const idf = (token: string) =>
   1 + Math.log((docTokenSets.length + 1) / ((documentFrequency.get(token) ?? 0) + 1));
 
 /** Retrieval: keyword phrase matching + weighted TF-IDF similarity. */
-function retrieve(query: string, lang: Lang): KnowledgeDoc[] {
+function retrieve(query: string, lang: Lang, limit = 3): KnowledgeDoc[] {
   const normalizedQuery = normalize(query);
   const queryTokens = tokenize(query);
 
@@ -105,8 +105,13 @@ function retrieve(query: string, lang: Lang): KnowledgeDoc[] {
     })
     .filter((entry) => entry.score > 1.5)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
+    .slice(0, limit)
     .map((entry) => entry.doc);
+}
+
+/** Exposed for the optional local Ollama adapter so both modes share the same RAG index. */
+export function retrieveDocs(query: string, lang: Lang, limit = 3): KnowledgeDoc[] {
+  return retrieve(query, lang, limit);
 }
 
 function detectIntent(query: string): Intent {
@@ -114,10 +119,12 @@ function detectIntent(query: string): Intent {
   if (/^(salut|bonjour|hello|hi|hey|salam|مرحبا|السلام)/.test(q) && q.length < 24)
     return "greeting";
   if (/^(merci|thanks|thank you|شكرا)/.test(q) && q.length < 24) return "thanks";
-  if (/smartstudy|study plan|etude|دراس/.test(q)) return "project";
-  if (/medical|médical|image|cnn|tensorflow|صور|طبي/.test(q)) return "project";
-  if (/e.?commerce|boutique|store|payment|inventaire|inventory|متجر|تجار/.test(q)) return "project";
-  if (/agent|langchain|tool calling|وكيل|وكلاء/.test(q)) return "project";
+  if (/skinbeauty|skincare|soin|peau|بشرة/.test(q)) return "project";
+  if (/smart.?site|construction|chantier|qhse|procurement|inventaire/.test(q)) return "project";
+  if (/techhub|e.?learning|elearning|quiz|certificat|chromadb|دورة|شهادة/.test(q)) return "project";
+  if (/aquasecure|water|eau|financement|financing|groq|ماء|تمويل/.test(q)) return "project";
+  if (/solarx|smart grid|sparql|owl|ontolog|jena|solar|طاقة|شبكة/.test(q)) return "project";
+  if (/hackflow|hackathon|workshop|atelier|fpdf|هاكاثون|ورشة|حجز/.test(q)) return "project";
   if (
     /comment (tu|vous|fonctionnes|fonctionnez|marches)|how (do you|does) (you|this|it) work|what are you|qui es tu assistant|من انت ايها المساعد|كيف تعمل|nova/.test(
       q,
@@ -177,9 +184,48 @@ const projectAnswerFor = (query: string, lang: Lang): string | null => {
   if (!match) return null;
   const label = { fr: "Projet", en: "Project", ar: "مشروع" }[lang];
   const highlights = { fr: "Points clés", en: "Highlights", ar: "أبرز النقاط" }[lang];
+  const caseLabels = {
+    fr: {
+      challenge: "Défi",
+      contribution: "Contribution",
+      workflow: "Déroulé",
+      outcome: "Résultat",
+      status: "Statut",
+    },
+    en: {
+      challenge: "Challenge",
+      contribution: "Contribution",
+      workflow: "Workflow",
+      outcome: "Outcome",
+      status: "Status",
+    },
+    ar: {
+      challenge: "التحدي",
+      contribution: "مساهمتها",
+      workflow: "الخطوات",
+      outcome: "النتيجة",
+      status: "الحالة",
+    },
+  }[lang];
   const separator = lang === "fr" ? " : " : ": ";
   const stack = { fr: "Stack", en: "Stack", ar: "الأدوات" }[lang];
-  return `**${label} · ${match.title} (${match.year})**\n${match.detail}\n\n${highlights}${separator}${match.highlights.join(" · ")}\n${stack}${separator}${match.tags.join(", ")}.`;
+  const lines = [
+    `**${label} · ${match.title} (${match.year})**`,
+    match.detail,
+    "",
+    `${highlights}${separator}${match.highlights.join(" · ")}`,
+  ];
+  if (match.challenge) lines.push(`${caseLabels.challenge}${separator}${match.challenge}`);
+  if (match.contribution) lines.push(`${caseLabels.contribution}${separator}${match.contribution}`);
+  if (match.workflow?.length) {
+    lines.push(
+      `${caseLabels.workflow}${separator}${match.workflow.map((step) => step.title).join(" → ")}`,
+    );
+  }
+  if (match.outcome) lines.push(`${caseLabels.outcome}${separator}${match.outcome}`);
+  if (match.status) lines.push(`${caseLabels.status}${separator}${match.status}`);
+  lines.push(`${stack}${separator}${match.tags.join(", ")}.`);
+  return lines.join("\n");
 };
 
 type Copy = Record<Lang, { text: (hits: KnowledgeDoc[]) => string; suggestions: Suggestion[] }>;
@@ -228,7 +274,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   overview: {
     fr: {
       text: () =>
-        `Voici le briefing sur **${profile.name}** 👋\n\n• **Qui ?** Étudiante en 4ème année de génie logiciel — actuellement en stage Cloud & Fintech chez Excellia Solutions. Ouverte aux opportunités.\n• **Ce qu'elle construit** — Applications web intelligentes : ${profile.focus.slice(0, 3).join(", ")}.\n• **Stack** — ${skillGroups[0]!.items.slice(0, 4).join(", ")} côté backend · ${skillGroups[2]!.items.join(", ")} côté IA.\n• **Projets** — 4 projets livrés, dont un système multi-agents LLM et une plateforme RAG.\n\nTu veux que j'approfondisse un point ?`,
+        `Voici le briefing sur **${profile.name}** 👋\n\n• **Qui ?** Étudiante en 4ème année de génie logiciel à l'ESPRIT — actuellement en stage Full-Stack & AI chez Excellia Solutions. Ouverte aux opportunités.\n• **Ce qu'elle construit** — Applications web intelligentes : ${profile.focus.slice(0, 3).join(", ")}.\n• **Stack** — ${skillGroups[0]!.items.slice(0, 4).join(", ")} côté backend · ${skillGroups[3]!.items.slice(0, 6).join(", ")} côté IA.\n• **Projets** — ${projects.length} projets : microservices, RBAC, RAG, ontologie sémantique et recommandation ML.\n\nTu veux que j'approfondisse un point ?`,
       suggestions: [
         { label: "Ses projets", prompt: "Parle-moi de ses projets" },
         { label: "Stack & IA", prompt: "Quelles sont ses compétences ?" },
@@ -237,7 +283,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     en: {
       text: () =>
-        `Here's the briefing on **${profile.name}** 👋\n\n• **Who?** Fourth-year Software Engineering student — currently a Cloud & Fintech intern at Excellia Solutions. Open to opportunities.\n• **What she builds** — Intelligent web applications: ${profile.focus.slice(0, 3).join(", ")}.\n• **Stack** — ${skillGroups[0]!.items.slice(0, 4).join(", ")} on the backend · ${skillGroups[2]!.items.join(", ")} for AI.\n• **Projects** — 4 shipped projects, including a multi-agent LLM system and a RAG platform.\n\nWant me to dig deeper on any point?`,
+        `Here's the briefing on **${profile.name}** 👋\n\n• **Who?** Fourth-year Software Engineering student at ESPRIT — currently a Full-Stack & AI intern at Excellia Solutions. Open to opportunities.\n• **What she builds** — Intelligent web applications: ${profile.focus.slice(0, 3).join(", ")}.\n• **Stack** — ${skillGroups[0]!.items.slice(0, 4).join(", ")} on the backend · ${skillGroups[3]!.items.slice(0, 6).join(", ")} for AI.\n• **Projects** — ${projects.length} projects: microservices, RBAC, RAG, semantic ontology and ML recommendations.\n\nWant me to dig deeper on any point?`,
       suggestions: [
         { label: "Her projects", prompt: "Tell me about her projects" },
         { label: "Stack & AI", prompt: "What are her skills?" },
@@ -246,7 +292,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     ar: {
       text: () =>
-        `إليك نبذة عن **${profile.name}** 👋\n\n• **من هي؟** طالبة في السنة الرابعة هندسة برمجيات — تتدرب حالياً في مجال السحابة والتقنية المالية. منفتحة على الفرص.\n• **ما تبنيه** — تطبيقات ويب ذكية: ${profile.focus.slice(0, 3).join("، ")}.\n• **الأدوات** — ${skillGroups[0]!.items.slice(0, 4).join("، ")} في الخوادم · ${skillGroups[2]!.items.join("، ")} في الذكاء الاصطناعي.\n• **المشاريع** — 4 مشاريع منجزة، منها نظام وكلاء LLM متعددين ومنصة RAG.\n\nهل تريد التعمق في نقطة معينة؟`,
+        `إليك نبذة عن **${profile.name}** 👋\n\n• **من هي؟** طالبة في السنة الرابعة هندسة برمجيات في ESPRIT — تتدرب حالياً في التطوير الشامل والذكاء الاصطناعي لدى Excellia Solutions. منفتحة على الفرص.\n• **ما تبنيه** — تطبيقات ويب ذكية: ${profile.focus.slice(0, 3).join("، ")}.\n• **الأدوات** — ${skillGroups[0]!.items.slice(0, 4).join("، ")} في الخوادم · ${skillGroups[3]!.items.slice(0, 6).join("، ")} في الذكاء الاصطناعي.\n• **المشاريع** — ${projects.length} مشاريع: خدمات مصغرة وصلاحيات وRAG وأنطولوجيا دلالية وتوصيات ML.\n\nهل تريد التعمق في نقطة معينة؟`,
       suggestions: [
         { label: "مشاريعها", prompt: "حدثني عن مشاريعها" },
         { label: "المهارات والذكاء الاصطناعي", prompt: "ما هي مهاراتها؟" },
@@ -257,29 +303,32 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   projects: {
     fr: {
       text: () =>
-        `Voici 4 projets sélectionnés :\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.description}`).join("\n")}\n\nDis-moi le nom d'un projet et je te donne les détails.`,
+        `Voici ${projects.length} projets sélectionnés :\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.description}`).join("\n")}\n\nDis-moi le nom d'un projet et je te donne les détails.`,
       suggestions: [
-        { label: "SmartStudy AI", prompt: "Parle-moi de SmartStudy AI" },
-        { label: "AI Agent", prompt: "Parle-moi de l'AI Agent Assistant" },
-        { label: "Medical", prompt: "Parle-moi du Medical Image Classifier" },
+        { label: "SkinBeauty", prompt: "Parle-moi de SkinBeauty" },
+        { label: "SmartSite AI", prompt: "Parle-moi de SmartSite AI" },
+        { label: "TechHub", prompt: "Parle-moi de TechHub" },
+        { label: "SolarX", prompt: "Parle-moi de SolarX" },
       ],
     },
     en: {
       text: () =>
-        `Here are 4 selected projects:\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.description}`).join("\n")}\n\nTell me a project name and I'll give you the details.`,
+        `Here are ${projects.length} selected projects:\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.description}`).join("\n")}\n\nTell me a project name and I'll give you the details.`,
       suggestions: [
-        { label: "SmartStudy AI", prompt: "Tell me about SmartStudy AI" },
-        { label: "AI Agent", prompt: "Tell me about the AI Agent Assistant" },
-        { label: "Medical", prompt: "Tell me about the Medical Image Classifier" },
+        { label: "SkinBeauty", prompt: "Tell me about SkinBeauty" },
+        { label: "SmartSite AI", prompt: "Tell me about SmartSite AI" },
+        { label: "TechHub", prompt: "Tell me about TechHub" },
+        { label: "SolarX", prompt: "Tell me about SolarX" },
       ],
     },
     ar: {
       text: () =>
-        `إليك أربعة مشاريع مختارة:\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.description}`).join("\n")}\n\nقل لي اسم مشروع وسأعطيك التفاصيل.`,
+        `إليك ${projects.length} مشاريع مختارة:\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.description}`).join("\n")}\n\nقل لي اسم مشروع وسأعطيك التفاصيل.`,
       suggestions: [
-        { label: "SmartStudy AI", prompt: "حدثني عن SmartStudy AI" },
-        { label: "AI Agent", prompt: "حدثني عن AI Agent Assistant" },
-        { label: "Medical", prompt: "حدثني عن Medical Image Classifier" },
+        { label: "SkinBeauty", prompt: "حدثني عن SkinBeauty" },
+        { label: "SmartSite AI", prompt: "حدثني عن SmartSite AI" },
+        { label: "TechHub", prompt: "حدثني عن TechHub" },
+        { label: "SolarX", prompt: "حدثني عن SolarX" },
       ],
     },
   },
@@ -442,11 +491,12 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
 };
 
 function experienceLines(lang: Lang): string {
-  if (lang === "fr")
-    return `• **${experience[0]!.role}** — ${experience[0]!.company} (${experience[0]!.period})\n• **${experience[1]!.role}** — ${experience[1]!.period} : ${experience[1]!.detail}`;
-  if (lang === "ar")
-    return `• **${experience[0]!.role}** — ${experience[0]!.company} (${experience[0]!.period})\n• **${experience[1]!.role}** — ${experience[1]!.period}: ${experience[1]!.detail}`;
-  return `• **${experience[0]!.role}** — ${experience[0]!.company} (${experience[0]!.period})\n• **${experience[1]!.role}** — ${experience[1]!.period}: ${experience[1]!.detail}`;
+  return experience
+    .map(
+      (item) =>
+        `• **${item.role}** — ${item.company} (${item.period})${lang === "fr" ? " : " : ": "}${item.detail}`,
+    )
+    .join("\n");
 }
 
 const DEFAULT_SUGGESTIONS: Record<Lang, Suggestion[]> = {

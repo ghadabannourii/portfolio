@@ -17,6 +17,7 @@ Crée un site portfolio one-page ultra moderne pour **Ghada Bannouri**, étudian
 ## 🧭 Navbar (sticky, devient floue au scroll)
 
 Logo `</> Ghada Bannouri` à gauche | liens : Home · About · Skills · Projects · Certificates · Demo · Contact | bouton pill dégradé "⬇ Download CV" à droite.
+
 - Indicateur animé qui glisse sous le lien actif.
 - Sur mobile : menu hamburger animé, panneau latéral qui glisse depuis la droite (slide-in), fond glassmorphism.
 
@@ -116,13 +117,45 @@ Génère le site en une seule page fluide, dans l'ordre : Hero → Skills → Pr
 
 ## Ce qui a été ajouté (design & UX)
 
-- **Nova**, un assistant IA vocal qui connaît le profil de Ghada. Il fonctionne en RAG local : les documents sont dans `src/lib/assistant/knowledge.ts`, la recherche (mots-clés + TF-IDF) et la composition des réponses dans `src/lib/assistant/engine.ts`. Aucune clé API n'est nécessaire. Il répond en français, anglais et arabe, détecte la langue de la question, parle via la synthèse vocale du navigateur et peut écouter via le microphone quand le navigateur le permet.
+- **Nova**, un assistant IA vocal qui connaît le profil de Ghada. Par défaut, il fonctionne en RAG local : les documents sont dans `src/lib/assistant/knowledge.ts`, la recherche (mots-clés + TF-IDF) et la composition des réponses dans `src/lib/assistant/engine.ts`. **Aucune clé API n'est nécessaire.** Il répond en français, anglais et arabe, détecte la langue de la question, parle via la synthèse vocale du navigateur (voix locale, vitesse réglable, réécoute par message) et peut écouter via le microphone quand le navigateur le permet.
 - **Signal hunt** : 5 signaux cachés dans les sections, avec compteur dans la navbar et notifications. Les signaux trouvés sont mémorisés dans la session.
 - **Palette de commandes** `⌘K` / `Ctrl+K` pour naviguer, ouvrir l'assistant, télécharger le CV ou envoyer un email.
 - **Nouvelles sections** : Experience, Meet Nova, barre de progression de lecture, cartes projets améliorées (highlights, liens sécurisés), état "Available on request" pour les certificats sans URL réelle.
 - **Source unique de vérité** : toutes les informations sont dans `src/data/portfolio.ts`. L'interface et l'assistant lisent ce fichier : modifiez-le une seule fois pour mettre à jour les deux.
 
-> Pour brancher un vrai LLM plus tard : remplacer la fonction `answer()` dans `src/lib/assistant/engine.ts` par un appel serveur (TanStack Start server function) en envoyant les chunks pertinents de `knowledgeBase` comme contexte, et garder la réponse locale en fallback.
+### Nova : Ollama optionnel et voix avancée
+
+Le panneau **Réglages** de Nova permet de choisir le moteur de réponse :
+
+- **RAG local** (par défaut) : réponses déterministes, sans réseau, sans clé API.
+- **Ollama** : si un démon Ollama tourne sur `http://localhost:11434`, Nova détecte
+  automatiquement les modèles installés et sélectionne le meilleur disponible.
+  L'adresse et le modèle sont mémorisés dans le navigateur. Le contexte envoyé au
+  modèle vient exactement du même index RAG que le mode local (`retrieveDocs`),
+  et le prompt impose la langue (FR / EN / AR) interdit toute invention.
+  Si Ollama ne répond pas, Nova revient automatiquement au RAG local avec une
+  notice discrète dans la conversation.
+
+Modèles recommandés, par ordre de préférence : `qwen2.5:7b`, `qwen2.5:3b`,
+`qwen3:8b`, puis `llama3.3`, `llama3.2`, `mistral:latest`. Qwen est le meilleur
+choix pour le français, l'anglais et l'arabe ; installez-le quand vous avez
+de l'espace disque (`ollama pull qwen2.5:3b`, ~2 Go). Le modèle déjà présent
+(`llama3.2:latest`) fonctionne très bien en attendant.
+
+La voix utilise les locales `fr-FR`, `en-US` et `ar-SA`. Comme sur le portfolio
+d'Aya Aidi, Nova privilégie une voix **natural / online / google**, sinon une
+voix locale, puis décompose chaque réponse en phrases (pitch 1.12, rate 1.04) :
+la prononciation est plus naturelle et les longues réponses ne se figent plus
+dans Chrome. Le Markdown, les émojis et les tirets sont retirés avant lecture ;
+vitesse, arrêt et rejeu restent disponibles.
+
+Quand aucune voix arabe n'est installée dans le navigateur (cas fréquent sur
+Windows), Nova tente automatiquement une **voix arabe en ligne** — sans clé API —
+via `playOnlineVoice` (`src/lib/assistant/onlineSpeech.ts`). Cette option peut
+être désactivée dans les réglages ; si elle échoue, un message discret invitant
+à ajouter la langue arabe dans les paramètres du système s'affiche. La
+reconnaissance vocale exploite les résultats intermédiaires quand le navigateur
+les prend en charge.
 
 This project was built with [Lovable](https://lovable.dev).
 
@@ -144,3 +177,33 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Qualité & CI
+
+```sh
+npm run verify      # typecheck + lint + tests + build (44 tests unitaires)
+```
+
+La CI [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute exactement
+cette commande sur **chaque pull request** et sur **chaque push vers `main` et
+`dev`**, et échoue si une seule étape échoue.
+
+## Déploiement sur Vercel
+
+Aucune configuration Vercel n'est versionnée dans ce dépôt : le réglage se fait
+ensuite directement dans le dashboard Vercel, une fois la CI verte.
+
+1. Attendre que `npm run verify` passe sur `dev` / `main`.
+2. Sur [vercel.com/new](https://vercel.com/new), importer le dépôt GitHub.
+3. Laisser Vercel détecter TanStack Start / Nitro et utiliser `npm run build`.
+   Aucune variable d'environnement n'est requise : Nova fonctionne sans clé API.
+4. Déployer depuis la branche `dev`. Les preview deployments sont activés pour
+   chaque PR.
+
+## Coordonnées publiques
+
+- Email : ghadabannouri.221@gmail.com
+- Email universitaire : ghada.bannouri@esprit.tn
+- Téléphone : 92000071
+- LinkedIn : https://www.linkedin.com/in/ghada-bannouri-9082392b4/
+- GitHub : https://github.com/ghadabannourii

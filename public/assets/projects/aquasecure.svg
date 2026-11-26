@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="AquaSecure — aperçu à remplacer par une capture d'écran">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071c2a"/>
+      <stop offset="0.55" stop-color="#0d3040"/>
+      <stop offset="1" stop-color="#06141f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.2" r="0.75">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <g fill="none" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="3">
+    <path d="M820 360c60-90 120-90 180 0s120 90 180 0"/>
+    <path d="M820 420c60-90 120-90 180 0s120 90 180 0" stroke-opacity="0.16"/>
+  </g>
+  <text x="80" y="118" font-family="monospace" font-size="22" fill="#7dd3fc" letter-spacing="6">CASE FILE · 04 / 06</text>
+  <text x="80" y="290" font-family="sans-serif" font-weight="700" font-size="104" fill="#ffffff">AquaSecure</text>
+  <text x="82" y="350" font-family="sans-serif" font-size="32" fill="#bae6fd">National water network monitoring</text>
+  <rect x="80" y="410" width="200" height="46" rx="23" fill="#38bdf8" fill-opacity="0.14" stroke="#7dd3fc" stroke-opacity="0.5"/>
+  <text x="102" y="441" font-family="monospace" font-size="19" fill="#e0f2fe">Laravel 12</text>
+  <rect x="296" y="410" width="180" height="46" rx="23" fill="#38bdf8" fill-opacity="0.14" stroke="#7dd3fc" stroke-opacity="0.5"/>
+  <text x="318" y="441" font-family="monospace" font-size="19" fill="#e0f2fe">Groq + RAG</text>
+  <rect x="492" y="410" width="130" height="46" rx="23" fill="#38bdf8" fill-opacity="0.14" stroke="#7dd3fc" stroke-opacity="0.5"/>
+  <text x="514" y="441" font-family="monospace" font-size="19" fill="#e0f2fe">RBAC</text>
+  <text x="80" y="590" font-family="monospace" font-size="18" fill="#ffffff" fill-opacity="0.45">APERÇU TEMPORAIRE · capture du projet à ajouter dans public/assets/projects/</text>
+</svg>

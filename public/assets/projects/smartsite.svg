@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="SmartSite AI — aperçu à remplacer par une capture d'écran">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1b2b"/>
+      <stop offset="0.55" stop-color="#102e3f"/>
+      <stop offset="1" stop-color="#07111c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.18" r="0.7">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <g fill="none" stroke="#67e8f9" stroke-opacity="0.3" stroke-width="2">
+    <path d="M820 180h340v300H820z"/>
+    <path d="M900 180v300M1010 180v300M820 280h340M820 380h340"/>
+  </g>
+  <text x="80" y="118" font-family="monospace" font-size="22" fill="#67e8f9" letter-spacing="6">CASE FILE · 02 / 06</text>
+  <text x="80" y="290" font-family="sans-serif" font-weight="700" font-size="100" fill="#ffffff">SmartSite AI</text>
+  <text x="82" y="350" font-family="sans-serif" font-size="32" fill="#a5f3fc">Smart construction management</text>
+  <rect x="80" y="410" width="220" height="46" rx="23" fill="#22d3ee" fill-opacity="0.14" stroke="#67e8f9" stroke-opacity="0.5"/>
+  <text x="102" y="441" font-family="monospace" font-size="19" fill="#cffafe">NestJS + React</text>
+  <rect x="316" y="410" width="200" height="46" rx="23" fill="#22d3ee" fill-opacity="0.14" stroke="#67e8f9" stroke-opacity="0.5"/>
+  <text x="338" y="441" font-family="monospace" font-size="19" fill="#cffafe">54 permissions</text>
+  <rect x="532" y="410" width="190" height="46" rx="23" fill="#22d3ee" fill-opacity="0.14" stroke="#67e8f9" stroke-opacity="0.5"/>
+  <text x="554" y="441" font-family="monospace" font-size="19" fill="#cffafe">CI/CD · Docker</text>
+  <text x="80" y="590" font-family="monospace" font-size="18" fill="#ffffff" fill-opacity="0.45">APERÇU TEMPORAIRE · capture du projet à ajouter dans public/assets/projects/</text>
+</svg>
