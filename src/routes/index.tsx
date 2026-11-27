@@ -92,6 +92,33 @@ import {
   ShineOverlay,
   Typewriter,
 } from "@/components/VisualEffects";
+
+// Floating Particles Component
+function FloatingParticles({ count = 20 }: { count?: number }) {
+  return (
+    <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
+      {Array.from({ length: count }).map((_, i) => {
+        const size = ["particle-sm", "particle-md", "particle-lg"][Math.floor(Math.random() * 3)];
+        const duration = 15 + Math.random() * 20;
+        const delay = Math.random() * 10;
+        const left = Math.random() * 100;
+
+        return (
+          <div
+            key={i}
+            className={`particle ${size} absolute opacity-60`}
+            style={{
+              left: `${left}%`,
+              bottom: `-20px`,
+              animation: `particle-float ${duration}s ${delay}s linear infinite`,
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
 import { useSignalHunt } from "@/hooks/use-signal-hunt";
 import { buildMailto } from "@/lib/mailto";
 import { trackShine } from "@/lib/track-shine";
@@ -340,9 +367,10 @@ function Portfolio() {
       <motion.div
         aria-hidden
         style={{ scaleX: scrollYProgress }}
-        className="fixed inset-x-0 top-0 z-[85] h-0.5 origin-left bg-gradient-to-r from-primary via-primary-bright to-gold"
+        className="fixed inset-x-0 top-0 z-[85] h-0.5 origin-left bg-gradient-to-r from-neon-pink via-magenta to-primary-bright shadow-neon-strong"
       />
       <AuroraBackground />
+      <FloatingParticles count={25} />
       <CursorGlow />
 
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/75 backdrop-blur-xl">
@@ -659,16 +687,16 @@ function Portfolio() {
             </p>
           </div>
 
-          {/* Name — kept bold and straight, as before */}
+          {/* Name — bold with neon effect on last name */}
           <h1
             id="home-title"
-            className="font-display text-5xl font-bold leading-[.92] tracking-tight sm:text-7xl lg:text-[5.2rem] xl:text-[5.8rem]"
+            className="relative font-display text-5xl font-bold leading-[.92] tracking-tight sm:text-7xl lg:text-[5.2rem] xl:text-[5.8rem]"
           >
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="block"
+              className="block text-foreground"
             >
               Ghada
             </motion.span>
@@ -676,9 +704,12 @@ function Portfolio() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-gradient animate-shine block"
+              className="text-gradient animate-shine block relative"
             >
               Bannouri
+              <span className="absolute -right-4 -top-4 text-2xl opacity-80 animate-float-slow">
+                ✨
+              </span>
             </motion.span>
           </h1>
 
@@ -927,8 +958,10 @@ function Portfolio() {
                 );
               })}
             </div>
-            <div className="mt-7 relative overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-accent/30 via-accent/20 to-accent/30 p-5 shadow-lg backdrop-blur-sm">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-purple/5 to-cyan/5 opacity-50" />
+            <div className="mt-7 relative overflow-hidden rounded-xl border border-primary/40 bg-gradient-to-br from-accent/40 via-accent/25 to-accent/40 p-5 shadow-lg backdrop-blur-sm">
+              <div className="absolute inset-0 bg-gradient-to-r from-neon-pink/8 via-magenta/8 to-purple/8 opacity-80" />
+              <div className="absolute -right-10 -top-10 size-40 rounded-full bg-neon-pink/10 blur-3xl" />
+              <div className="absolute -bottom-10 -left-10 size-40 rounded-full bg-purple/10 blur-3xl" />
               <div className="relative grid grid-cols-3 gap-4">
                 {heroStats.map((stat) => (
                   <Counter key={stat.label} {...stat} />
