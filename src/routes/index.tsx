@@ -21,12 +21,14 @@ import {
   BriefcaseBusiness,
   Camera,
   Check,
+  Clock3,
   Code2,
   Copy,
   Database,
   Download,
   ExternalLink,
   FileText,
+  FolderOpen,
   Github,
   GraduationCap,
   Heart,
@@ -35,6 +37,7 @@ import {
   Map,
   Menu,
   Mic2,
+  Minus,
   Music2,
   Phone,
   Play,
@@ -43,6 +46,7 @@ import {
   Send,
   Server,
   Sparkles,
+  Square,
   Volume2,
   X,
   Zap,
@@ -92,6 +96,7 @@ import {
   ShineOverlay,
   Typewriter,
 } from "@/components/VisualEffects";
+
 import { useSignalHunt } from "@/hooks/use-signal-hunt";
 import { buildMailto } from "@/lib/mailto";
 import { trackShine } from "@/lib/track-shine";
@@ -138,6 +143,25 @@ const navItems = [
   { id: "assistant", label: "Ask Nova" },
   { id: "contact", label: "Contact" },
 ];
+
+/** File-explorer paths used by the window chrome on each section. */
+const sectionPaths: Record<string, string> = {
+  about: "PROFILE",
+  skills: "SKILLS",
+  experience: "JOURNEY",
+  projects: "WORKS",
+  certificates: "CERTIFICATES",
+  assistant: "NOVA.EXE",
+};
+
+const sectionMeta: Record<string, string> = {
+  about: "4 traits · 3 records",
+  skills: `${skillGroups.length} folders · ${new Set(skillGroups.flatMap((group) => group.items)).size} items`,
+  experience: `${experience.length + 1} records`,
+  projects: `${projects.length} objects · click a row to open`,
+  certificates: `${certificates.length} items · read-only`,
+  assistant: "1 process · online",
+};
 
 const skillIcons: Record<string, ReactNode> = {
   "Spring Boot": <SiSpringboot />,
@@ -231,6 +255,7 @@ function Portfolio() {
   const [assistantPrompt, setAssistantPrompt] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [copiedValue, setCopiedValue] = useState<string | null>(null);
+  const [tunisTime, setTunisTime] = useState("--:--");
   const [message, setMessage] = useState({ name: "", email: "", text: "" });
   const playerRef = useRef<HTMLIFrameElement>(null);
   const reduceMotion = useReducedMotion();
@@ -250,6 +275,21 @@ function Portfolio() {
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const tick = () =>
+      setTunisTime(
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Africa/Tunis",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(new Date()),
+      );
+    tick();
+    const timer = window.setInterval(tick, 30_000);
+    return () => window.clearInterval(timer);
   }, []);
 
   useEffect(() => {
@@ -340,7 +380,7 @@ function Portfolio() {
       <motion.div
         aria-hidden
         style={{ scaleX: scrollYProgress }}
-        className="fixed inset-x-0 top-0 z-[85] h-0.5 origin-left bg-gradient-to-r from-primary via-primary-bright to-gold"
+        className="fixed inset-x-0 top-0 z-[85] h-0.5 origin-left bg-gradient-to-r from-neon-pink via-magenta to-primary-bright shadow-neon-strong"
       />
       <AuroraBackground />
       <CursorGlow />
@@ -659,16 +699,16 @@ function Portfolio() {
             </p>
           </div>
 
-          {/* Name — kept bold and straight, as before */}
+          {/* Name — bold with neon effect on last name */}
           <h1
             id="home-title"
-            className="font-display text-5xl font-bold leading-[.92] tracking-tight sm:text-7xl lg:text-[5.2rem] xl:text-[5.8rem]"
+            className="relative font-display text-5xl font-bold leading-[.92] tracking-tight sm:text-7xl lg:text-[5.2rem] xl:text-[5.8rem]"
           >
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="block"
+              className="block text-foreground"
             >
               Ghada
             </motion.span>
@@ -676,9 +716,12 @@ function Portfolio() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-gradient animate-shine block"
+              className="text-gradient animate-shine block relative"
             >
               Bannouri
+              <span className="absolute -right-4 -top-4 text-2xl opacity-80 animate-float-slow">
+                ✨
+              </span>
             </motion.span>
           </h1>
 
@@ -850,15 +893,25 @@ function Portfolio() {
             transition={{ delay: 0.7 }}
             className="glass-panel absolute bottom-3 left-2 right-2 overflow-hidden rounded-xl border-primary/40 shadow-neon backdrop-blur-md sm:-left-10 sm:right-auto sm:w-64 lg:-left-16 lg:w-72"
           >
-            <div className="flex items-center gap-1.5 border-b border-border px-3 py-2 text-[9px] text-muted-foreground">
-              <span className="size-2 rounded-full bg-rose-400/70" />
-              <span className="size-2 rounded-full bg-gold/70" />
-              <span className="size-2 rounded-full bg-emerald-400/70" />
-              <span className="ml-2 font-mono">ghada.profile.json</span>
+            <div className="flex items-center gap-1.5 border-b border-border bg-accent/25 px-3 py-2 text-[9px] text-muted-foreground">
+              <FolderOpen className="size-3 shrink-0 text-primary-bright" />
+              <span className="truncate font-mono uppercase tracking-wider">
+                C:\GHADA\PROFILE\GHADA.PROFILE.JSON
+              </span>
+              <span className="ml-auto flex shrink-0 items-center gap-1" aria-hidden>
+                <Minus className="size-2.5" />
+                <Square className="size-2" />
+                <X className="size-2.5" />
+              </span>
             </div>
             <pre className="overflow-x-auto px-3 py-2.5 text-[9px] leading-4 text-primary-bright/90">
               <Typewriter text={profileCard} />
             </pre>
+            <div className="flex items-center gap-3 border-t border-border/60 px-3 py-1.5 font-mono text-[8px] uppercase tracking-wider text-muted-foreground/50">
+              <span>Ln 4, Col 1</span>
+              <span>UTF-8</span>
+              <span className="ml-auto">read-only</span>
+            </div>
           </motion.div>
         </motion.div>
       </section>
@@ -927,8 +980,10 @@ function Portfolio() {
                 );
               })}
             </div>
-            <div className="mt-7 relative overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-accent/30 via-accent/20 to-accent/30 p-5 shadow-lg backdrop-blur-sm">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-purple/5 to-cyan/5 opacity-50" />
+            <div className="mt-7 relative overflow-hidden rounded-xl border border-primary/40 bg-gradient-to-br from-accent/40 via-accent/25 to-accent/40 p-5 shadow-lg backdrop-blur-sm">
+              <div className="absolute inset-0 bg-gradient-to-r from-neon-pink/8 via-magenta/8 to-purple/8 opacity-80" />
+              <div className="absolute -right-10 -top-10 size-40 rounded-full bg-neon-pink/10 blur-3xl" />
+              <div className="absolute -bottom-10 -left-10 size-40 rounded-full bg-purple/10 blur-3xl" />
               <div className="relative grid grid-cols-3 gap-4">
                 {heroStats.map((stat) => (
                   <Counter key={stat.label} {...stat} />
@@ -1491,6 +1546,16 @@ function Portfolio() {
               transition={{ delay: 0.2, duration: 0.5 }}
               className="glass-panel rounded-2xl border-primary/30 p-6 md:p-7"
             >
+              {/* Notepad-style title bar — hello.txt */}
+              <div className="-mx-6 -mt-6 mb-6 flex items-center gap-2 border-b border-border/60 bg-accent/25 px-4 py-2 md:-mx-7 md:-mt-7">
+                <FileText className="size-3.5 shrink-0 text-gold" />
+                <span className="truncate font-mono text-[9px] uppercase tracking-wider text-muted-foreground/80">
+                  C:\GHADA\CONTACT\HELLO.TXT — Notepad
+                </span>
+                <span className="ml-auto shrink-0 font-mono text-[9px] text-muted-foreground/45">
+                  UTF-8
+                </span>
+              </div>
               <div className="flex items-center justify-between gap-3">
                 <p className="text-[10px] font-bold uppercase tracking-[.18em] text-gold">
                   Contact record
@@ -1634,6 +1699,42 @@ function Portfolio() {
         </div>
       </section>
 
+      {/* Persistent system bar — ties the file-manager idea together */}
+      <aside
+        aria-label="System status bar"
+        className="fixed inset-x-0 bottom-0 z-[65] flex h-8 items-center gap-3 border-t border-border/70 bg-background/85 px-4 font-mono text-[10px] backdrop-blur-xl"
+      >
+        <a
+          href="#home"
+          aria-label="Back to top"
+          className="font-display text-xs font-bold tracking-tight text-foreground/80 transition-colors hover:text-primary-bright"
+        >
+          GB<span className="text-primary-bright">.</span>
+        </a>
+        <span aria-hidden className="h-3 w-px bg-border" />
+        <span className="hidden text-muted-foreground/45 sm:inline">C:\GHADA\</span>
+        <span className="hidden truncate uppercase tracking-wider text-foreground/75 sm:inline">
+          {active}
+        </span>
+        <button
+          type="button"
+          onClick={() => setPaletteOpen(true)}
+          title="Open command palette"
+          className="hidden items-center gap-1 rounded border border-border/70 px-1.5 py-0.5 text-[9px] text-muted-foreground/60 transition-colors hover:border-primary hover:text-primary-bright md:inline-flex"
+        >
+          ⌘ K
+        </button>
+        <span className="ml-auto inline-flex items-center gap-1.5 text-emerald-300/90">
+          <span className="size-1.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_6px_rgb(52,211,153)]" />
+          <span className="hidden sm:inline">open to opportunities</span>
+        </span>
+        <span aria-hidden className="h-3 w-px bg-border" />
+        <span className="flex items-center gap-1.5 text-muted-foreground/70">
+          <Clock3 className="size-3 text-primary-bright/80" />
+          <span className="hidden sm:inline">Tunis</span> {tunisTime}
+        </span>
+      </aside>
+
       <RecruiterDock
         cv={profile.cv}
         email={profile.email}
@@ -1644,7 +1745,7 @@ function Portfolio() {
         onAsk={() => askNova()}
       />
 
-      <div className="group fixed bottom-5 left-5 z-[60] flex items-center gap-2">
+      <div className="group fixed bottom-14 left-5 z-[60] flex items-center gap-2">
         <div className="glass-panel pointer-events-none w-0 overflow-hidden rounded-full opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:w-28 group-hover:px-3 group-hover:opacity-100">
           <input
             aria-label="Music volume"
@@ -1807,6 +1908,9 @@ function Section({
   eyebrow: string;
   children: ReactNode;
 }) {
+  const path = `C:\\GHADA\\${sectionPaths[id] ?? id.toUpperCase()}`;
+  const meta = sectionMeta[id] ?? "read-only";
+
   return (
     <section
       id={id}
@@ -1814,33 +1918,58 @@ function Section({
       className="relative z-10 scroll-mt-24 py-16 md:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        {/* Explorer-style window header — inspired by the desktop-folder portfolio */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="relative mb-10 flex items-start gap-4"
+          className="relative mb-10 overflow-hidden rounded-2xl border border-border/60 bg-background/25 shadow-[inset_0_1px_0_color-mix(in_oklab,var(--primary-bright)_8%,transparent)]"
         >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -top-6 right-0 font-display text-[5.5rem] font-bold leading-none text-primary/[0.07] sm:text-[7rem]"
-          >
-            {number}
-          </span>
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary/40 bg-gradient-to-br from-accent to-accent/60 text-primary-bright shadow-sm">
-            {icon}
-          </span>
-          <div className="min-w-0">
-            <div className="mb-1.5 flex items-center gap-3">
-              <span className="kicker-rule" />
-              <p className="font-mono text-[10px] uppercase tracking-[.24em] text-gold/80">
-                File {number} / 06
-              </p>
+          <div className="flex h-9 items-center gap-2 border-b border-border/60 bg-gradient-to-r from-accent/60 via-surface-strong/40 to-accent/20 px-3 sm:px-4">
+            <FolderOpen className="size-3.5 shrink-0 text-primary-bright" />
+            <span className="truncate font-mono text-[10px] uppercase tracking-[.14em] text-foreground/80">
+              {path}
+            </span>
+            <span className="ml-auto hidden font-mono text-[9px] uppercase tracking-wider text-muted-foreground/45 sm:inline">
+              {meta}
+            </span>
+            <span
+              aria-hidden
+              className="ml-1 flex shrink-0 items-center gap-1.5 text-muted-foreground/55"
+            >
+              <Minus className="size-2.5" />
+              <Square className="size-2" />
+              <X className="size-2.5" />
+            </span>
+          </div>
+          <div className="relative flex items-start gap-4 px-5 py-6 sm:px-7 md:py-8">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -top-2 right-2 font-display text-[5.5rem] font-bold leading-none text-primary/[0.07] sm:text-[7rem]"
+            >
+              {number}
+            </span>
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary/40 bg-gradient-to-br from-accent to-accent/60 text-primary-bright shadow-sm">
+              {icon}
+            </span>
+            <div className="min-w-0">
+              <div className="mb-1.5 flex items-center gap-3">
+                <span className="kicker-rule" />
+                <p className="font-mono text-[10px] uppercase tracking-[.24em] text-gold/80">
+                  File {number} / 06
+                </p>
+              </div>
+              <h2 id={`${id}-title`} className="font-display text-3xl font-bold sm:text-4xl">
+                <RevealText text={title} />
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground/80">{eyebrow}</p>
             </div>
-            <h2 id={`${id}-title`} className="font-display text-3xl font-bold sm:text-4xl">
-              <RevealText text={title} />
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground/80">{eyebrow}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border/50 bg-background/45 px-4 py-2 font-mono text-[9px] uppercase tracking-wider text-muted-foreground/50">
+            <span>{meta}</span>
+            <span className="hidden sm:inline">UTF-8</span>
+            <span className="ml-auto">{`File ${number} / 06 · read-only`}</span>
           </div>
         </motion.div>
         {children}
@@ -1910,7 +2039,7 @@ function ProjectCard({
           <span className="size-1.5 rounded-full bg-gold/70 shadow-[0_0_4px_var(--gold)]" />
           <span className="size-1.5 rounded-full bg-emerald-400/70 shadow-[0_0_4px_rgb(52,211,153)]" />
           <span className="ml-2 truncate font-mono text-[8px] uppercase tracking-wider text-muted-foreground/60">
-            case://{project.id}
+            C:\GHADA\WORKS\{project.id}.case
           </span>
         </div>
 
