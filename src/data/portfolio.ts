@@ -41,19 +41,49 @@ export type Project = {
   descriptionFr?: string;
   descriptionAr?: string;
   detail: string;
+  detailFr?: string;
+  detailAr?: string;
   tags: string[];
   /** Every technology used on the project — powers the clickable skill filter. */
   stack: string[];
   image: string;
   highlights: string[];
+  highlightsFr?: string[];
+  highlightsAr?: string[];
   challenge?: string;
+  challengeFr?: string;
+  challengeAr?: string;
   solution?: string;
+  solutionFr?: string;
+  solutionAr?: string;
   contribution?: string;
+  contributionFr?: string;
+  contributionAr?: string;
   workflow?: { title: string; detail: string }[];
+  workflowFr?: { title: string; detail: string }[];
+  workflowAr?: { title: string; detail: string }[];
   outcome?: string;
+  outcomeFr?: string;
+  outcomeAr?: string;
   status?: string;
+  statusFr?: string;
+  statusAr?: string;
   learnings?: string[];
+  learningsFr?: string[];
+  learningsAr?: string[];
   architecture?: {
+    frontend?: string;
+    backend?: string;
+    database?: string;
+    infrastructure?: string;
+  };
+  architectureFr?: {
+    frontend?: string;
+    backend?: string;
+    database?: string;
+    infrastructure?: string;
+  };
+  architectureAr?: {
     frontend?: string;
     backend?: string;
     database?: string;
@@ -78,6 +108,10 @@ export const projects: Project[] = [
     descriptionAr: "منصة عناية بالبشرة مدعومة بالذكاء الاصطناعي مع مساعد RAG وروتينات مخصصة.",
     detail:
       "A microservices skincare platform built with Spring Boot and NestJS services, a React frontend and a FastAPI AI layer. It combines OAuth 2.0 authentication with Keycloak, Stripe payments, an Ollama-backed RAG chatbot and personalized routine recommendations.",
+    detailFr:
+      "Une plateforme de soins de la peau en microservices construite avec des services Spring Boot et NestJS, un frontend React et une couche IA FastAPI. Elle combine l'authentification OAuth 2.0 avec Keycloak, les paiements Stripe, un chatbot RAG alimenté par Ollama et des recommandations de routines personnalisées.",
+    detailAr:
+      "منصة عناية بالبشرة قائمة على الخدمات المصغرة مبنية باستخدام Spring Boot وNestJS وواجهة React وطبقة ذكاء اصطناعي FastAPI. تجمع بين مصادقة OAuth 2.0 مع Keycloak ومدفوعات Stripe ومساعد RAG مدعوم بـOllama وتوصيات روتين مخصصة.",
     tags: ["Spring Boot", "NestJS", "React", "FastAPI", "Keycloak", "Stripe", "Ollama"],
     stack: [
       "Spring Boot",
@@ -103,12 +137,32 @@ export const projects: Project[] = [
       "RAG chatbot with Ollama",
       "Personalized skincare routines",
     ],
+    highlightsFr: [
+      "OAuth 2.0 / OIDC avec Keycloak",
+      "Paiement Stripe et webhooks",
+      "Chatbot RAG avec Ollama",
+      "Routines de soins personnalisées",
+    ],
+    highlightsAr: [
+      "OAuth 2.0 / OIDC مع Keycloak",
+      "Stripe للدفع و webhooks",
+      "مساعد RAG مع Ollama",
+      "روتينات عناية مخصصة",
+    ],
     challenge:
       "Skincare advice is highly personal, and a generic catalogue cannot answer questions about ingredients or routines. The platform also had to keep payments, user data and AI-generated advice separated across independently deployable services.",
+    challengeFr:
+      "Les conseils en soins de la peau sont très personnels, et un catalogue générique ne peut pas répondre aux questions sur les ingrédients ou les routines. La plateforme devait également séparer les paiements, les données utilisateur et les conseils générés par l'IA entre des services déployables indépendamment.",
+    challengeAr:
+      "نصائح العناية بالبشرة شخصية للغاية، وكتالوج عام لا يمكنه الإجابة على أسئلة حول المكونات أو الروتينات. كان يجب على المنصة أيضاً فصل المدفوعات وبيانات المستخدم والنصائح المولدة بالذكاء الاصطناعي عبر خدمات قابلة للنشر بشكل مستقل.",
     solution:
       "Split the domain into Spring Boot and NestJS microservices with a FastAPI AI service. Keycloak handles OAuth 2.0/OIDC and role-based access, RabbitMQ carries asynchronous events between services, Stripe handles payments, and an Ollama RAG chatbot answers grounded skincare questions before suggesting a routine.",
     contribution:
       "Built the service boundaries, wired Keycloak authentication and RBAC, connected MySQL and MongoDB persistence, implemented the RabbitMQ event flow and integrated Stripe plus the Ollama RAG assistant.",
+    contributionFr:
+      "Construit les frontières entre services, configuré l'authentification Keycloak et le RBAC, connecté la persistance MySQL et MongoDB, implémenté le flux d'événements RabbitMQ et intégré Stripe plus l'assistant RAG Ollama.",
+    contributionAr:
+      "بنيت حدود الخدمات وربطت مصادقة Keycloak وRBAC وربطت MySQL وMongoDB ونفذت تدفق أحداث RabbitMQ ودمجت Stripe ومساعد RAG Ollama.",
     workflow: [
       {
         title: "Authenticate with Keycloak",
@@ -130,9 +184,57 @@ export const projects: Project[] = [
         detail: "Stripe confirms the order and RabbitMQ events keep the other services in sync.",
       },
     ],
+    workflowFr: [
+      {
+        title: "Authentifier avec Keycloak",
+        detail:
+          "Les jetons OAuth 2.0/OIDC sont validés à la passerelle API et propagés aux services.",
+      },
+      {
+        title: "Servir l'expérience produit",
+        detail:
+          "React affiche le catalogue, le créateur de routine et le paiement tandis que Spring Boot et NestJS exposent les API métier.",
+      },
+      {
+        title: "Interroger l'assistant RAG",
+        detail:
+          "FastAPI récupère le contenu pertinent sur les soins de la peau, puis Ollama génère une réponse fondée.",
+      },
+      {
+        title: "Payer et notifier",
+        detail: "Stripe confirme la commande et les événements RabbitMQ maintiennent les autres services synchronisés.",
+      },
+    ],
+    workflowAr: [
+      {
+        title: "المصادقة مع Keycloak",
+        detail:
+          "يتم التحقق من رموز OAuth 2.0/OIDC عند بوابة API ونشرها إلى الخدمات.",
+      },
+      {
+        title: "تقديم تجربة المنتج",
+        detail:
+          "React يعرض الكتالوج ومنشئ الروتين والدفع بينما Spring Boot وNestJS يعرضان API المجال.",
+      },
+      {
+        title: "استشارة مساعد RAG",
+        detail:
+          "FastAPI يسترجع محتوى العناية بالبشرة ذي الصلة ثم Ollama يولد إجابة مؤسسة.",
+      },
+      {
+        title: "الدفع والإشعار",
+        detail: "Stripe يؤكد الطلب وأحداث RabbitMQ تحافظ على تزامن الخدمات الأخرى.",
+      },
+    ],
     outcome:
       "One coherent platform where authentication, payments, recommendations and AI advice live in separate services but feel like a single product to the user.",
+    outcomeFr:
+      "Une plateforme cohérente où l'authentification, les paiements, les recommandations et les conseils IA vivent dans des services séparés mais ressemblent à un produit unique pour l'utilisateur.",
+    outcomeAr:
+      "منصة متماسكة حيث تعيش المصادقة والمدفوعات والتوصيات والنصائح الذكية في خدمات منفصلة لكنها تبدو كمنتج واحد للمستخدم.",
     status: "Academic project · screenshots on request",
+    statusFr: "Projet académique · captures d'écran sur demande",
+    statusAr: "مشروع أكاديمي · لقطات شاشة عند الطلب",
     learnings: [
       "Decomposing a product into Spring Boot, NestJS and FastAPI microservices",
       "Securing APIs with Keycloak, OAuth 2.0/OIDC and RBAC",
