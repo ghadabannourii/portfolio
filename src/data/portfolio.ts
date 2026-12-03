@@ -15,7 +15,7 @@ export const profile = {
   role: "Software Engineering Student",
   headline: "Building intelligent, scalable & modern web applications.",
   summary:
-    "I build intelligent, scalable web applications — from Spring Boot microservices and Keycloak security to RAG assistants and computer vision. Seeking a 2027 final-year internship (PFE).",
+    "Je construis des applications web intelligentes et évolutives — des microservices Spring Boot et de la sécurité Keycloak aux assistants RAG et à la vision par ordinateur. Je recherche un stage de fin d'études (PFE) pour 2027.",
   status: "Final year · PFE 2027",
   current: "Seeking a 2027 Final-Year Internship (PFE)",
   email: "ghadabannouri.221@gmail.com",
