@@ -188,6 +188,50 @@ La CI [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute exactement
 cette commande sur **chaque pull request** et sur **chaque push vers `main` et
 `dev`**, et échoue si une seule étape échoue.
 
+## Formulaire de contact (backend e-mail)
+
+Le formulaire n'ouvre plus l'application mail : il envoie la demande à
+`ghadabannouri.221@gmail.com` **et** `ghada.bannouri@esprit.tn` via l'API HTTPS
+de [Brevo](https://www.brevo.com). Ce choix fonctionne sur Cloudflare Workers
+(le runtime de build de ce projet) et sur Vercel, contrairement au SMTP
+classique (Gmail/nodemailer) qui ne peut pas ouvrir de socket TCP sur Workers.
+
+### Configuration locale
+
+1. Créer un compte Brevo gratuit.
+2. Vérifier l'adresse expéditrice dans **Senders & IP** (par exemple votre Gmail).
+3. Créer une clé API dans **SMTP & API → API Keys**.
+4. Copier `.env.example` en `.env` et renseigner :
+
+```sh
+BREVO_API_KEY=xkeysib-...
+CONTACT_TO=ghadabannouri.221@gmail.com,ghada.bannouri@esprit.tn
+CONTACT_FROM_EMAIL=ghadabannouri.221@gmail.com
+CONTACT_FROM_NAME=Portfolio — Ghada Bannouri
+```
+
+`.env` est ignoré par git : la clé ne sera jamais committée.
+
+### Déploiement
+
+Sur Vercel ou Cloudflare, ajouter les mêmes variables dans les réglages
+d'environnement du projet (ne pas uploader `.env`). Sans `BREVO_API_KEY`, le
+formulaire retombe automatiquement sur `mailto:` avec les deux adresses
+préremplies au lieu d'échouer silencieusement.
+
+Sur Cloudflare Workers (la cible de build actuelle), déclarer la clé comme
+secret du Worker plutôt que dans le code :
+
+```sh
+npx wrangler secret put BREVO_API_KEY
+```
+
+Le build active `nodejs_compat`, donc `process.env.BREVO_API_KEY` est bien lu à
+l'exécution (les autres variables `CONTACT_*` sont optionnelles).
+
+> Le quota gratuit Brevo permet 300 e-mails par jour, largement suffisant pour
+> un portfolio.
+
 ## Déploiement sur Vercel
 
 Aucune configuration Vercel n'est versionnée dans ce dépôt : le réglage se fait
@@ -196,7 +240,8 @@ ensuite directement dans le dashboard Vercel, une fois la CI verte.
 1. Attendre que `npm run verify` passe sur `dev` / `main`.
 2. Sur [vercel.com/new](https://vercel.com/new), importer le dépôt GitHub.
 3. Laisser Vercel détecter TanStack Start / Nitro et utiliser `npm run build`.
-   Aucune variable d'environnement n'est requise : Nova fonctionne sans clé API.
+   Seule `BREVO_API_KEY` est nécessaire pour le formulaire de contact (elle est
+   facultative : sans elle, le formulaire bascule sur `mailto:`).
 4. Déployer depuis la branche `dev`. Les preview deployments sont activés pour
    chaque PR.
 

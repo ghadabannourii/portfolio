@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion, useReducedMotion, useScroll } from "motion/react";
 import novaChatbot from "@/assets/ai-assistant.png";
 import {
@@ -33,6 +34,7 @@ import {
   GraduationCap,
   Heart,
   Linkedin,
+  Loader2,
   Mail,
   Map,
   Menu,
@@ -45,6 +47,7 @@ import {
   Rocket,
   Send,
   Server,
+  ShieldCheck,
   Sparkles,
   Square,
   Volume2,
@@ -98,7 +101,9 @@ import {
 } from "@/components/VisualEffects";
 
 import { useSignalHunt } from "@/hooks/use-signal-hunt";
+import { contactSchema, firstContactError } from "@/lib/contact";
 import { buildMailto } from "@/lib/mailto";
+import { submitContact } from "@/functions/contact";
 import { trackShine } from "@/lib/track-shine";
 import {
   certificates,
@@ -184,6 +189,7 @@ const skillIcons: Record<string, ReactNode> = {
   MySQL: <SiMysql />,
   MongoDB: <SiMongodb />,
   "MongoDB Atlas": <SiMongodb />,
+  SQLite: <Database />,
   ChromaDB: <Database />,
   RabbitMQ: <SiRabbitmq />,
   Kafka: <Radio />,
@@ -196,17 +202,48 @@ const skillIcons: Record<string, ReactNode> = {
   "scikit-learn": <BrainCircuit />,
   "Computer Vision": <Activity />,
   YOLOv8: <Camera />,
+  OCR: <FileText />,
   PaddleOCR: <FileText />,
   XGBoost: <BrainCircuit />,
   SHAP: <Activity />,
   spaCy: <BookOpen />,
+  Protégé: <Database />,
+  "OWL 2": <Database />,
+  SPARQL: <Database />,
   Git: <Code2 />,
   GitHub: <Github />,
   Docker: <SiDocker />,
+  "Docker Compose": <SiDocker />,
   "GitHub Actions": <SiGithubactions />,
   "CI/CD": <SiGithubactions />,
   Linux: <Server />,
   Kubernetes: <SiKubernetes />,
+  AWS: <Server />,
+  "OAuth 2.0 / OIDC": <ShieldCheck />,
+  JWT: <ShieldCheck />,
+  Keycloak: <SiKeycloak />,
+  RBAC: <ShieldCheck />,
+  Argon2id: <ShieldCheck />,
+  Microservices: <Server />,
+  Stripe: <SiStripe />,
+  fpdf2: <FileText />,
+  Agile: <Code2 />,
+  Scrum: <Code2 />,
+  "Object-Oriented Programming": <Code2 />,
+  "Arabic — Native": <BookOpen />,
+  "English — Intermediate": <BookOpen />,
+  "French — Intermediate": <BookOpen />,
+};
+
+const skillGroupIcons: Record<string, ReactNode> = {
+  Frontend: <Code2 className="size-4" />,
+  Backend: <Server className="size-4" />,
+  Databases: <Database className="size-4" />,
+  "AI & Data": <BrainCircuit className="size-4" />,
+  "DevOps & Cloud": <Rocket className="size-4" />,
+  "Security & Architecture": <ShieldCheck className="size-4" />,
+  Methodologies: <BookOpen className="size-4" />,
+  Languages: <BookOpen className="size-4" />,
 };
 
 const reveal = {
@@ -220,7 +257,7 @@ const profileCard = `{
   "name": "${profile.name}",
   "focus": "Web · Microservices · AI",
   "email": "${profile.email}",
-  "status": "open to opportunities"
+  "status": "open to a 2027 PFE"
 }`;
 
 const tickerItems = [
@@ -257,6 +294,9 @@ function Portfolio() {
   const [copiedValue, setCopiedValue] = useState<string | null>(null);
   const [tunisTime, setTunisTime] = useState("--:--");
   const [message, setMessage] = useState({ name: "", email: "", text: "" });
+  const [sending, setSending] = useState(false);
+  const [sendStatus, setSendStatus] = useState<"idle" | "success" | "error">("idle");
+  const sendContact = useServerFn(submitContact);
   const playerRef = useRef<HTMLIFrameElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -367,11 +407,61 @@ function Portfolio() {
   };
   const emailCopied = copiedValue === profile.email;
   const copyEmail = () => copyText(profile.email, "E-mail");
-  const sendMessage = (event: FormEvent<HTMLFormElement>) => {
+  const sendMessage = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    window.location.href = buildMailto(message.name, message.email, message.text);
-    toast.success("Message prêt", { description: "Votre messagerie va s'ouvrir." });
-    setMessage({ name: "", email: "", text: "" });
+    if (sending) return;
+
+    const formData = new FormData(event.currentTarget);
+    const honeypot = String(formData.get("company") ?? "");
+    const parsed = contactSchema.safeParse({
+      name: message.name,
+      email: message.email,
+      message: message.text,
+      company: honeypot,
+    });
+    if (!parsed.success) {
+      toast.error("Please check your message", { description: firstContactError(parsed.error) });
+      return;
+    }
+
+    setSending(true);
+    setSendStatus("idle");
+    try {
+      const result = await sendContact({ data: parsed.data });
+      if (result.ok) {
+        setMessage({ name: "", email: "", text: "" });
+        setSendStatus("success");
+        toast.success("Message sent!", {
+          description: "It was delivered to Ghada's Gmail and ESPRIT inboxes.",
+        });
+        return;
+      }
+
+      if (result.code === "not_configured") {
+        setSendStatus("idle");
+        toast.info("Opening your mail app", {
+          description:
+            "The email service is not configured yet, so we prefilled a message for you.",
+        });
+        window.location.href = buildMailto(
+          parsed.data.name,
+          parsed.data.email,
+          parsed.data.message,
+        );
+        return;
+      }
+
+      setSendStatus("error");
+      toast.error("Message not sent", { description: result.message });
+    } catch (error) {
+      console.error("Contact form failed", error);
+      setSendStatus("error");
+      toast.error("Message not sent", {
+        description: "Please try again, or use the email link directly.",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -745,9 +835,10 @@ function Portfolio() {
             className="mt-4 max-w-[48ch] text-[15px] leading-[1.7] text-muted-foreground/90 sm:text-base"
           >
             I build intelligent, scalable web applications — from Spring Boot microservices and
-            Keycloak security to RAG assistants and computer vision. Currently interning in
-            full-stack &amp; AI at{" "}
-            <strong className="font-semibold text-foreground">Excellia Solutions</strong>.
+            Keycloak security to RAG assistants and computer vision. Latest internship: full-stack
+            &amp; AI at{" "}
+            <strong className="font-semibold text-foreground">Excellia Solutions</strong> — now
+            seeking a 2027 final-year internship (PFE).
           </motion.p>
 
           {/* Focus tags — horizontal, spaced */}
@@ -1043,13 +1134,7 @@ function Portfolio() {
 
               <div className="relative mb-5 flex items-center gap-2.5">
                 <span className="grid size-9 place-items-center rounded-lg border border-primary/30 bg-gradient-to-br from-primary/15 to-purple/10 text-primary-bright shadow-md transition-all group-hover:scale-110 group-hover:shadow-lg">
-                  {groupIndex === 0 ? (
-                    <Code2 className="size-4" />
-                  ) : groupIndex === 1 ? (
-                    <Database className="size-4" />
-                  ) : (
-                    <BrainCircuit className="size-4" />
-                  )}
+                  {skillGroupIcons[group.title] ?? <Sparkles className="size-4" />}
                 </span>
                 <h3 className="font-display text-[15px] font-bold text-foreground">
                   {group.title}
@@ -1059,30 +1144,60 @@ function Portfolio() {
                 </span>
               </div>
               <div className="relative flex flex-wrap gap-2.5">
-                {group.items.map((skill, index) => (
-                  <motion.button
-                    key={skill}
-                    type="button"
-                    onClick={() => pickTech(skill)}
-                    aria-pressed={activeTech === skill}
-                    title={`Voir les projets qui utilisent ${skill}`}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: groupIndex * 0.1 + index * 0.05 }}
-                    whileHover={{ scale: 1.08, y: -2, transition: { duration: 0.2 } }}
-                    className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-gradient-to-r hover:from-primary/10 hover:to-purple/10 hover:text-foreground hover:shadow-md ${
-                      activeTech === skill
-                        ? "border-primary bg-primary/15 text-foreground shadow-glow"
-                        : "border-border/60 bg-gradient-to-r from-accent/50 to-accent/40"
-                    }`}
-                  >
-                    <span aria-hidden className="text-sm text-primary-bright">
-                      {skillIcons[skill] ?? <Sparkles className="size-3" />}
-                    </span>
-                    {skill}
-                  </motion.button>
-                ))}
+                {group.items.map((skill, index) => {
+                  const usedInProject = projects.some((project) => project.stack.includes(skill));
+                  const chipClass = `flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold shadow-sm transition-all ${
+                    usedInProject
+                      ? "cursor-pointer hover:border-primary/60 hover:bg-gradient-to-r hover:from-primary/10 hover:to-purple/10 hover:text-foreground hover:shadow-md"
+                      : "cursor-default"
+                  } ${
+                    activeTech === skill
+                      ? "border-primary bg-primary/15 text-foreground shadow-glow"
+                      : "border-border/60 bg-gradient-to-r from-accent/50 to-accent/40"
+                  }`;
+                  const content = (
+                    <>
+                      <span aria-hidden className="text-sm text-primary-bright">
+                        {skillIcons[skill] ?? <Sparkles className="size-3" />}
+                      </span>
+                      {skill}
+                    </>
+                  );
+
+                  if (!usedInProject) {
+                    return (
+                      <motion.span
+                        key={skill}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: groupIndex * 0.1 + index * 0.05 }}
+                        title="Used in internships and coursework"
+                        className={chipClass}
+                      >
+                        {content}
+                      </motion.span>
+                    );
+                  }
+
+                  return (
+                    <motion.button
+                      key={skill}
+                      type="button"
+                      onClick={() => pickTech(skill)}
+                      aria-pressed={activeTech === skill}
+                      title={`Voir les projets qui utilisent ${skill}`}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: groupIndex * 0.1 + index * 0.05 }}
+                      whileHover={{ scale: 1.08, y: -2, transition: { duration: 0.2 } }}
+                      className={chipClass}
+                    >
+                      {content}
+                    </motion.button>
+                  );
+                })}
               </div>
             </motion.div>
           ))}
@@ -1131,7 +1246,7 @@ function Portfolio() {
             >
               <div className="flex items-start justify-between gap-3">
                 <span
-                  className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${item.tag === "Current" ? "bg-primary/20 text-primary-bright ring-1 ring-primary/30" : "border border-border text-muted-foreground"}`}
+                  className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${item.tag === "Recent" ? "bg-primary/20 text-primary-bright ring-1 ring-primary/30" : "border border-border text-muted-foreground"}`}
                 >
                   {item.tag}
                 </span>
@@ -1434,8 +1549,8 @@ function Portfolio() {
                   Who is Ghada?
                 </div>
                 <div className="w-fit max-w-[90%] rounded-2xl rounded-tl-sm border border-border/50 bg-accent/30 px-3 py-2 leading-5 text-foreground/80 backdrop-blur-sm">
-                  Fourth-year Software Engineering student, currently interning in Full-Stack &amp;
-                  AI. She builds microservices, RAG assistants and semantic data apps 🤖
+                  Final-year Software Engineering student at ESPRIT — seeking a 2027 PFE. She builds
+                  microservices, RAG assistants and semantic data apps 🤖
                 </div>
                 <div className="flex items-center gap-1.5 text-[10px] text-primary-bright/70">
                   <span className="size-1 rounded-full bg-primary-bright/60" />
@@ -1611,16 +1726,25 @@ function Portfolio() {
                 <p className="text-[10px] font-bold uppercase tracking-[.18em] text-primary-bright">
                   Send a message
                 </p>
+                <input
+                  type="text"
+                  name="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="block">
                     <span className="mb-1 block text-[10px] text-muted-foreground">Your name</span>
                     <input
                       required
                       name="name"
+                      disabled={sending}
                       value={message.name}
                       onChange={(event) => setMessage({ ...message, name: event.target.value })}
                       placeholder="Jane Doe"
-                      className="w-full rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary"
+                      className="w-full rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary disabled:opacity-60"
                     />
                   </label>
                   <label className="block">
@@ -1629,10 +1753,11 @@ function Portfolio() {
                       required
                       type="email"
                       name="email"
+                      disabled={sending}
                       value={message.email}
                       onChange={(event) => setMessage({ ...message, email: event.target.value })}
                       placeholder="jane@company.com"
-                      className="w-full rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary"
+                      className="w-full rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary disabled:opacity-60"
                     />
                   </label>
                 </div>
@@ -1642,17 +1767,46 @@ function Portfolio() {
                     required
                     rows={3}
                     name="message"
+                    disabled={sending}
                     value={message.text}
                     onChange={(event) => setMessage({ ...message, text: event.target.value })}
                     placeholder="Tell me about your project or opportunity…"
-                    className="w-full resize-none rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary"
+                    className="w-full resize-none rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary disabled:opacity-60"
                   />
                 </label>
-                <Button type="submit" className="w-full">
-                  <Send className="size-4" /> Open email app
+                <Button type="submit" disabled={sending} className="w-full">
+                  {sending ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" /> Sending…
+                    </>
+                  ) : (
+                    <>
+                      <Send className="size-4" /> Send message
+                    </>
+                  )}
                 </Button>
+                {sendStatus === "success" && (
+                  <p
+                    role="status"
+                    className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-[10px] leading-4 text-emerald-300"
+                  >
+                    Thanks! Your message was delivered to Ghada&apos;s Gmail and ESPRIT inboxes.
+                  </p>
+                )}
+                {sendStatus === "error" && (
+                  <p
+                    role="alert"
+                    className="rounded-lg border border-red-400/30 bg-red-400/10 px-3 py-2 text-[10px] leading-4 text-red-300"
+                  >
+                    Could not send right now.{" "}
+                    <a className="font-semibold underline" href={`mailto:${profile.email}`}>
+                      Email Ghada directly
+                    </a>
+                    .
+                  </p>
+                )}
                 <p className="text-center text-[9px] leading-4 text-muted-foreground/60">
-                  No backend — your mail app opens with the message ready to send.
+                  Delivered straight to Gmail + ESPRIT inboxes. No mail app needed.
                 </p>
               </form>
             </motion.div>

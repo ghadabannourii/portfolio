@@ -16,6 +16,11 @@ dist-ssr
 .nitro
 *.local
 
+# Local environment — never commit API keys or passwords
+.env
+.env.*
+!.env.example
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
