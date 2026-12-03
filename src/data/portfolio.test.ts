@@ -44,6 +44,28 @@ describe("portfolio data integrity", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it("lists the six certificates from the CV", () => {
+    expect(certificates).toHaveLength(6);
+    expect(certificates.map((certificate) => certificate.issuer)).toEqual([
+      "Hedera",
+      "Hedera",
+      "Hedera",
+      "AWS Academy",
+      "Cisco",
+      "Wall Street English",
+    ]);
+  });
+
+  it("defines every project technology in the skills catalogue", () => {
+    const known = new Set(skillGroups.flatMap((group) => group.items));
+    const missing = projects.flatMap((project) =>
+      project.stack
+        .filter((technology) => !known.has(technology))
+        .map((technology) => `${project.id}:${technology}`),
+    );
+    expect(missing).toEqual([]);
+  });
+
   it("has one signal per hidden section", () => {
     expect(signals).toHaveLength(5);
     expect(new Set(signals.map((signal) => signal.id)).size).toBe(signals.length);

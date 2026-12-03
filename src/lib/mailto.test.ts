@@ -3,8 +3,10 @@ import { profile } from "@/data/portfolio";
 import { buildMailto } from "./mailto";
 
 describe("buildMailto", () => {
-  it("targets Ghada's public email", () => {
-    expect(buildMailto("Jane", "jane@company.com", "Hello")).toContain(`mailto:${profile.email}?`);
+  it("targets both of Ghada's inboxes", () => {
+    const link = buildMailto("Jane", "jane@company.com", "Hello");
+    expect(link).toContain(profile.email);
+    expect(link).toContain(profile.outlook);
   });
 
   it("encodes the name in the subject and the message in the body", () => {

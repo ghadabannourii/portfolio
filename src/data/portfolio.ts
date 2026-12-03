@@ -15,9 +15,9 @@ export const profile = {
   role: "Software Engineering Student",
   headline: "Building intelligent, scalable & modern web applications.",
   summary:
-    "Software Engineering student at ESPRIT with hands-on experience in full-stack development, REST APIs, microservices, databases and AI-powered applications. From Spring Boot and NestJS services to React, Angular, RAG assistants and computer vision.",
-  status: "4th year · Software Engineering",
-  current: "Intern · Full-Stack & AI at Excellia Solutions",
+    "Final-year Software Engineering student at ESPRIT with hands-on experience in full-stack development, microservices architecture, REST APIs and AI-powered applications. Experienced in building scalable applications with React, Angular, NestJS, Spring Boot, Python and modern databases. Familiar with AI/ML, RAG, computer vision and secure application development. Seeking a 2027 Final-Year Graduation Internship (PFE) in Software Engineering, Full-Stack Development or AI.",
+  status: "Final year · PFE 2027",
+  current: "Seeking a 2027 Final-Year Internship (PFE)",
   email: "ghadabannouri.221@gmail.com",
   outlook: "ghada.bannouri@esprit.tn",
   phone: "+216 92 000 071",
@@ -74,21 +74,23 @@ export const projects: Project[] = [
     description: "AI-powered skincare platform with a RAG chatbot and personalized routines.",
     detail:
       "A microservices skincare platform built with Spring Boot and NestJS services, a React frontend and a FastAPI AI layer. It combines OAuth 2.0 authentication with Keycloak, Stripe payments, an Ollama-backed RAG chatbot and personalized routine recommendations.",
-    tags: ["Spring Boot", "NestJS", "React", "FastAPI", "RAG", "Docker"],
+    tags: ["Spring Boot", "NestJS", "React", "FastAPI", "Keycloak", "Stripe", "Ollama"],
     stack: [
       "Spring Boot",
       "NestJS",
       "React",
       "FastAPI",
+      "Python",
       "MySQL",
       "MongoDB",
       "RabbitMQ",
       "Keycloak",
+      "OAuth 2.0 / OIDC",
+      "JWT",
       "Stripe",
       "Ollama",
       "RAG",
       "Docker",
-      "Python",
     ],
     image: "/assets/projects/skinbeauty.svg",
     highlights: [
@@ -148,7 +150,7 @@ export const projects: Project[] = [
     description: "Smart construction management with 25 modules, 7 roles and 54 permissions.",
     detail:
       "An AI-ready full-stack platform for construction projects, procurement, inventory and QHSE incidents. It includes multi-role dashboards, secure authentication with JWT, 2FA OTP, reCAPTCHA and brute-force protection, plus fine-grained RBAC across 25 NestJS modules.",
-    tags: ["React 18", "TypeScript", "NestJS", "MongoDB", "JWT", "CI/CD"],
+    tags: ["React", "TypeScript", "NestJS", "MongoDB", "JWT", "RBAC", "CI/CD"],
     stack: [
       "React",
       "TypeScript",
@@ -156,10 +158,10 @@ export const projects: Project[] = [
       "MongoDB",
       "JWT",
       "Argon2id",
+      "RBAC",
       "Docker",
       "GitHub Actions",
-      "REST APIs",
-      "JavaScript",
+      "CI/CD",
     ],
     image: "/assets/projects/smartsite.svg",
     highlights: [
@@ -230,7 +232,6 @@ export const projects: Project[] = [
       "Ollama",
       "RAG",
       "Docker",
-      "REST APIs",
     ],
     image: aiAssistant,
     highlights: [
@@ -289,18 +290,8 @@ export const projects: Project[] = [
     description: "National water network monitoring with project financing and an AI assistant.",
     detail:
       "A Laravel 12 and MySQL platform for monitoring the national water network. I developed the project and financing management module and an AI assistant using RAG, tool calling and RBAC, with a Groq API model behind a Tailwind CSS interface.",
-    tags: ["Laravel 12", "MySQL", "Tailwind CSS", "Groq API", "RAG", "Docker"],
-    stack: [
-      "Laravel",
-      "MySQL",
-      "Tailwind CSS",
-      "Groq API",
-      "RAG",
-      "RBAC",
-      "Docker",
-      "REST APIs",
-      "JavaScript",
-    ],
+    tags: ["Laravel", "MySQL", "Tailwind CSS", "Groq API", "RAG", "RBAC"],
+    stack: ["Laravel", "MySQL", "Tailwind CSS", "Groq API", "RAG", "RBAC", "Docker"],
     image: "/assets/projects/aquasecure.svg",
     highlights: [
       "Project and financing management",
@@ -357,12 +348,11 @@ export const projects: Project[] = [
     description: "Semantic smart grid platform with an OWL 2 ontology and NLP-to-SPARQL queries.",
     detail:
       "A semantic energy platform built with Python, FastAPI and React 19. It models the smart grid with an OWL 2 ontology edited in Protégé, stores knowledge in Apache Jena Fuseki and translates natural-language questions into SPARQL with spaCy.",
-    tags: ["Python", "FastAPI", "React 19", "OWL 2", "SPARQL", "spaCy"],
+    tags: ["Python", "FastAPI", "React", "OWL 2", "SPARQL", "spaCy"],
     stack: [
       "Python",
       "FastAPI",
       "React",
-      "TypeScript",
       "Protégé",
       "OWL 2",
       "Apache Jena Fuseki",
@@ -424,13 +414,13 @@ export const projects: Project[] = [
     description: "Multi-role hackathon platform with secure bookings and ML recommendations.",
     detail:
       "A Django 5.2 platform for running hackathons: multi-role accounts, secure workshop bookings, REST APIs and ML-based workshop recommendations built with scikit-learn. Participants can also export their records as PDFs with fpdf2.",
-    tags: ["Django 5.2", "scikit-learn", "SQLite", "Bootstrap 5", "REST APIs"],
+    tags: ["Django", "scikit-learn", "SQLite", "Bootstrap", "REST APIs"],
     stack: [
       "Python",
       "Django",
       "scikit-learn",
       "SQLite",
-      "Bootstrap 5",
+      "Bootstrap",
       "JavaScript",
       "REST APIs",
       "fpdf2",
@@ -484,44 +474,50 @@ export const projects: Project[] = [
   },
 ];
 
-/** Ordered like the CV skills section so recruiters find the same vocabulary. */
+/**
+ * Mirrors the CV skills section. Every technology used in a project stack must
+ * appear here so the clickable filters and the assistant stay consistent.
+ */
 export const skillGroups: { title: string; items: string[] }[] = [
-  {
-    title: "Backend & Frameworks",
-    items: [
-      "Spring Boot",
-      "NestJS",
-      "Django",
-      "Laravel",
-      "FastAPI",
-      "Express.js",
-      ".NET",
-      "REST APIs",
-    ],
-  },
   {
     title: "Frontend",
     items: [
-      "React",
       "Angular",
+      "React",
       "TypeScript",
       "JavaScript",
-      "Tailwind CSS",
-      "Bootstrap",
       "HTML5",
       "CSS3",
+      "Bootstrap",
+      "Tailwind CSS",
     ],
   },
   {
-    title: "Databases & Messaging",
+    title: "Backend",
     items: [
-      "PostgreSQL",
-      "MySQL",
+      "Spring Boot",
+      "NestJS",
+      "Express.js",
+      "FastAPI",
+      "Django",
+      "Laravel",
+      ".NET",
+      "REST APIs",
+      "Kafka",
+      "RabbitMQ",
+      "Stripe",
+      "fpdf2",
+    ],
+  },
+  {
+    title: "Databases",
+    items: [
       "MongoDB",
       "MongoDB Atlas",
+      "MySQL",
+      "PostgreSQL",
+      "SQLite",
       "ChromaDB",
-      "RabbitMQ",
-      "Kafka",
       "Apache Jena Fuseki",
     ],
   },
@@ -529,59 +525,85 @@ export const skillGroups: { title: string; items: string[] }[] = [
     title: "AI & Data",
     items: [
       "Python",
+      "Machine Learning",
+      "XGBoost",
+      "SHAP",
+      "YOLOv8",
+      "Computer Vision",
+      "OCR",
+      "PaddleOCR",
       "RAG",
       "Ollama",
       "Groq API",
-      "Machine Learning",
       "scikit-learn",
-      "Computer Vision",
-      "YOLOv8",
-      "PaddleOCR",
-      "XGBoost",
-      "SHAP",
       "spaCy",
+      "Protégé",
+      "OWL 2",
+      "SPARQL",
     ],
   },
   {
-    title: "DevOps & Tools",
-    items: ["Git", "GitHub", "Docker", "GitHub Actions", "CI/CD", "Linux", "Kubernetes"],
+    title: "DevOps & Cloud",
+    items: [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Docker Compose",
+      "GitHub Actions",
+      "CI/CD",
+      "Linux",
+      "Kubernetes",
+      "AWS",
+    ],
+  },
+  {
+    title: "Security & Architecture",
+    items: ["OAuth 2.0 / OIDC", "JWT", "Keycloak", "RBAC", "Argon2id", "Microservices"],
+  },
+  {
+    title: "Methodologies",
+    items: ["Agile", "Scrum", "Object-Oriented Programming"],
+  },
+  {
+    title: "Languages",
+    items: ["Arabic — Native", "English — Intermediate", "French — Intermediate"],
   },
 ];
 
 export const experience = [
   {
-    role: "Engineering Intern · Full-Stack & AI",
+    role: "Engineering Internship · Full-Stack & AI Development",
     company: "Excellia Solutions",
     period: "07/2026 — 09/2026",
     detail:
-      "Banking platform on a microservices architecture: 15 Spring Boot services and 3 Python/FastAPI AI services. Integrated PaddleOCR, XGBoost/SHAP credit risk scoring and an AI assistant combining RAG and tool calling.",
+      "Developed a banking platform on a microservices architecture: 15 Spring Boot services and 3 Python/FastAPI AI services. Integrated PaddleOCR, XGBoost/SHAP credit risk scoring and an AI assistant combining RAG and tool calling. Contributed to Keycloak security (OAuth 2.0/OIDC, JWT, RBAC), Kafka messaging, a React frontend and Docker Compose.",
     highlights: ["Spring Boot", "FastAPI", "Keycloak", "Kafka", "React", "Docker Compose"],
-    tag: "Current",
+    tag: "Recent",
   },
   {
-    role: "Summer Intern · Full-Stack Development",
+    role: "Summer Internship · Full-Stack Development",
     company: "IRONHoster Academy",
     period: "07/2025 — 09/2025",
     detail:
-      "Developed web applications with Angular and Spring Boot, designed RESTful APIs, integrated database operations and collaborated on scalable architecture and deployment workflows.",
+      "Developed web applications using Angular and Spring Boot. Designed RESTful APIs, integrated database operations and collaborated on scalable application architecture and deployment workflows.",
     highlights: ["Angular", "Spring Boot", "REST APIs", "Databases"],
     tag: "Internship",
   },
   {
-    role: "Summer Intern · Web Development",
+    role: "Summer Internship · Web Development",
     company: "9antra.tn — The Bridge",
     period: "07/2024 — 09/2024",
     detail:
-      "Built responsive web interfaces with React.js and backend services with Express.js while contributing to practical projects in a collaborative team.",
+      "Built responsive web interfaces with React.js and developed backend services with Express.js while participating in practical projects and collaborative development activities.",
     highlights: ["React.js", "Express.js", "Responsive UI"],
     tag: "Internship",
   },
   {
-    role: "Summer Intern · Networks & Telecommunications",
+    role: "Summer Internship · Networks & Telecommunications",
     company: "Network infrastructure",
     period: "07/2022 — 08/2022",
     detail:
-      "Discovered network infrastructure and telecommunications systems, configured networking equipment and practiced troubleshooting basics.",
+      "Introduction to network infrastructure and telecommunications systems. Configured networking equipment and practiced troubleshooting basics.",
     highlights: ["Networking", "Telecom", "Troubleshooting"],
     tag: "Internship",
   },
@@ -590,7 +612,7 @@ export const experience = [
 export const education = {
   degree: "Software Engineering Degree",
   school: "ESPRIT — Private Higher School of Engineering and Technology",
-  period: "09/2022 — Present",
+  period: "09/2022 — 2027 (expected)",
   detail:
     "Full-stack development, software engineering and artificial intelligence, in Tunis, Tunisia.",
 } as const;
@@ -607,18 +629,46 @@ export type Certificate = {
 /** Only CV-backed items: no invented certifications. */
 export const certificates: Certificate[] = [
   {
+    id: "hedera-hcda",
+    title: "Hedera Certified Developer Associate",
+    issuer: "Hedera",
+    year: "Certified",
+    mark: "HCDA",
+  },
+  {
+    id: "hedera-hbf",
+    title: "Hedera Business Foundation",
+    issuer: "Hedera",
+    year: "Certified",
+    mark: "HBF",
+  },
+  {
+    id: "hedera-hcf",
+    title: "Hedera Certified Foundation",
+    issuer: "Hedera",
+    year: "Certified",
+    mark: "HCF",
+  },
+  {
+    id: "aws-cloud-foundations",
+    title: "AWS Academy Cloud Foundations",
+    issuer: "AWS Academy",
+    year: "Certified",
+    mark: "AWS",
+  },
+  {
+    id: "cisco-networking",
+    title: "Cisco Networking Academy",
+    issuer: "Cisco",
+    year: "Certified",
+    mark: "CN",
+  },
+  {
     id: "english",
     title: "Professional English Training",
     issuer: "Wall Street English",
     year: "Certified",
-    mark: "EN",
-  },
-  {
-    id: "self-learning",
-    title: "Continuous self-learning",
-    issuer: "Full-Stack · DevOps · AI · Cloud",
-    year: "Ongoing",
-    mark: "∞",
+    mark: "WSE",
   },
 ];
 
@@ -644,7 +694,7 @@ export const signals: { id: string; section: string; fact: string }[] = [
   {
     id: "certificates",
     section: "Certificates",
-    fact: "Signal 4/5 · Professional English training plus continuous self-learning in DevOps, AI and cloud.",
+    fact: "Signal 4/5 · Hedera HCDA/HBF/HCF, AWS Cloud Foundations, Cisco Networking and professional English training back the CV.",
   },
   {
     id: "contact",

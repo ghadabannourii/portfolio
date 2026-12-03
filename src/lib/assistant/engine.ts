@@ -274,7 +274,15 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   overview: {
     fr: {
       text: () =>
-        `Voici le briefing sur **${profile.name}** 👋\n\n• **Qui ?** Étudiante en 4ème année de génie logiciel à l'ESPRIT — actuellement en stage Full-Stack & AI chez Excellia Solutions. Ouverte aux opportunités.\n• **Ce qu'elle construit** — Applications web intelligentes : ${profile.focus.slice(0, 3).join(", ")}.\n• **Stack** — ${skillGroups[0]!.items.slice(0, 4).join(", ")} côté backend · ${skillGroups[3]!.items.slice(0, 6).join(", ")} côté IA.\n• **Projets** — ${projects.length} projets : microservices, RBAC, RAG, ontologie sémantique et recommandation ML.\n\nTu veux que j'approfondisse un point ?`,
+        `Voici le briefing sur **${profile.name}** 👋\n\n• **Qui ?** Étudiante en dernière année de génie logiciel à l'ESPRIT — à la recherche d'un stage de fin d'études (PFE) pour 2027. Dernier stage : Full-Stack & AI chez Excellia Solutions.\n• **Ce qu'elle construit** — Applications web intelligentes : ${profile.focus.slice(0, 3).join(", ")}.\n• **Stack** — ${skillGroups
+          .find((group) => group.title === "Backend")!
+          .items.slice(0, 4)
+          .join(", ")} côté backend · ${skillGroups
+          .find((group) => group.title === "AI & Data")!
+          .items.slice(0, 6)
+          .join(
+            ", ",
+          )} côté IA.\n• **Projets** — ${projects.length} projets : microservices, RBAC, RAG, ontologie sémantique et recommandation ML.\n\nTu veux que j'approfondisse un point ?`,
       suggestions: [
         { label: "Ses projets", prompt: "Parle-moi de ses projets" },
         { label: "Stack & IA", prompt: "Quelles sont ses compétences ?" },
@@ -283,7 +291,15 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     en: {
       text: () =>
-        `Here's the briefing on **${profile.name}** 👋\n\n• **Who?** Fourth-year Software Engineering student at ESPRIT — currently a Full-Stack & AI intern at Excellia Solutions. Open to opportunities.\n• **What she builds** — Intelligent web applications: ${profile.focus.slice(0, 3).join(", ")}.\n• **Stack** — ${skillGroups[0]!.items.slice(0, 4).join(", ")} on the backend · ${skillGroups[3]!.items.slice(0, 6).join(", ")} for AI.\n• **Projects** — ${projects.length} projects: microservices, RBAC, RAG, semantic ontology and ML recommendations.\n\nWant me to dig deeper on any point?`,
+        `Here's the briefing on **${profile.name}** 👋\n\n• **Who?** Final-year Software Engineering student at ESPRIT — seeking a 2027 graduation internship (PFE). Latest internship: Full-Stack & AI at Excellia Solutions.\n• **What she builds** — Intelligent web applications: ${profile.focus.slice(0, 3).join(", ")}.\n• **Stack** — ${skillGroups
+          .find((group) => group.title === "Backend")!
+          .items.slice(0, 4)
+          .join(", ")} on the backend · ${skillGroups
+          .find((group) => group.title === "AI & Data")!
+          .items.slice(0, 6)
+          .join(
+            ", ",
+          )} for AI.\n• **Projects** — ${projects.length} projects: microservices, RBAC, RAG, semantic ontology and ML recommendations.\n\nWant me to dig deeper on any point?`,
       suggestions: [
         { label: "Her projects", prompt: "Tell me about her projects" },
         { label: "Stack & AI", prompt: "What are her skills?" },
@@ -292,7 +308,15 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     ar: {
       text: () =>
-        `إليك نبذة عن **${profile.name}** 👋\n\n• **من هي؟** طالبة في السنة الرابعة هندسة برمجيات في ESPRIT — تتدرب حالياً في التطوير الشامل والذكاء الاصطناعي لدى Excellia Solutions. منفتحة على الفرص.\n• **ما تبنيه** — تطبيقات ويب ذكية: ${profile.focus.slice(0, 3).join("، ")}.\n• **الأدوات** — ${skillGroups[0]!.items.slice(0, 4).join("، ")} في الخوادم · ${skillGroups[3]!.items.slice(0, 6).join("، ")} في الذكاء الاصطناعي.\n• **المشاريع** — ${projects.length} مشاريع: خدمات مصغرة وصلاحيات وRAG وأنطولوجيا دلالية وتوصيات ML.\n\nهل تريد التعمق في نقطة معينة؟`,
+        `إليك نبذة عن **${profile.name}** 👋\n\n• **من هي؟** طالبة في السنة النهائية هندسة برمجيات في ESPRIT — تبحث عن تدريب نهاية الدراسة (PFE) لعام 2027. آخر تدريب: التطوير الشامل والذكاء الاصطناعي لدى Excellia Solutions.\n• **ما تبنيه** — تطبيقات ويب ذكية: ${profile.focus.slice(0, 3).join("، ")}.\n• **الأدوات** — ${skillGroups
+          .find((group) => group.title === "Backend")!
+          .items.slice(0, 4)
+          .join("، ")} في الخوادم · ${skillGroups
+          .find((group) => group.title === "AI & Data")!
+          .items.slice(0, 6)
+          .join(
+            "، ",
+          )} في الذكاء الاصطناعي.\n• **المشاريع** — ${projects.length} مشاريع: خدمات مصغرة وصلاحيات وRAG وأنطولوجيا دلالية وتوصيات ML.\n\nهل تريد التعمق في نقطة معينة؟`,
       suggestions: [
         { label: "مشاريعها", prompt: "حدثني عن مشاريعها" },
         { label: "المهارات والذكاء الاصطناعي", prompt: "ما هي مهاراتها؟" },
