@@ -258,6 +258,10 @@ export const projects: Project[] = [
     descriptionAr: "إدارة ذكية للمشاريع الإنشائية مع 25 وحدة و7 أدوار و54 صلاحية.",
     detail:
       "An AI-ready full-stack platform for construction projects, procurement, inventory and QHSE incidents. It includes multi-role dashboards, secure authentication with JWT, 2FA OTP, reCAPTCHA and brute-force protection, plus fine-grained RBAC across 25 NestJS modules.",
+    detailFr:
+      "Une plateforme full-stack prête pour l'IA pour les projets de construction, les achats, l'inventaire et les incidents QHSE. Elle inclut des tableaux de bord multi-rôles, une authentification sécurisée avec JWT, 2FA OTP, reCAPTCHA et protection contre les attaques par force brute, plus un RBAC granulaire sur 25 modules NestJS.",
+    detailAr:
+      "منصة متكاملة جاهزة للذكاء الاصطناعي لمشاريع البناء والمشتريات والمخزون وحوادث QHSE. تتضمن لوحات متعددة الأدوار ومصادقة آمنة مع JWT و2FA OTP وreCAPTCHA وحماية ضد الهجمات القوية وRBAC دقيق عبر 25 وحدة NestJS.",
     tags: ["React", "TypeScript", "NestJS", "MongoDB", "JWT", "RBAC", "CI/CD"],
     stack: [
       "React",
@@ -278,12 +282,36 @@ export const projects: Project[] = [
       "JWT, 2FA OTP and reCAPTCHA",
       "GitHub Actions CI/CD",
     ],
+    highlightsFr: [
+      "25 modules NestJS",
+      "7 rôles · 54 permissions",
+      "JWT, 2FA OTP et reCAPTCHA",
+      "CI/CD avec GitHub Actions",
+    ],
+    highlightsAr: [
+      "25 وحدة NestJS",
+      "7 أدوار · 54 صلاحية",
+      "JWT و2FA OTP وreCAPTCHA",
+      "CI/CD مع GitHub Actions",
+    ],
     challenge:
       "A construction platform serves very different profiles — site managers, procurement, QHSE, finance — who must see only what concerns them. The security model had to cover password hashing, one-time codes, bot protection and repeated-login attempts without making the daily workflow painful.",
+    challengeFr:
+      "Une plateforme de construction sert des profils très différents — chefs de chantier, achats, QHSE, finance — qui ne doivent voir que ce qui les concerne. Le modèle de sécurité devait couvrir le hachage des mots de passe, les codes à usage unique, la protection contre les bots et les tentatives de connexion répétées sans rendre le workflow quotidien pénible.",
+    challengeAr:
+      "منصة البناء تخدم ملفات شخصية مختلفة جداً — مديرو المواقع والمشتريات وQHSE والمالية — الذين يجب أن يروا فقط ما يخصهم. كان يجب على نموذج الأمان تغطية تجزئة كلمات المرور والرموز لمرة واحدة والحماية من البوتات ومحاولات تسجيل الدخول المتكررة دون جعل سير العمل اليومي مؤلماً.",
     solution:
       "Modelled the domain into 25 NestJS modules with a centralized RBAC matrix of 7 roles and 54 permissions. Authentication combines JWT access tokens, Argon2id password hashing, 2FA OTP, reCAPTCHA and brute-force rate limiting. A typed React 18/TypeScript frontend consumes the APIs and exposes role-aware dashboards.",
+    solutionFr:
+      "Modélisé le domaine en 25 modules NestJS avec une matrice RBAC centralisée de 7 rôles et 54 permissions. L'authentification combine des jetons d'accès JWT, le hachage de mots de passe Argon2id, 2FA OTP, reCAPTCHA et limitation du taux de force brute. Un frontend React 18/TypeScript typé consomme les API et expose des tableaux de bord sensibles aux rôles.",
+    solutionAr:
+      "نمذجة المجال إلى 25 وحدة NestJS مع مصفوفة RBAC مركزية من 7 أدوار و54 صلاحية. تجمع المصادقة بين رموز وصول JWT وتجزئة كلمات المرور Argon2id و2FA OTP وreCAPTCHA وتحديد معدل الهجوم بالقوة. واجهة React 18/TypeScript مكتوبة تستهلك API وتعرض لوحات حساسة للأدوار.",
     contribution:
       "Designed the permission matrix and module decomposition, implemented the authentication and 2FA flows on the NestJS side, built the multi-role React dashboards and added Docker + GitHub Actions pipelines.",
+    contributionFr:
+      "Conçu la matrice de permissions et la décomposition des modules, implémenté les flux d'authentification et 2FA côté NestJS, construit les tableaux de bord React multi-rôles et ajouté les pipelines Docker + GitHub Actions.",
+    contributionAr:
+      "صممت مصفوفة الصلاحيات وتفكيك الوحدات ونفذت تدفقات المصادقة و2FA على جانب NestJS وبنيت لوحات React متعددة الأدوار وأضفت خطوط Docker + GitHub Actions.",
     workflow: [
       {
         title: "Model the domain",
@@ -305,9 +333,57 @@ export const projects: Project[] = [
           "Docker images and GitHub Actions keep builds reproducible from commit to deployment.",
       },
     ],
+    workflowFr: [
+      {
+        title: "Modéliser le domaine",
+        detail:
+          "Les projets, achats, inventaire et incidents QHSE deviennent des modules NestJS isolés.",
+      },
+      {
+        title: "Verrouiller les portes",
+        detail:
+          "Argon2id, JWT, 2FA OTP, reCAPTCHA et protection contre la force brute gardent chaque point d'entrée.",
+      },
+      {
+        title: "Appliquer la matrice RBAC",
+        detail: "7 rôles et 54 permissions décident de ce que chaque tableau de bord et endpoint peut faire.",
+      },
+      {
+        title: "Livrer en continu",
+        detail:
+          "Les images Docker et GitHub Actions maintiennent les builds reproductibles du commit au déploiement.",
+      },
+    ],
+    workflowAr: [
+      {
+        title: "نمذجة المجال",
+        detail:
+          "المشاريع والمشتريات والمخزون وحوادث QHSE تصبح وحدات NestJS معزولة.",
+      },
+      {
+        title: "إقفال الأبواب",
+        detail:
+          "Argon2id وJWT و2FA OTP وreCAPTCHA والحماية من القوة الغاشمة تحرس كل نقطة دخول.",
+      },
+      {
+        title: "تطبيق مصفوفة RBAC",
+        detail: "7 أدوار و54 صلاحية تقرر ما يمكن لكل لوحة وendpoint القيام به.",
+      },
+      {
+        title: "الشحن المستمر",
+        detail:
+          "صور Docker وGitHub Actions تحافظ على بناءات قابلة للتكرار من الالتزام إلى النشر.",
+      },
+    ],
     outcome:
       "A single platform where each construction stakeholder gets a tailored workspace and every sensitive action is gated by an explicit permission.",
+    outcomeFr:
+      "Une plateforme unique où chaque acteur de la construction obtient un espace de travail sur mesure et chaque action sensible est contrôlée par une permission explicite.",
+    outcomeAr:
+      "منصة واحدة حيث يحصل كل صاحب مصلحة في البناء على مساحة عمل مخصصة وكل إجراء حساس محمي بإذن صريح.",
     status: "Academic project",
+    statusFr: "Projet académique",
+    statusAr: "مشروع أكاديمي",
     learnings: [
       "Designing large NestJS module architectures without leaking domain boundaries",
       "Implementing RBAC with a real permission matrix instead of hardcoded roles",
@@ -331,6 +407,10 @@ export const projects: Project[] = [
     descriptionAr: "منصة تعلم إلكتروني مع دورات واختبارات وشهادات ومساعد RAG.",
     detail:
       "An e-learning management platform built with Angular, NestJS and MongoDB Atlas. Beyond course management, quizzes and certificates, it ships an AI assistant that combines RAG over ChromaDB with Ollama and platform analytics to answer learner questions.",
+    detailFr:
+      "Une plateforme de gestion d'apprentissage en ligne construite avec Angular, NestJS et MongoDB Atlas. Au-delà de la gestion des cours, des quiz et des certificats, elle inclut un assistant IA qui combine RAG sur ChromaDB avec Ollama et les analyses de la plateforme pour répondre aux questions des apprenants.",
+    detailAr:
+      "منصة إدارة تعلم إلكتروني مبنية على Angular وNestJS وMongoDB Atlas. بالإضافة إلى إدارة الدورات والاختبارات والشهادات، تتضمن مساعد ذكاء اصطناعي يجمع RAG على ChromaDB مع Ollama وتحليلات المنصة للإجابة على أسئلة المتعلمين.",
     tags: ["Angular", "NestJS", "MongoDB Atlas", "FastAPI", "ChromaDB", "RAG"],
     stack: [
       "Angular",
@@ -350,12 +430,36 @@ export const projects: Project[] = [
       "Ollama generation with local models",
       "Analytics-aware answers",
     ],
+    highlightsFr: [
+      "Workflows de cours, quiz et certificats",
+      "Assistant RAG sur ChromaDB",
+      "Génération Ollama avec modèles locaux",
+      "Réponses basées sur les analyses",
+    ],
+    highlightsAr: [
+      "سير عمل الدورات والاختبارات والشهادات",
+      "مساعد RAG على ChromaDB",
+      "توليد Ollama بنماذج محلية",
+      "إجابات مدعومة بالتحليلات",
+    ],
     challenge:
       "Learners ask the same questions about courses and deadlines, but answers live across lessons, quizzes and progress records. A generic chatbot would invent policies, so the assistant had to stay grounded in the platform's own content and data.",
+    challengeFr:
+      "Les apprenants posent les mêmes questions sur les cours et les délais, mais les réponses se trouvent dans les leçons, les quiz et les dossiers de progression. Un chatbot générique inventerait des politiques, donc l'assistant devait rester ancré dans le propre contenu et les données de la plateforme.",
+    challengeAr:
+      "يطرح المتعلمون نفس الأسئلة حول الدورات والمواعيد النهائية، لكن الإجابات موجودة عبر الدروس والاختبارات وسجلات التقدم. روبوت محادثة عام سيخترع سياسات، لذا كان يجب على المساعد أن يبقى مؤسساً على محتوى المنصة وبياناتها الخاصة.",
     solution:
       "Indexed course material in ChromaDB and connected a Python/FastAPI service that retrieves the relevant chunks before sending them with the question to Ollama. The NestJS API adds course, quiz and analytics context, while Angular exposes the assistant inside the learning flow.",
+    solutionFr:
+      "Indexé le matériel de cours dans ChromaDB et connecté un service Python/FastAPI qui récupère les morceaux pertinents avant de les envoyer avec la question à Ollama. L'API NestJS ajoute le contexte des cours, quiz et analyses, tandis qu'Angular expose l'assistant dans le flux d'apprentissage.",
+    solutionAr:
+      "فهرست مواد الدورة في ChromaDB وربطت خدمة Python/FastAPI التي تسترجع القطع ذات الصلة قبل إرسالها مع السؤال إلى Ollama. تضيف API NestJS سياق الدورات والاختبارات والتحليلات، بينما Angular يعرض المساعد داخل تدفق التعلم.",
     contribution:
       "Built the RAG ingestion and retrieval service, connected ChromaDB and Ollama, linked the assistant to course analytics through NestJS, and integrated the chat experience into the Angular frontend.",
+    contributionFr:
+      "Construit le service d'ingestion et de récupération RAG, connecté ChromaDB et Ollama, lié l'assistant aux analyses de cours via NestJS, et intégré l'expérience de chat dans le frontend Angular.",
+    contributionAr:
+      "بنيت خدمة الاستيعاب والاسترجاع RAG وربطت ChromaDB وOllama وربطت المساعد بتحليلات الدورة عبر NestJS ودمجت تجربة الدردشة في واجهة Angular.",
     workflow: [
       {
         title: "Index the catalogue",
@@ -375,9 +479,53 @@ export const projects: Project[] = [
         detail: "FastAPI streams a grounded response back into the Angular interface.",
       },
     ],
+    workflowFr: [
+      {
+        title: "Indexer le catalogue",
+        detail: "Les leçons et ressources sont découpées et intégrées dans ChromaDB.",
+      },
+      {
+        title: "Récupérer le contexte fondé",
+        detail: "Une question d'apprenant extrait le matériel de cours correspondant avant la génération.",
+      },
+      {
+        title: "Ajouter les signaux de la plateforme",
+        detail:
+          "NestJS fournit les quiz, la progression et les analyses afin que la réponse corresponde à la situation de l'apprenant.",
+      },
+      {
+        title: "Répondre avec Ollama",
+        detail: "FastAPI diffuse une réponse fondée dans l'interface Angular.",
+      },
+    ],
+    workflowAr: [
+      {
+        title: "فهرسة الكتالوج",
+        detail: "يتم تقسيم الدروس والموارد ودمجها في ChromaDB.",
+      },
+      {
+        title: "استرجاع السياق المؤسس",
+        detail: "سؤال المتعلم يسحب مادة الدورة المطابقة قبل التوليد.",
+      },
+      {
+        title: "إضافة إشارات المنصة",
+        detail:
+          "NestJS يوفر الاختبارات والتقدم والتحليلات حتى تناسب الإجابة وضع المتعلم.",
+      },
+      {
+        title: "الإجابة مع Ollama",
+        detail: "FastAPI يبث إجابة مؤسسة مرة أخرى إلى واجهة Angular.",
+      },
+    ],
     outcome:
       "A learning platform where the assistant answers from real course material and learner progress instead of generic internet knowledge.",
+    outcomeFr:
+      "Une plateforme d'apprentissage où l'assistant répond à partir du matériel de cours réel et de la progression de l'apprenant au lieu de connaissances Internet génériques.",
+    outcomeAr:
+      "منصة تعلم حيث يجيب المساعد من مواد الدورة الحقيقية وتقدم المتعلم بدلاً من المعرفة العامة على الإنترنت.",
     status: "Academic project · assistant preview shown",
+    statusFr: "Projet académique · aperçu de l'assistant disponible",
+    statusAr: "مشروع أكاديمي · معاينة المساعد متاحة",
     learnings: [
       "Building RAG pipelines with ChromaDB embeddings and grounded retrieval",
       "Serving local models with Ollama without an external API key",
@@ -402,6 +550,10 @@ export const projects: Project[] = [
     descriptionAr: "مراقبة شبكة المياه الوطنية مع تمويل المشاريع ومساعد ذكي.",
     detail:
       "A Laravel 12 and MySQL platform for monitoring the national water network. I developed the project and financing management module and an AI assistant using RAG, tool calling and RBAC, with a Groq API model behind a Tailwind CSS interface.",
+    detailFr:
+      "Une plateforme Laravel 12 et MySQL pour surveiller le réseau national de l'eau. J'ai développé le module de gestion de projet et de financement et un assistant IA utilisant RAG, appel d'outils et RBAC, avec un modèle Groq API derrière une interface Tailwind CSS.",
+    detailAr:
+      "منصة Laravel 12 وMySQL لمراقبة شبكة المياه الوطنية. طورت وحدة إدارة المشاريع والتمويل ومساعد ذكاء اصطناعي باستخدام RAG واستدعاء الأدوات وRBAC، مع نموذج Groq API خلف واجهة Tailwind CSS.",
     tags: ["Laravel", "MySQL", "Tailwind CSS", "Groq API", "RAG", "RBAC"],
     stack: ["Laravel", "MySQL", "Tailwind CSS", "Groq API", "RAG", "RBAC", "Docker"],
     image: "/assets/projects/aquasecure.svg",
@@ -411,12 +563,36 @@ export const projects: Project[] = [
       "Role-based access control",
       "Groq API inference",
     ],
+    highlightsFr: [
+      "Gestion de projet et financement",
+      "Assistant RAG + appel d'outils",
+      "Contrôle d'accès basé sur les rôles",
+      "Inférence avec Groq API",
+    ],
+    highlightsAr: [
+      "إدارة المشاريع والتمويل",
+      "مساعد RAG + استدعاء الأدوات",
+      "التحكم في الوصول على أساس الأدوار",
+      "الاستدلال مع Groq API",
+    ],
     challenge:
       "Water-network projects mix technical reports, budgets and financing plans. Stakeholders need fast answers, but a public-facing assistant must never expose data outside their role or invent figures.",
+    challengeFr:
+      "Les projets de réseau d'eau mélangent rapports techniques, budgets et plans de financement. Les parties prenantes ont besoin de réponses rapides, mais un assistant public ne doit jamais exposer de données en dehors de leur rôle ou inventer des chiffres.",
+    challengeAr:
+      "مشاريع شبكة المياه تخلط التقارير الفنية والميزانيات وخطط التمويل. أصحاب المصلحة يحتاجون إلى إجابات سريعة، لكن المساعد العام يجب ألا يعرض أبداً بيانات خارج دورهم أو يخترع أرقاماً.",
     solution:
       "Built the financing module in Laravel 12 with MySQL and strict RBAC, then added an assistant that retrieves authorized documents with RAG and calls validated tools for structured data. Groq supplies fast inference behind the Tailwind CSS dashboard.",
+    solutionFr:
+      "Construit le module de financement dans Laravel 12 avec MySQL et un RBAC strict, puis ajouté un assistant qui récupère les documents autorisés avec RAG et appelle des outils validés pour les données structurées. Groq fournit une inférence rapide derrière le tableau de bord Tailwind CSS.",
+    solutionAr:
+      "بنيت وحدة التمويل في Laravel 12 مع MySQL وRBAC صارم، ثم أضفت مساعداً يسترجع المستندات المصرح بها مع RAG ويستدعي أدوات مُتحقق منها للبيانات المنظمة. Groq يوفر استدلالاً سريعاً خلف لوحة Tailwind CSS.",
     contribution:
       "Designed and implemented the project/financing module, defined the RBAC rules for assistant answers, wired the RAG + tool calling flow and integrated the Groq API.",
+    contributionFr:
+      "Conçu et implémenté le module projet/financement, défini les règles RBAC pour les réponses de l'assistant, configuré le flux RAG + appel d'outils et intégré l'API Groq.",
+    contributionAr:
+      "صممت ونفذت وحدة المشروع/التمويل وحددت قواعد RBAC لإجابات المساعد وربطت تدفق RAG + استدعاء الأدوات ودمجت Groq API.",
     workflow: [
       {
         title: "Track projects and budgets",
@@ -436,9 +612,53 @@ export const projects: Project[] = [
         detail: "Fast inference turns the grounded context into a clear answer in the dashboard.",
       },
     ],
+    workflowFr: [
+      {
+        title: "Suivre les projets et budgets",
+        detail: "Laravel 12 modélise les projets, les plans de financement et leur cycle de vie dans MySQL.",
+      },
+      {
+        title: "Vérifier les permissions",
+        detail: "RBAC décide quels enregistrements un utilisateur — et donc l'assistant — peut lire.",
+      },
+      {
+        title: "Récupérer et appeler les outils",
+        detail:
+          "L'assistant récupère les documents et appelle des outils en lecture seule pour les chiffres structurés.",
+      },
+      {
+        title: "Répondre avec Groq",
+        detail: "Une inférence rapide transforme le contexte fondé en une réponse claire dans le tableau de bord.",
+      },
+    ],
+    workflowAr: [
+      {
+        title: "تتبع المشاريع والميزانيات",
+        detail: "Laravel 12 ينمذج المشاريع وخطط التمويل ودورة حياتها في MySQL.",
+      },
+      {
+        title: "التحقق من الأذونات",
+        detail: "RBAC يقرر أي سجلات يمكن للمستخدم — وبالتالي المساعد — قراءتها.",
+      },
+      {
+        title: "استرجاع واستدعاء الأدوات",
+        detail:
+          "المساعد يسترجع المستندات ويستدعي أدوات للقراءة فقط للأرقام المنظمة.",
+      },
+      {
+        title: "الاستجابة مع Groq",
+        detail: "الاستدلال السريع يحول السياق المؤسس إلى إجابة واضحة في لوحة القيادة.",
+      },
+    ],
     outcome:
       "A monitoring platform where financing data stays governed by roles while an AI assistant makes complex project information easy to query.",
+    outcomeFr:
+      "Une plateforme de surveillance où les données de financement restent régies par des rôles tandis qu'un assistant IA rend les informations complexes de projet faciles à interroger.",
+    outcomeAr:
+      "منصة مراقبة حيث تبقى بيانات التمويل محكومة بالأدوار بينما يجعل المساعد الذكي معلومات المشروع المعقدة سهلة الاستعلام.",
     status: "Academic project",
+    statusFr: "Projet académique",
+    statusAr: "مشروع أكاديمي",
     learnings: [
       "Modelling financing workflows in Laravel 12 and MySQL",
       "Enforcing RBAC inside an AI assistant, not only in the UI",
@@ -462,6 +682,10 @@ export const projects: Project[] = [
     descriptionAr: "منصة شبكة طاقة ذكية دلالية مع أنطولوجيا OWL 2 واستعلامات من اللغة الطبيعية إلى SPARQL.",
     detail:
       "A semantic energy platform built with Python, FastAPI and React 19. It models the smart grid with an OWL 2 ontology edited in Protégé, stores knowledge in Apache Jena Fuseki and translates natural-language questions into SPARQL with spaCy.",
+    detailFr:
+      "Une plateforme énergétique sémantique construite avec Python, FastAPI et React 19. Elle modélise le réseau intelligent avec une ontologie OWL 2 éditée dans Protégé, stocke la connaissance dans Apache Jena Fuseki et traduit les questions en langage naturel en SPARQL avec spaCy.",
+    detailAr:
+      "منصة طاقة دلالية مبنية على Python وFastAPI وReact 19. تنمذج الشبكة الذكية بأنطولوجيا OWL 2 محررة في Protégé وتخزن المعرفة في Apache Jena Fuseki وتترجم الأسئلة بلغة طبيعية إلى SPARQL مع spaCy.",
     tags: ["Python", "FastAPI", "React", "OWL 2", "SPARQL", "spaCy"],
     stack: [
       "Python",
@@ -480,12 +704,36 @@ export const projects: Project[] = [
       "NLP-to-SPARQL query pipeline",
       "React 19 energy dashboard",
     ],
+    highlightsFr: [
+      "Ontologie OWL 2 dans Protégé",
+      "Triple store Apache Jena Fuseki",
+      "Pipeline de requêtes NLP vers SPARQL",
+      "Tableau de bord énergétique React 19",
+    ],
+    highlightsAr: [
+      "أنطولوجيا OWL 2 في Protégé",
+      "مخزن ثلاثي Apache Jena Fuseki",
+      "خط استعلامات من NLP إلى SPARQL",
+      "لوحة طاقة React 19",
+    ],
     challenge:
       "Smart-grid data is heterogeneous and highly connected; relational tables lose the meaning of assets, sensors and energy flows. Asking questions in natural language also requires translating vague intent into precise graph queries.",
+    challengeFr:
+      "Les données de réseau intelligent sont hétérogènes et fortement connectées ; les tables relationnelles perdent le sens des actifs, capteurs et flux d'énergie. Poser des questions en langage naturel nécessite également de traduire une intention vague en requêtes de graphe précises.",
+    challengeAr:
+      "بيانات الشبكة الذكية غير متجانسة ومتصلة بشكل كبير؛ الجداول العلائقية تفقد معنى الأصول والمستشعرات وتدفقات الطاقة. طرح الأسئلة بلغة طبيعية يتطلب أيضاً ترجمة نية غامضة إلى استعلامات رسم بياني دقيقة.",
     solution:
       "Designed an OWL 2 ontology for the grid, loaded it into Apache Jena Fuseki and built a FastAPI pipeline where spaCy extracts entities and intent before a SPARQL query is generated and executed. React 19 visualizes both the graph results and the generated query.",
+    solutionFr:
+      "Conçu une ontologie OWL 2 pour le réseau, chargée dans Apache Jena Fuseki et construit un pipeline FastAPI où spaCy extrait les entités et l'intention avant qu'une requête SPARQL soit générée et exécutée. React 19 visualise à la fois les résultats du graphe et la requête générée.",
+    solutionAr:
+      "صممت أنطولوجيا OWL 2 للشبكة وحملتها في Apache Jena Fuseki وبنيت خط FastAPI حيث spaCy يستخرج الكيانات والنية قبل توليد وتنفيذ استعلام SPARQL. React 19 يصور كلاً من نتائج الرسم البياني والاستعلام المولد.",
     contribution:
       "Modelled the ontology in Protégé, set up the Fuseki endpoint, implemented the NLP-to-SPARQL translation in Python and built the React dashboard that inspects the results.",
+    contributionFr:
+      "Modélisé l'ontologie dans Protégé, configuré le point de terminaison Fuseki, implémenté la traduction NLP vers SPARQL en Python et construit le tableau de bord React qui inspecte les résultats.",
+    contributionAr:
+      "نمذجت الأنطولوجيا في Protégé وأعددت نقطة نهاية Fuseki ونفذت ترجمة NLP إلى SPARQL في Python وبنيت لوحة React التي تفحص النتائج.",
     workflow: [
       {
         title: "Model the grid",
@@ -504,9 +752,51 @@ export const projects: Project[] = [
         detail: "React 19 renders the results alongside the generated query for transparency.",
       },
     ],
+    workflowFr: [
+      {
+        title: "Modéliser le réseau",
+        detail: "Protégé définit les classes, relations et contraintes en OWL 2.",
+      },
+      {
+        title: "Stocker le graphe de connaissances",
+        detail: "Apache Jena Fuseki expose l'ontologie et les instances via SPARQL.",
+      },
+      {
+        title: "Traduire la question",
+        detail: "spaCy extrait les entités et l'intention, puis FastAPI construit une requête SPARQL.",
+      },
+      {
+        title: "Afficher la réponse",
+        detail: "React 19 affiche les résultats avec la requête générée pour la transparence.",
+      },
+    ],
+    workflowAr: [
+      {
+        title: "نمذجة الشبكة",
+        detail: "Protégé يحدد الفئات والعلاقات والقيود في OWL 2.",
+      },
+      {
+        title: "تخزين الرسم البياني المعرفي",
+        detail: "Apache Jena Fuseki يعرض الأنطولوجيا والمثيلات عبر SPARQL.",
+      },
+      {
+        title: "ترجمة السؤال",
+        detail: "spaCy يستخرج الكيانات والنية، ثم FastAPI يبني استعلام SPARQL.",
+      },
+      {
+        title: "عرض الإجابة",
+        detail: "React 19 يعرض النتائج مع الاستعلام المولد للشفافية.",
+      },
+    ],
     outcome:
       "An energy dashboard where users ask plain-language questions and see exactly which SPARQL query was generated to answer them.",
+    outcomeFr:
+      "Un tableau de bord énergétique où les utilisateurs posent des questions en langage simple et voient exactement quelle requête SPARQL a été générée pour y répondre.",
+    outcomeAr:
+      "لوحة طاقة حيث يطرح المستخدمون أسئلة بلغة بسيطة ويرون بالضبط أي استعلام SPARQL تم توليده للإجابة عليها.",
     status: "Academic project",
+    statusFr: "Projet académique",
+    statusAr: "مشروع أكاديمي",
     learnings: [
       "Ontology design with OWL 2 and Protégé",
       "Querying knowledge graphs with SPARQL and Apache Jena Fuseki",
@@ -530,6 +820,10 @@ export const projects: Project[] = [
     descriptionAr: "منصة هاكاثونات متعددة الأدوار مع حجوزات آمنة وتوصيات ML.",
     detail:
       "A Django 5.2 platform for running hackathons: multi-role accounts, secure workshop bookings, REST APIs and ML-based workshop recommendations built with scikit-learn. Participants can also export their records as PDFs with fpdf2.",
+    detailFr:
+      "Une plateforme Django 5.2 pour organiser des hackathons : comptes multi-rôles, réservations d'ateliers sécurisées, API REST et recommandations d'ateliers basées sur ML construites avec scikit-learn. Les participants peuvent également exporter leurs dossiers en PDF avec fpdf2.",
+    detailAr:
+      "منصة Django 5.2 لإدارة الهاكاثونات: حسابات متعددة الأدوار وحجوزات ورش عمل آمنة وAPI REST وتوصيات ورش عمل قائمة على ML مبنية بـ scikit-learn. يمكن للمشاركين أيضاً تصدير سجلاتهم بصيغة PDF مع fpdf2.",
     tags: ["Django", "scikit-learn", "SQLite", "Bootstrap", "REST APIs"],
     stack: [
       "Python",
@@ -548,12 +842,36 @@ export const projects: Project[] = [
       "scikit-learn recommendations",
       "PDF export with fpdf2",
     ],
+    highlightsFr: [
+      "Workflows de hackathon multi-rôles",
+      "Réservations d'ateliers sécurisées",
+      "Recommandations avec scikit-learn",
+      "Export PDF avec fpdf2",
+    ],
+    highlightsAr: [
+      "سير عمل هاكاثون متعدد الأدوار",
+      "حجوزات ورش عمل آمنة",
+      "توصيات مع scikit-learn",
+      "تصدير PDF مع fpdf2",
+    ],
     challenge:
       "Hackathon participants, organizers and speakers need different views, and popular workshops can be overbooked. Suggesting workshops from interests alone often leads to irrelevant recommendations.",
+    challengeFr:
+      "Les participants, organisateurs et conférenciers de hackathon ont besoin de vues différentes, et les ateliers populaires peuvent être surbookés. Suggérer des ateliers uniquement à partir des intérêts conduit souvent à des recommandations non pertinentes.",
+    challengeAr:
+      "مشاركو ومنظمو ومتحدثو الهاكاثون يحتاجون إلى عروض مختلفة، وورش العمل الشائعة يمكن أن تُحجز بشكل زائد. اقتراح ورش العمل من الاهتمامات وحدها غالباً ما يؤدي إلى توصيات غير ذات صلة.",
     solution:
       "Implemented role-separated Django views and atomic booking logic, exposed REST APIs for integrations, and trained a scikit-learn model that recommends workshops from participant interests and past attendance. fpdf2 generates certificates and booking summaries.",
+    solutionFr:
+      "Implémenté des vues Django séparées par rôle et une logique de réservation atomique, exposé des API REST pour les intégrations, et entraîné un modèle scikit-learn qui recommande des ateliers à partir des intérêts des participants et de la fréquentation passée. fpdf2 génère des certificats et des résumés de réservation.",
+    solutionAr:
+      "نفذت عروض Django مفصولة حسب الدور ومنطق حجز ذري وعرضت API REST للتكاملات ودربت نموذج scikit-learn يوصي بورش العمل من اهتمامات المشاركين والحضور السابق. fpdf2 يولد الشهادات وملخصات الحجز.",
     contribution:
       "Built the Django models and booking flow, implemented the recommendation model, exposed the REST endpoints and created the PDF export utility.",
+    contributionFr:
+      "Construit les modèles Django et le flux de réservation, implémenté le modèle de recommandation, exposé les points de terminaison REST et créé l'utilitaire d'export PDF.",
+    contributionAr:
+      "بنيت نماذج Django وتدفق الحجز ونفذت نموذج التوصية وعرضت نقاط النهاية REST وأنشأت أداة تصدير PDF.",
     workflow: [
       {
         title: "Join with a role",
@@ -572,9 +890,51 @@ export const projects: Project[] = [
         detail: "fpdf2 produces booking summaries and certificates.",
       },
     ],
+    workflowFr: [
+      {
+        title: "Rejoindre avec un rôle",
+        detail: "Les comptes participant, organisateur et conférencier voient des tableaux de bord personnalisés.",
+      },
+      {
+        title: "Réserver en toute sécurité",
+        detail: "Les transactions Django atomiques empêchent les doubles réservations sur les ateliers populaires.",
+      },
+      {
+        title: "Recommander des ateliers",
+        detail: "scikit-learn classe les sessions à partir des intérêts et de la fréquentation précédente.",
+      },
+      {
+        title: "Exporter le dossier",
+        detail: "fpdf2 produit des résumés de réservation et des certificats.",
+      },
+    ],
+    workflowAr: [
+      {
+        title: "الانضمام بدور",
+        detail: "حسابات المشارك والمنظم والمتحدث ترى لوحات مخصصة.",
+      },
+      {
+        title: "الحجز بأمان",
+        detail: "معاملات Django الذرية تمنع الحجوزات المزدوجة على ورش العمل الشائعة.",
+      },
+      {
+        title: "التوصية بورش العمل",
+        detail: "scikit-learn يصنف الجلسات من الاهتمامات والحضور السابق.",
+      },
+      {
+        title: "تصدير السجل",
+        detail: "fpdf2 ينتج ملخصات الحجز والشهادات.",
+      },
+    ],
     outcome:
       "A complete hackathon back office where bookings stay consistent and recommendations help participants discover relevant sessions.",
+    outcomeFr:
+      "Un back-office de hackathon complet où les réservations restent cohérentes et les recommandations aident les participants à découvrir des sessions pertinentes.",
+    outcomeAr:
+      "مكتب خلفي كامل للهاكاثون حيث تبقى الحجوزات متسقة والتوصيات تساعد المشاركين على اكتشاف الجلسات ذات الصلة.",
     status: "Academic project",
+    statusFr: "Projet académique",
+    statusAr: "مشروع أكاديمي",
     learnings: [
       "Multi-role application design with Django 5.2",
       "Preventing race conditions in transactional bookings",
