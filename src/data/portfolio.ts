@@ -15,7 +15,7 @@ export const profile = {
   role: "Software Engineering Student",
   headline: "Building intelligent, scalable & modern web applications.",
   summary:
-    "Final-year Software Engineering student at ESPRIT with hands-on experience in full-stack development, microservices architecture, REST APIs and AI-powered applications. Experienced in building scalable applications with React, Angular, NestJS, Spring Boot, Python and modern databases. Familiar with AI/ML, RAG, computer vision and secure application development. Seeking a 2027 Final-Year Graduation Internship (PFE) in Software Engineering, Full-Stack Development or AI.",
+    "I build intelligent, scalable web applications — from Spring Boot microservices and Keycloak security to RAG assistants and computer vision. Seeking a 2027 final-year internship (PFE).",
   status: "Final year · PFE 2027",
   current: "Seeking a 2027 Final-Year Internship (PFE)",
   email: "ghadabannouri.221@gmail.com",
