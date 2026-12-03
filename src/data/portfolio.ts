@@ -38,6 +38,8 @@ export type Project = {
   category: "AI/ML" | "Full Stack" | "Web Apps";
   year: string;
   description: string;
+  descriptionFr?: string;
+  descriptionAr?: string;
   detail: string;
   tags: string[];
   /** Every technology used on the project — powers the clickable skill filter. */
@@ -72,6 +74,8 @@ export const projects: Project[] = [
     category: "Full Stack",
     year: "2026",
     description: "AI-powered skincare platform with a RAG chatbot and personalized routines.",
+    descriptionFr: "Plateforme de soins de la peau alimentée par l'IA avec un chatbot RAG et des routines personnalisées.",
+    descriptionAr: "منصة عناية بالبشرة مدعومة بالذكاء الاصطناعي مع مساعد RAG وروتينات مخصصة.",
     detail:
       "A microservices skincare platform built with Spring Boot and NestJS services, a React frontend and a FastAPI AI layer. It combines OAuth 2.0 authentication with Keycloak, Stripe payments, an Ollama-backed RAG chatbot and personalized routine recommendations.",
     tags: ["Spring Boot", "NestJS", "React", "FastAPI", "Keycloak", "Stripe", "Ollama"],
@@ -148,6 +152,8 @@ export const projects: Project[] = [
     category: "Full Stack",
     year: "2025",
     description: "Smart construction management with 25 modules, 7 roles and 54 permissions.",
+    descriptionFr: "Gestion intelligente de chantiers avec 25 modules, 7 rôles et 54 permissions.",
+    descriptionAr: "إدارة ذكية للمشاريع الإنشائية مع 25 وحدة و7 أدوار و54 صلاحية.",
     detail:
       "An AI-ready full-stack platform for construction projects, procurement, inventory and QHSE incidents. It includes multi-role dashboards, secure authentication with JWT, 2FA OTP, reCAPTCHA and brute-force protection, plus fine-grained RBAC across 25 NestJS modules.",
     tags: ["React", "TypeScript", "NestJS", "MongoDB", "JWT", "RBAC", "CI/CD"],
@@ -219,6 +225,8 @@ export const projects: Project[] = [
     category: "AI/ML",
     year: "2026",
     description: "E-learning platform with courses, quizzes, certificates and a RAG assistant.",
+    descriptionFr: "Plateforme d'apprentissage en ligne avec cours, quiz, certificats et un assistant RAG.",
+    descriptionAr: "منصة تعلم إلكتروني مع دورات واختبارات وشهادات ومساعد RAG.",
     detail:
       "An e-learning management platform built with Angular, NestJS and MongoDB Atlas. Beyond course management, quizzes and certificates, it ships an AI assistant that combines RAG over ChromaDB with Ollama and platform analytics to answer learner questions.",
     tags: ["Angular", "NestJS", "MongoDB Atlas", "FastAPI", "ChromaDB", "RAG"],
@@ -288,6 +296,8 @@ export const projects: Project[] = [
     category: "Web Apps",
     year: "2026",
     description: "National water network monitoring with project financing and an AI assistant.",
+    descriptionFr: "Surveillance du réseau national de l'eau avec financement de projets et un assistant IA.",
+    descriptionAr: "مراقبة شبكة المياه الوطنية مع تمويل المشاريع ومساعد ذكي.",
     detail:
       "A Laravel 12 and MySQL platform for monitoring the national water network. I developed the project and financing management module and an AI assistant using RAG, tool calling and RBAC, with a Groq API model behind a Tailwind CSS interface.",
     tags: ["Laravel", "MySQL", "Tailwind CSS", "Groq API", "RAG", "RBAC"],
@@ -346,6 +356,8 @@ export const projects: Project[] = [
     category: "AI/ML",
     year: "2025",
     description: "Semantic smart grid platform with an OWL 2 ontology and NLP-to-SPARQL queries.",
+    descriptionFr: "Plateforme énergétique sémantique avec une ontologie OWL 2 et des requêtes de langage naturel vers SPARQL.",
+    descriptionAr: "منصة شبكة طاقة ذكية دلالية مع أنطولوجيا OWL 2 واستعلامات من اللغة الطبيعية إلى SPARQL.",
     detail:
       "A semantic energy platform built with Python, FastAPI and React 19. It models the smart grid with an OWL 2 ontology edited in Protégé, stores knowledge in Apache Jena Fuseki and translates natural-language questions into SPARQL with spaCy.",
     tags: ["Python", "FastAPI", "React", "OWL 2", "SPARQL", "spaCy"],
@@ -412,6 +424,8 @@ export const projects: Project[] = [
     category: "Web Apps",
     year: "2025",
     description: "Multi-role hackathon platform with secure bookings and ML recommendations.",
+    descriptionFr: "Plateforme multi-rôles de hackathons avec réservations sécurisées et recommandations ML.",
+    descriptionAr: "منصة هاكاثونات متعددة الأدوار مع حجوزات آمنة وتوصيات ML.",
     detail:
       "A Django 5.2 platform for running hackathons: multi-role accounts, secure workshop bookings, REST APIs and ML-based workshop recommendations built with scikit-learn. Participants can also export their records as PDFs with fpdf2.",
     tags: ["Django", "scikit-learn", "SQLite", "Bootstrap", "REST APIs"],

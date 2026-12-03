@@ -421,9 +421,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "دفع",
     ],
     {
-      fr: `SkinBeauty (2026) est une plateforme de soins de la peau en microservices. Un chatbot RAG répond aux questions et propose des routines personnalisées.`,
-      en: `SkinBeauty (2026) is a microservices skincare platform. A RAG chatbot answers questions and suggests personalized routines.`,
-      ar: `SkinBeauty (2026) منصة عناية بالبشرة قائمة على الخدمات المصغرة. يجيب مساعد RAG عن الأسئلة ويقترح روتيناً مخصصاً.`,
+      fr: `SkinBeauty (2026) est une plateforme de soins de la peau alimentée par l'IA avec un chatbot RAG et des routines personnalisées.`,
+      en: `SkinBeauty (2026) is an AI-powered skincare platform with a RAG chatbot and personalized routines.`,
+      ar: `SkinBeauty (2026) منصة عناية بالبشرة مدعومة بالذكاء الاصطناعي مع مساعد RAG وروتينات مخصصة.`,
     },
   ),
   projectDoc(
@@ -452,9 +452,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "مخزون",
     ],
     {
-      fr: `SmartSite AI est une plateforme de gestion de chantiers : 25 modules NestJS, 7 rôles et 54 permissions, avec authentification JWT/2FA et tableaux de bord React.`,
-      en: `SmartSite AI is a construction management platform: 25 NestJS modules, 7 roles and 54 permissions, with JWT/2FA authentication and React dashboards.`,
-      ar: `SmartSite AI منصة لإدارة المشاريع الإنشائية: 25 وحدة NestJS و7 أدوار و54 صلاحية، مع مصادقة JWT/2FA ولوحات React.`,
+      fr: `SmartSite AI est une plateforme de gestion intelligente de chantiers avec 25 modules, 7 rôles et 54 permissions.`,
+      en: `SmartSite AI is a smart construction management platform with 25 modules, 7 roles and 54 permissions.`,
+      ar: `SmartSite AI منصة إدارة ذكية للمشاريع الإنشائية مع 25 وحدة و7 أدوار و54 صلاحية.`,
     },
   ),
   projectDoc(
@@ -483,9 +483,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "مساعد",
     ],
     {
-      fr: `TechHub est une plateforme e-learning (cours, quiz, certificats) avec un assistant IA qui combine RAG sur ChromaDB, Ollama et les analytics de la plateforme.`,
-      en: `TechHub is an e-learning platform (courses, quizzes, certificates) with an AI assistant combining RAG over ChromaDB, Ollama and platform analytics.`,
-      ar: `TechHub منصة تعلم إلكتروني (دورات، اختبارات، شهادات) مع مساعد ذكي يجمع بين RAG على ChromaDB وOllama وتحليلات المنصة.`,
+      fr: `TechHub est une plateforme d'apprentissage en ligne avec cours, quiz, certificats et un assistant RAG.`,
+      en: `TechHub is an e-learning platform with courses, quizzes, certificates and a RAG assistant.`,
+      ar: `TechHub منصة تعلم إلكتروني مع دورات واختبارات وشهادات ومساعد RAG.`,
     },
     1.1,
   ),
@@ -513,9 +513,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "تمويل",
     ],
     {
-      fr: `AquaSecure est une plateforme de surveillance du réseau national de l'eau. Ghada a développé le module projets et financements ainsi qu'un assistant RAG avec tool calling et RBAC, propulsé par Groq.`,
-      en: `AquaSecure is a national water network monitoring platform. Ghada developed the project and financing module plus a RAG assistant with tool calling and RBAC, powered by Groq.`,
-      ar: `AquaSecure منصة لمراقبة شبكة المياه الوطنية. طورت غادة وحدة المشاريع والتمويل ومساعد RAG مع استدعاء أدوات وصلاحيات، مدعوماً بـGroq.`,
+      fr: `AquaSecure est une plateforme de surveillance du réseau national de l'eau avec financement de projets et un assistant IA.`,
+      en: `AquaSecure is a national water network monitoring platform with project financing and an AI assistant.`,
+      ar: `AquaSecure منصة لمراقبة شبكة المياه الوطنية مع تمويل المشاريع ومساعد ذكي.`,
     },
   ),
   projectDoc(
@@ -545,9 +545,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "أنطولوجيا",
     ],
     {
-      fr: `SolarX est une plateforme énergétique sémantique : ontologie OWL 2 dans Protégé, triplestore Apache Jena Fuseki et pipeline NLP-vers-SPARQL avec spaCy.`,
-      en: `SolarX is a semantic energy platform: an OWL 2 ontology in Protégé, an Apache Jena Fuseki triple store and an NLP-to-SPARQL pipeline with spaCy.`,
-      ar: `SolarX منصة طاقة دلالية: أنطولوجيا OWL 2 في Protégé ومخزن ثلاثي Apache Jena Fuseki ومسار تحويل اللغة الطبيعية إلى SPARQL باستخدام spaCy.`,
+      fr: `SolarX est une plateforme énergétique sémantique avec une ontologie OWL 2 et des requêtes de langage naturel vers SPARQL.`,
+      en: `SolarX is a semantic smart grid platform with an OWL 2 ontology and NLP-to-SPARQL queries.`,
+      ar: `SolarX منصة شبكة طاقة ذكية دلالية مع أنطولوجيا OWL 2 واستعلامات من اللغة الطبيعية إلى SPARQL.`,
     },
   ),
   projectDoc(
@@ -576,9 +576,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "توصية",
     ],
     {
-      fr: `HackFlow est une plateforme de gestion de hackathons avec rôles multiples, réservations sécurisées et recommandations d'ateliers basées sur scikit-learn.`,
-      en: `HackFlow is a hackathon management platform with multiple roles, secure bookings and scikit-learn workshop recommendations.`,
-      ar: `HackFlow منصة إدارة هاكاثونات بأدوار متعددة وحجوزات آمنة وتوصيات ورش عمل باستخدام scikit-learn.`,
+      fr: `HackFlow est une plateforme multi-rôles de hackathons avec réservations sécurisées et recommandations ML.`,
+      en: `HackFlow is a multi-role hackathon platform with secure bookings and ML recommendations.`,
+      ar: `HackFlow منصة هاكاثونات متعددة الأدوار مع حجوزات آمنة وتوصيات ML.`,
     },
   ),
   {
@@ -604,7 +604,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "أعمال",
     ],
     content: {
-      fr: `Ghada a construit six projets qui montrent sa polyvalence : SkinBeauty (microservices, Keycloak, Stripe et RAG), SmartSite AI (25 modules, 7 rôles, 54 permissions), TechHub (e-learning avec assistant RAG), AquaSecure (surveillance de l'eau, Groq et tool calling), SolarX (ontologie OWL 2 et NLP-vers-SPARQL) et HackFlow (hackathons et recommandations ML). Du modèle au frontend, chaque projet va jusqu'à une application utilisable.`,
+      fr: `Ghada a construit six projets qui montrent sa polyvalence : SkinBeauty (microservices, Keycloak, Stripe et RAG), SmartSite AI (25 modules, 7 rôles, 54 permissions), TechHub (apprentissage en ligne avec assistant RAG), AquaSecure (surveillance de l'eau, Groq et tool calling), SolarX (ontologie OWL 2 et NLP vers SPARQL) et HackFlow (hackathons et recommandations ML). Du modèle au frontend, chaque projet va jusqu'à une application utilisable.`,
       en: `Ghada built six projects that show her versatility: SkinBeauty (microservices, Keycloak, Stripe and RAG), SmartSite AI (25 modules, 7 roles, 54 permissions), TechHub (e-learning with a RAG assistant), AquaSecure (water monitoring, Groq and tool calling), SolarX (OWL 2 ontology and NLP-to-SPARQL) and HackFlow (hackathons and ML recommendations). From model to frontend, each project goes all the way to a usable application.`,
       ar: `أنجزت غادة ستة مشاريع تُظهر تعدديتها: SkinBeauty (خدمات مصغرة وKeycloak وStripe وRAG)، SmartSite AI (25 وحدة و7 أدوار و54 صلاحية)، TechHub (تعلم إلكتروني بمساعد RAG)، AquaSecure (مراقبة المياه وGroq واستدعاء أدوات)، SolarX (أنطولوجيا OWL 2 وتحويل NLP إلى SPARQL)، وHackFlow (هاكاثونات وتوصيات ML). من النموذج إلى الواجهة، كل مشروع يصل إلى تطبيق قابل للاستخدام.`,
     },

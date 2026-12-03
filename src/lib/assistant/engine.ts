@@ -327,7 +327,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   projects: {
     fr: {
       text: () =>
-        `Voici ${projects.length} projets sélectionnés :\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.description}`).join("\n")}\n\nDis-moi le nom d'un projet et je te donne les détails.`,
+        `Voici ${projects.length} projets sélectionnés :\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.descriptionFr || p.description}`).join("\n")}\n\nDis-moi le nom d'un projet et je te donne les détails.`,
       suggestions: [
         { label: "SkinBeauty", prompt: "Parle-moi de SkinBeauty" },
         { label: "SmartSite AI", prompt: "Parle-moi de SmartSite AI" },
@@ -347,7 +347,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     ar: {
       text: () =>
-        `إليك ${projects.length} مشاريع مختارة:\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.description}`).join("\n")}\n\nقل لي اسم مشروع وسأعطيك التفاصيل.`,
+        `إليك ${projects.length} مشاريع مختارة:\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.descriptionAr || p.description}`).join("\n")}\n\nقل لي اسم مشروع وسأعطيك التفاصيل.`,
       suggestions: [
         { label: "SkinBeauty", prompt: "حدثني عن SkinBeauty" },
         { label: "SmartSite AI", prompt: "حدثني عن SmartSite AI" },
