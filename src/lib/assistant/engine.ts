@@ -182,7 +182,7 @@ const projectAnswerFor = (query: string, lang: Lang): string | null => {
     );
   });
   if (!match) return null;
-  
+
   const label = { fr: "Projet", en: "Project", ar: "مشروع" }[lang];
   const highlights = { fr: "Points clés", en: "Highlights", ar: "أبرز النقاط" }[lang];
   const caseLabels = {
@@ -210,16 +210,51 @@ const projectAnswerFor = (query: string, lang: Lang): string | null => {
   }[lang];
   const separator = lang === "fr" ? " : " : ": ";
   const stack = { fr: "Stack", en: "Stack", ar: "الأدوات" }[lang];
-  
+
   // Get localized content
-  const detail = lang === "fr" ? (match.detailFr || match.detail) : lang === "ar" ? (match.detailAr || match.detail) : match.detail;
-  const highlightsList = lang === "fr" ? (match.highlightsFr || match.highlights) : lang === "ar" ? (match.highlightsAr || match.highlights) : match.highlights;
-  const challenge = lang === "fr" ? (match.challengeFr || match.challenge) : lang === "ar" ? (match.challengeAr || match.challenge) : match.challenge;
-  const contribution = lang === "fr" ? (match.contributionFr || match.contribution) : lang === "ar" ? (match.contributionAr || match.contribution) : match.contribution;
-  const workflow = lang === "fr" ? (match.workflowFr || match.workflow) : lang === "ar" ? (match.workflowAr || match.workflow) : match.workflow;
-  const outcome = lang === "fr" ? (match.outcomeFr || match.outcome) : lang === "ar" ? (match.outcomeAr || match.outcome) : match.outcome;
-  const status = lang === "fr" ? (match.statusFr || match.status) : lang === "ar" ? (match.statusAr || match.status) : match.status;
-  
+  const detail =
+    lang === "fr"
+      ? match.detailFr || match.detail
+      : lang === "ar"
+        ? match.detailAr || match.detail
+        : match.detail;
+  const highlightsList =
+    lang === "fr"
+      ? match.highlightsFr || match.highlights
+      : lang === "ar"
+        ? match.highlightsAr || match.highlights
+        : match.highlights;
+  const challenge =
+    lang === "fr"
+      ? match.challengeFr || match.challenge
+      : lang === "ar"
+        ? match.challengeAr || match.challenge
+        : match.challenge;
+  const contribution =
+    lang === "fr"
+      ? match.contributionFr || match.contribution
+      : lang === "ar"
+        ? match.contributionAr || match.contribution
+        : match.contribution;
+  const workflow =
+    lang === "fr"
+      ? match.workflowFr || match.workflow
+      : lang === "ar"
+        ? match.workflowAr || match.workflow
+        : match.workflow;
+  const outcome =
+    lang === "fr"
+      ? match.outcomeFr || match.outcome
+      : lang === "ar"
+        ? match.outcomeAr || match.outcome
+        : match.outcome;
+  const status =
+    lang === "fr"
+      ? match.statusFr || match.status
+      : lang === "ar"
+        ? match.statusAr || match.status
+        : match.status;
+
   const lines = [
     `**${label} · ${match.title} (${match.year})**`,
     detail,

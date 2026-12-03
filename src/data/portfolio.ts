@@ -104,7 +104,8 @@ export const projects: Project[] = [
     category: "Full Stack",
     year: "2026",
     description: "AI-powered skincare platform with a RAG chatbot and personalized routines.",
-    descriptionFr: "Plateforme de soins de la peau alimentée par l'IA avec un chatbot RAG et des routines personnalisées.",
+    descriptionFr:
+      "Plateforme de soins de la peau alimentée par l'IA avec un chatbot RAG et des routines personnalisées.",
     descriptionAr: "منصة عناية بالبشرة مدعومة بالذكاء الاصطناعي مع مساعد RAG وروتينات مخصصة.",
     detail:
       "A microservices skincare platform built with Spring Boot and NestJS services, a React frontend and a FastAPI AI layer. It combines OAuth 2.0 authentication with Keycloak, Stripe payments, an Ollama-backed RAG chatbot and personalized routine recommendations.",
@@ -202,14 +203,14 @@ export const projects: Project[] = [
       },
       {
         title: "Payer et notifier",
-        detail: "Stripe confirme la commande et les événements RabbitMQ maintiennent les autres services synchronisés.",
+        detail:
+          "Stripe confirme la commande et les événements RabbitMQ maintiennent les autres services synchronisés.",
       },
     ],
     workflowAr: [
       {
         title: "المصادقة مع Keycloak",
-        detail:
-          "يتم التحقق من رموز OAuth 2.0/OIDC عند بوابة API ونشرها إلى الخدمات.",
+        detail: "يتم التحقق من رموز OAuth 2.0/OIDC عند بوابة API ونشرها إلى الخدمات.",
       },
       {
         title: "تقديم تجربة المنتج",
@@ -218,8 +219,7 @@ export const projects: Project[] = [
       },
       {
         title: "استشارة مساعد RAG",
-        detail:
-          "FastAPI يسترجع محتوى العناية بالبشرة ذي الصلة ثم Ollama يولد إجابة مؤسسة.",
+        detail: "FastAPI يسترجع محتوى العناية بالبشرة ذي الصلة ثم Ollama يولد إجابة مؤسسة.",
       },
       {
         title: "الدفع والإشعار",
@@ -346,7 +346,8 @@ export const projects: Project[] = [
       },
       {
         title: "Appliquer la matrice RBAC",
-        detail: "7 rôles et 54 permissions décident de ce que chaque tableau de bord et endpoint peut faire.",
+        detail:
+          "7 rôles et 54 permissions décident de ce que chaque tableau de bord et endpoint peut faire.",
       },
       {
         title: "Livrer en continu",
@@ -357,13 +358,11 @@ export const projects: Project[] = [
     workflowAr: [
       {
         title: "نمذجة المجال",
-        detail:
-          "المشاريع والمشتريات والمخزون وحوادث QHSE تصبح وحدات NestJS معزولة.",
+        detail: "المشاريع والمشتريات والمخزون وحوادث QHSE تصبح وحدات NestJS معزولة.",
       },
       {
         title: "إقفال الأبواب",
-        detail:
-          "Argon2id وJWT و2FA OTP وreCAPTCHA والحماية من القوة الغاشمة تحرس كل نقطة دخول.",
+        detail: "Argon2id وJWT و2FA OTP وreCAPTCHA والحماية من القوة الغاشمة تحرس كل نقطة دخول.",
       },
       {
         title: "تطبيق مصفوفة RBAC",
@@ -371,8 +370,7 @@ export const projects: Project[] = [
       },
       {
         title: "الشحن المستمر",
-        detail:
-          "صور Docker وGitHub Actions تحافظ على بناءات قابلة للتكرار من الالتزام إلى النشر.",
+        detail: "صور Docker وGitHub Actions تحافظ على بناءات قابلة للتكرار من الالتزام إلى النشر.",
       },
     ],
     outcome:
@@ -403,7 +401,8 @@ export const projects: Project[] = [
     category: "AI/ML",
     year: "2026",
     description: "E-learning platform with courses, quizzes, certificates and a RAG assistant.",
-    descriptionFr: "Plateforme d'apprentissage en ligne avec cours, quiz, certificats et un assistant RAG.",
+    descriptionFr:
+      "Plateforme d'apprentissage en ligne avec cours, quiz, certificats et un assistant RAG.",
     descriptionAr: "منصة تعلم إلكتروني مع دورات واختبارات وشهادات ومساعد RAG.",
     detail:
       "An e-learning management platform built with Angular, NestJS and MongoDB Atlas. Beyond course management, quizzes and certificates, it ships an AI assistant that combines RAG over ChromaDB with Ollama and platform analytics to answer learner questions.",
@@ -486,7 +485,8 @@ export const projects: Project[] = [
       },
       {
         title: "Récupérer le contexte fondé",
-        detail: "Une question d'apprenant extrait le matériel de cours correspondant avant la génération.",
+        detail:
+          "Une question d'apprenant extrait le matériel de cours correspondant avant la génération.",
       },
       {
         title: "Ajouter les signaux de la plateforme",
@@ -509,8 +509,7 @@ export const projects: Project[] = [
       },
       {
         title: "إضافة إشارات المنصة",
-        detail:
-          "NestJS يوفر الاختبارات والتقدم والتحليلات حتى تناسب الإجابة وضع المتعلم.",
+        detail: "NestJS يوفر الاختبارات والتقدم والتحليلات حتى تناسب الإجابة وضع المتعلم.",
       },
       {
         title: "الإجابة مع Ollama",
@@ -546,7 +545,8 @@ export const projects: Project[] = [
     category: "Web Apps",
     year: "2026",
     description: "National water network monitoring with project financing and an AI assistant.",
-    descriptionFr: "Surveillance du réseau national de l'eau avec financement de projets et un assistant IA.",
+    descriptionFr:
+      "Surveillance du réseau national de l'eau avec financement de projets et un assistant IA.",
     descriptionAr: "مراقبة شبكة المياه الوطنية مع تمويل المشاريع ومساعد ذكي.",
     detail:
       "A Laravel 12 and MySQL platform for monitoring the national water network. I developed the project and financing management module and an AI assistant using RAG, tool calling and RBAC, with a Groq API model behind a Tailwind CSS interface.",
@@ -615,11 +615,13 @@ export const projects: Project[] = [
     workflowFr: [
       {
         title: "Suivre les projets et budgets",
-        detail: "Laravel 12 modélise les projets, les plans de financement et leur cycle de vie dans MySQL.",
+        detail:
+          "Laravel 12 modélise les projets, les plans de financement et leur cycle de vie dans MySQL.",
       },
       {
         title: "Vérifier les permissions",
-        detail: "RBAC décide quels enregistrements un utilisateur — et donc l'assistant — peut lire.",
+        detail:
+          "RBAC décide quels enregistrements un utilisateur — et donc l'assistant — peut lire.",
       },
       {
         title: "Récupérer et appeler les outils",
@@ -628,7 +630,8 @@ export const projects: Project[] = [
       },
       {
         title: "Répondre avec Groq",
-        detail: "Une inférence rapide transforme le contexte fondé en une réponse claire dans le tableau de bord.",
+        detail:
+          "Une inférence rapide transforme le contexte fondé en une réponse claire dans le tableau de bord.",
       },
     ],
     workflowAr: [
@@ -642,8 +645,7 @@ export const projects: Project[] = [
       },
       {
         title: "استرجاع واستدعاء الأدوات",
-        detail:
-          "المساعد يسترجع المستندات ويستدعي أدوات للقراءة فقط للأرقام المنظمة.",
+        detail: "المساعد يسترجع المستندات ويستدعي أدوات للقراءة فقط للأرقام المنظمة.",
       },
       {
         title: "الاستجابة مع Groq",
@@ -678,8 +680,10 @@ export const projects: Project[] = [
     category: "AI/ML",
     year: "2025",
     description: "Semantic smart grid platform with an OWL 2 ontology and NLP-to-SPARQL queries.",
-    descriptionFr: "Plateforme énergétique sémantique avec une ontologie OWL 2 et des requêtes de langage naturel vers SPARQL.",
-    descriptionAr: "منصة شبكة طاقة ذكية دلالية مع أنطولوجيا OWL 2 واستعلامات من اللغة الطبيعية إلى SPARQL.",
+    descriptionFr:
+      "Plateforme énergétique sémantique avec une ontologie OWL 2 et des requêtes de langage naturel vers SPARQL.",
+    descriptionAr:
+      "منصة شبكة طاقة ذكية دلالية مع أنطولوجيا OWL 2 واستعلامات من اللغة الطبيعية إلى SPARQL.",
     detail:
       "A semantic energy platform built with Python, FastAPI and React 19. It models the smart grid with an OWL 2 ontology edited in Protégé, stores knowledge in Apache Jena Fuseki and translates natural-language questions into SPARQL with spaCy.",
     detailFr:
@@ -763,7 +767,8 @@ export const projects: Project[] = [
       },
       {
         title: "Traduire la question",
-        detail: "spaCy extrait les entités et l'intention, puis FastAPI construit une requête SPARQL.",
+        detail:
+          "spaCy extrait les entités et l'intention, puis FastAPI construit une requête SPARQL.",
       },
       {
         title: "Afficher la réponse",
@@ -816,7 +821,8 @@ export const projects: Project[] = [
     category: "Web Apps",
     year: "2025",
     description: "Multi-role hackathon platform with secure bookings and ML recommendations.",
-    descriptionFr: "Plateforme multi-rôles de hackathons avec réservations sécurisées et recommandations ML.",
+    descriptionFr:
+      "Plateforme multi-rôles de hackathons avec réservations sécurisées et recommandations ML.",
     descriptionAr: "منصة هاكاثونات متعددة الأدوار مع حجوزات آمنة وتوصيات ML.",
     detail:
       "A Django 5.2 platform for running hackathons: multi-role accounts, secure workshop bookings, REST APIs and ML-based workshop recommendations built with scikit-learn. Participants can also export their records as PDFs with fpdf2.",
@@ -893,15 +899,18 @@ export const projects: Project[] = [
     workflowFr: [
       {
         title: "Rejoindre avec un rôle",
-        detail: "Les comptes participant, organisateur et conférencier voient des tableaux de bord personnalisés.",
+        detail:
+          "Les comptes participant, organisateur et conférencier voient des tableaux de bord personnalisés.",
       },
       {
         title: "Réserver en toute sécurité",
-        detail: "Les transactions Django atomiques empêchent les doubles réservations sur les ateliers populaires.",
+        detail:
+          "Les transactions Django atomiques empêchent les doubles réservations sur les ateliers populaires.",
       },
       {
         title: "Recommander des ateliers",
-        detail: "scikit-learn classe les sessions à partir des intérêts et de la fréquentation précédente.",
+        detail:
+          "scikit-learn classe les sessions à partir des intérêts et de la fréquentation précédente.",
       },
       {
         title: "Exporter le dossier",
