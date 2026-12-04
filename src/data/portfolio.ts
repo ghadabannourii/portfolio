@@ -3,7 +3,7 @@ import portrait from "@/assets/ghada-portrait.webp";
 import banner from "@/assets/ghada-banner.webp";
 import skinbeautyImg from "@/assets/skinbeauty.png";
 import smartsiteImg from "@/assets/smartsite.png";
-import techhubImg from "@/assets/ai-assistant.png";
+import techhubImg from "@/assets/techHub.png";
 import aquasecureImg from "@/assets/aquasecure.png";
 import solarxImg from "@/assets/solarx.png";
 import hackflowImg from "@/assets/hackflow.png";
