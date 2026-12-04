@@ -1,6 +1,12 @@
 import aiAssistant from "@/assets/ai-assistant.png";
 import portrait from "@/assets/ghada-portrait.webp";
 import banner from "@/assets/ghada-banner.webp";
+import skinbeautyImg from "@/assets/skinbeauty.png";
+import smartsiteImg from "@/assets/smartsite.png";
+import techhubImg from "@/assets/ai-assistant.png";
+import aquasecureImg from "@/assets/aquasecure.png";
+import solarxImg from "@/assets/solarx.png";
+import hackflowImg from "@/assets/hackflow.png";
 
 /**
  * Single source of truth for the portfolio.
@@ -131,7 +137,7 @@ export const projects: Project[] = [
       "RAG",
       "Docker",
     ],
-    image: "/assets/projects/skinbeauty.svg",
+    image: skinbeautyImg,
     highlights: [
       "OAuth 2.0 / OIDC with Keycloak",
       "Stripe checkout and webhooks",
@@ -275,7 +281,7 @@ export const projects: Project[] = [
       "GitHub Actions",
       "CI/CD",
     ],
-    image: "/assets/projects/smartsite.svg",
+    image: smartsiteImg,
     highlights: [
       "25 NestJS modules",
       "7 roles · 54 permissions",
@@ -422,7 +428,7 @@ export const projects: Project[] = [
       "RAG",
       "Docker",
     ],
-    image: aiAssistant,
+    image: techhubImg,
     highlights: [
       "Course, quiz and certificate workflows",
       "RAG assistant over ChromaDB",
@@ -556,7 +562,7 @@ export const projects: Project[] = [
       "منصة Laravel 12 وMySQL لمراقبة شبكة المياه الوطنية. طورت وحدة إدارة المشاريع والتمويل ومساعد ذكاء اصطناعي باستخدام RAG واستدعاء الأدوات وRBAC، مع نموذج Groq API خلف واجهة Tailwind CSS.",
     tags: ["Laravel", "MySQL", "Tailwind CSS", "Groq API", "RAG", "RBAC"],
     stack: ["Laravel", "MySQL", "Tailwind CSS", "Groq API", "RAG", "RBAC", "Docker"],
-    image: "/assets/projects/aquasecure.svg",
+    image: aquasecureImg,
     highlights: [
       "Project and financing management",
       "RAG + tool calling assistant",
@@ -701,7 +707,7 @@ export const projects: Project[] = [
       "SPARQL",
       "spaCy",
     ],
-    image: "/assets/projects/solarx.svg",
+    image: solarxImg,
     highlights: [
       "OWL 2 ontology in Protégé",
       "Apache Jena Fuseki triple store",
@@ -841,7 +847,7 @@ export const projects: Project[] = [
       "REST APIs",
       "fpdf2",
     ],
-    image: "/assets/projects/hackflow.svg",
+    image: hackflowImg,
     highlights: [
       "Multi-role hackathon workflows",
       "Secure workshop bookings",
