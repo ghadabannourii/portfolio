@@ -395,8 +395,54 @@ export const knowledgeBase: KnowledgeDoc[] = [
     },
   },
   projectDoc(
-    "project-skinbeauty",
+    "project-banking-platform",
     0,
+    [
+      "banking",
+      "bank",
+      "banque",
+      "banking platform",
+      "microservices",
+      "spring boot",
+      "spring",
+      "java",
+      "kafka",
+      "keycloak",
+      "oauth",
+      "jwt",
+      "rbac",
+      "gateway",
+      "ocr",
+      "paddleocr",
+      "kyc",
+      "scoring",
+      "credit",
+      "crédit",
+      "xgboost",
+      "shap",
+      "chatbot",
+      "langchain",
+      "rag",
+      "docker",
+      "excellia",
+      "stage",
+      "internship",
+      "virement",
+      "مصرفية",
+      "بنك",
+      "قرض",
+      "تدقيق",
+    ],
+    {
+      fr: `La Digital Banking Platform (2026) est une plateforme bancaire en microservices construite chez Excellia Solutions : 15 services Spring Boot, 3 services IA (OCR, scoring crédit, chatbot RAG) et 22 conteneurs Docker orchestrés.`,
+      en: `The Digital Banking Platform (2026) is a microservices banking platform built at Excellia Solutions: 15 Spring Boot services, 3 AI services (OCR, credit scoring, RAG chatbot) and 22 orchestrated Docker containers.`,
+      ar: `المنصة المصرفية الرقمية (2026) منصة مصرفية تعتمد على الخدمات المصغرة بُنيت في Excellia Solutions: 15 خدمة Spring Boot و3 خدمات ذكاء اصطناعي (OCR، تقييم الائتمان، محادثة RAG) و22 حاوية Docker منسقة.`,
+    },
+    1.3,
+  ),
+  projectDoc(
+    "project-skinbeauty",
+    1,
     [
       "skinbeauty",
       "skin",
@@ -428,7 +474,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
   ),
   projectDoc(
     "project-smartsite",
-    1,
+    2,
     [
       "smartsite",
       "smart site",
@@ -459,7 +505,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
   ),
   projectDoc(
     "project-techhub",
-    2,
+    3,
     [
       "techhub",
       "tech hub",
@@ -491,7 +537,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
   ),
   projectDoc(
     "project-aquasecure",
-    3,
+    4,
     [
       "aquasecure",
       "aqua",
@@ -520,7 +566,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
   ),
   projectDoc(
     "project-solarx",
-    4,
+    5,
     [
       "solarx",
       "solar",
@@ -552,7 +598,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
   ),
   projectDoc(
     "project-hackflow",
-    5,
+    6,
     [
       "hackflow",
       "hackathon",
@@ -604,9 +650,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "أعمال",
     ],
     content: {
-      fr: `Ghada a construit six projets qui montrent sa polyvalence : SkinBeauty (microservices, Keycloak, Stripe et RAG), SmartSite AI (25 modules, 7 rôles, 54 permissions), TechHub (apprentissage en ligne avec assistant RAG), AquaSecure (surveillance de l'eau, Groq et tool calling), SolarX (ontologie OWL 2 et NLP vers SPARQL) et HackFlow (hackathons et recommandations ML). Du modèle au frontend, chaque projet va jusqu'à une application utilisable.`,
-      en: `Ghada built six projects that show her versatility: SkinBeauty (microservices, Keycloak, Stripe and RAG), SmartSite AI (25 modules, 7 roles, 54 permissions), TechHub (e-learning with a RAG assistant), AquaSecure (water monitoring, Groq and tool calling), SolarX (OWL 2 ontology and NLP-to-SPARQL) and HackFlow (hackathons and ML recommendations). From model to frontend, each project goes all the way to a usable application.`,
-      ar: `أنجزت غادة ستة مشاريع تُظهر تعدديتها: SkinBeauty (خدمات مصغرة وKeycloak وStripe وRAG)، SmartSite AI (25 وحدة و7 أدوار و54 صلاحية)، TechHub (تعلم إلكتروني بمساعد RAG)، AquaSecure (مراقبة المياه وGroq واستدعاء أدوات)، SolarX (أنطولوجيا OWL 2 وتحويل NLP إلى SPARQL)، وHackFlow (هاكاثونات وتوصيات ML). من النموذج إلى الواجهة، كل مشروع يصل إلى تطبيق قابل للاستخدام.`,
+      fr: `Ghada a construit sept projets qui montrent sa polyvalence : la Digital Banking Platform (15 microservices Spring Boot, OCR, scoring crédit XGBoost/SHAP et chatbot RAG chez Excellia Solutions), SkinBeauty (microservices, Keycloak, Stripe et RAG), SmartSite AI (25 modules, 7 rôles, 54 permissions), TechHub (apprentissage en ligne avec assistant RAG), AquaSecure (surveillance de l'eau, Groq et tool calling), SolarX (ontologie OWL 2 et NLP vers SPARQL) et HackFlow (hackathons et recommandations ML). Du modèle au frontend, chaque projet va jusqu'à une application utilisable.`,
+      en: `Ghada built seven projects that show her versatility: the Digital Banking Platform (15 Spring Boot microservices, OCR, XGBoost/SHAP credit scoring and a RAG chatbot at Excellia Solutions), SkinBeauty (microservices, Keycloak, Stripe and RAG), SmartSite AI (25 modules, 7 roles, 54 permissions), TechHub (e-learning with a RAG assistant), AquaSecure (water monitoring, Groq and tool calling), SolarX (OWL 2 ontology and NLP-to-SPARQL) and HackFlow (hackathons and ML recommendations). From model to frontend, each project goes all the way to a usable application.`,
+      ar: `أنجزت غادة سبعة مشاريع تُظهر تعدديتها: المنصة المصرفية الرقمية (15 خدمة Spring Boot وOCR وتصنييم ائتماني XGBoost/SHAP ومحادثة RAG في Excellia Solutions)، SkinBeauty (خدمات مصغرة وKeycloak وStripe وRAG)، SmartSite AI (25 وحدة و7 أدوار و54 صلاحية)، TechHub (تعلم إلكتروني بمساعد RAG)، AquaSecure (مراقبة المياه وGroq واستدعاء أدوات)، SolarX (أنطولوجيا OWL 2 وتحويل NLP إلى SPARQL)، وHackFlow (هاكاثونات وتوصيات ML). من النموذج إلى الواجهة، كل مشروع يصل إلى تطبيق قابل للاستخدام.`,
     },
   },
   {

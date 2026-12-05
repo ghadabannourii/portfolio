@@ -375,6 +375,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
       text: () =>
         `Voici ${projects.length} projets sélectionnés :\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.descriptionFr || p.description}`).join("\n")}\n\nDis-moi le nom d'un projet et je te donne les détails.`,
       suggestions: [
+        { label: "Digital Banking Platform", prompt: "Parle-moi de la Digital Banking Platform" },
         { label: "SkinBeauty", prompt: "Parle-moi de SkinBeauty" },
         { label: "SmartSite AI", prompt: "Parle-moi de SmartSite AI" },
         { label: "TechHub", prompt: "Parle-moi de TechHub" },
@@ -385,6 +386,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
       text: () =>
         `Here are ${projects.length} selected projects:\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.description}`).join("\n")}\n\nTell me a project name and I'll give you the details.`,
       suggestions: [
+        { label: "Digital Banking Platform", prompt: "Tell me about the Digital Banking Platform" },
         { label: "SkinBeauty", prompt: "Tell me about SkinBeauty" },
         { label: "SmartSite AI", prompt: "Tell me about SmartSite AI" },
         { label: "TechHub", prompt: "Tell me about TechHub" },
@@ -395,6 +397,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
       text: () =>
         `إليك ${projects.length} مشاريع مختارة:\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.descriptionAr || p.description}`).join("\n")}\n\nقل لي اسم مشروع وسأعطيك التفاصيل.`,
       suggestions: [
+        { label: "المنصة المصرفية", prompt: "حدثني عن المنصة المصرفية الرقمية" },
         { label: "SkinBeauty", prompt: "حدثني عن SkinBeauty" },
         { label: "SmartSite AI", prompt: "حدثني عن SmartSite AI" },
         { label: "TechHub", prompt: "حدثني عن TechHub" },

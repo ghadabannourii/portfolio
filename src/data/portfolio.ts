@@ -1,6 +1,7 @@
 import aiAssistant from "@/assets/ai-assistant.png";
 import portrait from "@/assets/ghada-portrait.webp";
 import banner from "@/assets/ghada-banner.webp";
+import bankingPlatformImg from "@/assets/banking_platform.png";
 import skinbeautyImg from "@/assets/skinbeauty.png";
 import smartsiteImg from "@/assets/smartsite.png";
 import techhubImg from "@/assets/techHub.png";
@@ -100,10 +101,214 @@ export type Project = {
 };
 
 /**
- * Six projects listed in the CV. Years are indicative where the CV does not
- * specify a date — correct them here if needed, everything else updates with it.
+ * Seven projects: the six listed in the CV plus the Excellia Solutions banking
+ * platform built during the 2026 summer internship. Years are indicative where
+ * the CV does not specify a date — correct them here if needed, everything else
+ * updates with it.
  */
 export const projects: Project[] = [
+  {
+    id: "banking-platform",
+    title: "Digital Banking Platform",
+    category: "Full Stack",
+    year: "2026",
+    description:
+      "Microservices banking platform with 15 Spring Boot services, 3 AI services and 22 orchestrated Docker containers.",
+    descriptionFr:
+      "Plateforme bancaire en microservices avec 15 services Spring Boot, 3 services IA et 22 conteneurs Docker orchestrés.",
+    descriptionAr:
+      "منصة مصرفية تعتمد على الخدمات المصغرة مع 15 خدمة Spring Boot و3 خدمات ذكاء اصطناعي و22 حاوية Docker.",
+    detail:
+      "A modern digital banking platform built on a microservices architecture with integrated AI. Three distinct spaces — Client, Agent and Admin — with automatic OCR document processing, ML credit scoring and an intelligent chatbot.",
+    detailFr:
+      "Plateforme bancaire digitale moderne basée sur une architecture microservices avec intelligence artificielle intégrée. Trois espaces distincts (Client, Agent, Admin) avec OCR automatique, scoring crédit ML et chatbot intelligent.",
+    detailAr:
+      "منصة مصرفية رقمية حديثة مبنية على بنية خدمات مصغرة مع ذكاء اصطناعي مدمج. ثلاثة فضاءات متميزة (عميل، وسيط، مسؤول) مع معالجة OCR تلقائية وتصنييم ائتماني ML ومحادثة ذكية.",
+    tags: ["Spring Boot", "Kafka", "Keycloak", "React", "XGBoost", "RAG", "Docker"],
+    stack: [
+      "Java",
+      "Spring Boot",
+      "Kafka",
+      "Keycloak",
+      "React",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "XGBoost",
+      "SHAP",
+      "LangChain",
+      "RAG",
+      "PaddleOCR",
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+      "MinIO",
+      "Docker Compose",
+      "JWT",
+      "OAuth 2.0 / OIDC",
+      "RBAC",
+      "Microservices",
+    ],
+    image: bankingPlatformImg,
+    highlights: [
+      "15 microservices + 3 AI services",
+      "22 Docker containers orchestrated",
+      "OCR, credit scoring and RAG chatbot",
+      "Keycloak OAuth2/OIDC behind an API Gateway",
+    ],
+    highlightsFr: [
+      "15 microservices + 3 services IA",
+      "22 conteneurs Docker orchestrés",
+      "OCR, scoring crédit et chatbot RAG",
+      "Keycloak OAuth2/OIDC derrière un API Gateway",
+    ],
+    highlightsAr: [
+      "15 خدمة مصغرة + 3 خدمات ذكاء اصطناعي",
+      "22 حاوية Docker منسقة",
+      "OCR وتصنييم ائتماني ومحادثة RAG",
+      "Keycloak OAuth2/OIDC خلف بوابة API",
+    ],
+    challenge:
+      "Orchestrating 22 Docker containers with complex inter-service dependencies; keeping distributed transactions consistent between microservices; making AI decisions explainable for agents; and securing 15 microservices through a centralized API Gateway.",
+    challengeFr:
+      "Orchestrer 22 conteneurs Docker avec des dépendances complexes ; gérer les transactions distribuées entre microservices ; rendre les décisions IA explicables pour les agents ; sécuriser 15 microservices via un API Gateway centralisé.",
+    challengeAr:
+      "تنسيق 22 حاوية Docker مع تبعيات معقدة بين الخدمات؛ ضمان اتساق المعاملات الموزعة بين الخدمات المصغرة؛ جعل قرارات الذكاء الاصطناعي قابلة للتفسير للوكلاء؛ وتأمين 15 خدمة عبر بوابة API مركزية.",
+    solution:
+      "15 microservices talking over REST for synchronous calls and Kafka for asynchronous events. The AI layer adds multilingual OCR (PaddleOCR FR/EN/AR), XGBoost credit scoring explained with SHAP and a RAG chatbot (LangChain + Llama 3.1 + ChromaDB) with 46 differentiated tools. Security runs through Keycloak OAuth2/OIDC, RS256 JWT, hierarchical RBAC and a MongoDB audit trail.",
+    solutionFr:
+      "15 microservices communiquant via REST (synchrone) et Kafka (asynchrone). La couche IA ajoute l'OCR multilingue (PaddleOCR FR/EN/AR), le scoring crédit XGBoost avec explicabilité SHAP et un chatbot RAG (LangChain + Llama 3.1 + ChromaDB) avec 46 outils différenciés. La sécurité passe par Keycloak OAuth2/OIDC, JWT RS256, un RBAC hiérarchique et un audit trail MongoDB.",
+    solutionAr:
+      "15 خدمة مصغرة تتواصل عبر REST للمزامنة وKafka للأحداث غير المتزامنة. تضيف طبقة الذكاء الاصطناعي معالجة OCR متعددة اللغات (PaddleOCR FR/EN/AR) وتصنييمائتماني XGBoost مع تفسير SHAP ومحادثة RAG (LangChain + Llama 3.1 + ChromaDB) مع 46 أداة متمايزة. وتمر الأمان عبر Keycloak OAuth2/OIDC وJWT RS256 وRBAC هرمي وسجل تدقيق في MongoDB.",
+    contribution:
+      "Backend: 15 Spring Boot microservices and 3 Python AI services (OCR, Scoring, Chatbot). Frontend: React 19 application with 40+ routes and optimistic state handling. DevOps: Docker orchestration of 22 containers with PostgreSQL, MongoDB, Kafka and Redis.",
+    contributionFr:
+      "Backend : 15 microservices Spring Boot + 3 services IA Python (OCR, Scoring, Chatbot). Frontend : application React 19 avec 40+ routes et gestion d'état optimiste. DevOps : orchestration Docker de 22 conteneurs avec PostgreSQL, MongoDB, Kafka, Redis.",
+    contributionAr:
+      "الخلفية: 15 خدمة Spring Boot و3 خدمات ذكاء اصطناعي بـPython (OCR، التقييم، المحادثة). الواجهة: تطبيق React 19 مع أكثر من 40 مساراً ومعالجة حالة تفاؤلية. DevOps: تنسيق Docker لـ22 حاوية مع PostgreSQL وMongoDB وKafka وRedis.",
+    workflow: [
+      {
+        title: "Authenticate",
+        detail:
+          "Keycloak issues the JWT, then the role decides between the Client, Agent and Admin spaces.",
+      },
+      {
+        title: "Call a service",
+        detail: "React → API Gateway → JWT validation → microservice → database.",
+      },
+      {
+        title: "Publish Kafka events",
+        detail:
+          'A transfer hits the "transactions" topic and triggers notification, audit and analytics.',
+      },
+      {
+        title: "Process documents with OCR",
+        detail: "Upload → MinIO → OCR service → extraction → validation → Kafka.",
+      },
+      {
+        title: "Score a credit request",
+        detail: "Request → feature computation → XGBoost → score + SHAP → decision.",
+      },
+    ],
+    workflowFr: [
+      {
+        title: "S'authentifier",
+        detail: "Keycloak délivre le JWT, puis le rôle décide de l'espace Client, Agent ou Admin.",
+      },
+      {
+        title: "Appeler un service",
+        detail: "React → Gateway → Validation JWT → Microservice → Database.",
+      },
+      {
+        title: "Publier les événements Kafka",
+        detail:
+          'Un virement part sur le topic "transactions" et déclenche notification, audit et analytics.',
+      },
+      {
+        title: "Traiter les documents en OCR",
+        detail: "Upload → MinIO → Service OCR → Extraction → Validation → Kafka.",
+      },
+      {
+        title: "Scorer une demande de crédit",
+        detail: "Demande → Calcul features → XGBoost → Score + SHAP → Décision.",
+      },
+    ],
+    workflowAr: [
+      {
+        title: "المصادقة",
+        detail: "يصدر Keycloak رمز JWT، ثم يحدد الدور الفضاء بين العميل والوسيط والمسؤول.",
+      },
+      {
+        title: "استدعاء خدمة",
+        detail: "React → بوابة API → التحقق من JWT → خدمة مصغرة → قاعدة بيانات.",
+      },
+      {
+        title: "نشر أحداث Kafka",
+        detail: 'ينتقل التحويل إلى موضوع "transactions" ويشغل الإشعار والتدقيق والتحليلات.',
+      },
+      {
+        title: "معالجة الوثائق بـOCR",
+        detail: "رفع → MinIO → خدمة OCR → استخراج → تحقق → Kafka.",
+      },
+      {
+        title: "تقييم طلب قرض",
+        detail: "طلب → حساب الخصائص → XGBoost → نقاط + SHAP → قرار.",
+      },
+    ],
+    outcome:
+      "15 microservices and 3 AI services operational, 22 containers orchestrated, 40+ frontend routes and 293 validated tests. KYC processing time cut by 80% thanks to OCR, and credit accuracy improved by 60% with ML.",
+    outcomeFr:
+      "15 microservices + 3 services IA opérationnels, 22 conteneurs orchestrés, 40+ routes frontend et 293 tests validés. Réduction de 80% du temps de traitement KYC (OCR) et amélioration de 60% de la précision crédit (ML).",
+    outcomeAr:
+      "15 خدمة مصغرة و3 خدمات ذكاء اصطناعي عاملة، و22 حاوية منسقة، وأكثر من 40 مساراً في الواجهة و293 اختباراً معتمداً. تقليص زمن معالجة KYC بنسبة 80% بفضل OCR وتحسين دقة الائتمان بنسبة 60% مع ML.",
+    status: "Summer internship completed · Excellia Solutions · July–September 2026",
+    statusFr: "Stage d'été terminé · Excellia Solutions · Juillet–Septembre 2026",
+    statusAr: "اكتمل التدريب الصيفي · Excellia Solutions · يوليو–سبتمبر 2026",
+    learnings: [
+      "Designing scalable, event-driven microservice architectures",
+      "Integrating ML models with explainability (SHAP)",
+      "Multi-layer security with Keycloak and an API Gateway",
+      "Complex Docker orchestration with healthchecks",
+      "Running a full-stack project autonomously",
+    ],
+    learningsFr: [
+      "Architecture microservices scalable et event-driven",
+      "Intégration de modèles ML avec explicabilité (SHAP)",
+      "Sécurité multi-couches avec Keycloak et API Gateway",
+      "Orchestration Docker complexe avec healthchecks",
+      "Gestion d'un projet full-stack en autonomie",
+    ],
+    learningsAr: [
+      "تصميم بنية خدمات مصغرة قابلة للتوسع وتعتمد على الأحداث",
+      "دمج نماذج التعلم الآلي مع إمكانية التفسير (SHAP)",
+      "أمان متعدد الطبقات مع Keycloak وبوابة API",
+      "تنسيق Docker معقد مع فحوصات الصحة",
+      "إدارة مشروع متكامل من البداية إلى النهاية باستقلالية",
+    ],
+    architecture: {
+      frontend: "React 19 + TypeScript, 40+ routes, optimistic state handling",
+      backend:
+        "15 Spring Boot 3.5 microservices + 3 Python/FastAPI AI services behind Spring Cloud Gateway",
+      database: "PostgreSQL, MongoDB, Redis, MinIO and the Kafka event bus (20+ topics)",
+      infrastructure:
+        "22 Docker containers with healthchecks, Keycloak OAuth2/OIDC, MongoDB audit trail",
+    },
+    architectureFr: {
+      frontend: "React 19 + TypeScript, 40+ routes, gestion d'état optimiste",
+      backend:
+        "15 microservices Spring Boot 3.5 + 3 services IA Python/FastAPI derrière Spring Cloud Gateway",
+      database: "PostgreSQL, MongoDB, Redis, MinIO et l'event bus Kafka (20+ topics)",
+      infrastructure:
+        "22 conteneurs Docker avec healthchecks, Keycloak OAuth2/OIDC, audit trail MongoDB",
+    },
+    architectureAr: {
+      frontend: "React 19 + TypeScript، أكثر من 40 مساراً، معالجة حالة تفاؤلية",
+      backend:
+        "15 خدمة Spring Boot 3.5 + 3 خدمات ذكاء اصطناعي Python/FastAPI خلف Spring Cloud Gateway",
+      database: "PostgreSQL وMongoDB وRedis وMinIO وناقل أحداث Kafka (أكثر من 20 موضوعاً)",
+      infrastructure: "22 حاوية Docker مع فحوصات الصحة، Keycloak OAuth2/OIDC، سجل تدقيق MongoDB",
+    },
+  },
   {
     id: "skinbeauty",
     title: "SkinBeauty",
@@ -986,6 +1191,7 @@ export const skillGroups: { title: string; items: string[] }[] = [
   {
     title: "Backend",
     items: [
+      "Java",
       "Spring Boot",
       "NestJS",
       "Express.js",
@@ -1007,6 +1213,8 @@ export const skillGroups: { title: string; items: string[] }[] = [
       "MongoDB Atlas",
       "MySQL",
       "PostgreSQL",
+      "Redis",
+      "MinIO",
       "SQLite",
       "ChromaDB",
       "Apache Jena Fuseki",
@@ -1024,6 +1232,7 @@ export const skillGroups: { title: string; items: string[] }[] = [
       "OCR",
       "PaddleOCR",
       "RAG",
+      "LangChain",
       "Ollama",
       "Groq API",
       "scikit-learn",

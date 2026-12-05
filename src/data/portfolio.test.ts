@@ -23,8 +23,9 @@ describe("portfolio data integrity", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("contains the six projects listed in the CV with their stack", () => {
+  it("contains the seven projects of the portfolio with their stack", () => {
     expect(projects.map((project) => project.id)).toEqual([
+      "banking-platform",
       "skinbeauty",
       "smartsite",
       "techhub",
