@@ -75,6 +75,70 @@ export function preferredLang(): Lang {
   return "en";
 }
 
+/**
+ * English technical vocabulary that must keep its English pronunciation inside
+ * a French answer — the rest of the sentence stays on the visitor's voice.
+ */
+const TECH_TERMS = new Set(
+  `ai ml llm rag gpt ocr api rest graphql json yaml xml sql nosql nosql css html npm git github
+   react angular vue svelte next nuxt node nestjs express spring boot springboot keycloak kafka
+   redis minio docker kubernetes helm jenkins nginx apache postgres postgresql mongodb mysql
+   python java javascript typescript fastapi flask django langchain chromadb paddleocr xgboost shap
+   frontend backend fullstack microservices microservice jwt oauth oidc rbac bearer scraping
+   dockercompose jupyter colab pytorch tensorflow transformers embeddings vector vectorise
+   ci cd devops cloud aws azure gcp firebase curl bash shell linux ubuntu windows`.split(/\s+/),
+);
+
+/** One run of text spoken by a single voice. `latin` means "English voice". */
+export type SpeechSegment = { text: string; latin: boolean };
+
+const isTechToken = (token: string): boolean => {
+  const bare = token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+  if (!bare) return false;
+  // A pure number (a year, a count) is read by the local voice, not the English one.
+  if (!/\p{L}/u.test(bare)) return false;
+  if (TECH_TERMS.has(bare.toLowerCase())) return true;
+  if (/\d/.test(bare)) return true; // p5, xgboost2, node20
+  if (/^[A-Z0-9]{2,}$/.test(bare)) return true; // JWT, OCR, API, PFE
+  if (/[a-z][A-Z]/.test(bare)) return true; // XGBoost, SpringBoot
+  if (/^[A-Za-z]+[.#/+][A-Za-z0-9.#/+]*$/.test(bare)) return true; // Node.js, ci/cd
+  return bare.includes("-"); // spring-boot, full-stack
+};
+
+const hasArabic = (token: string) => /[\p{Script=Arabic}]/u.test(token);
+const hasLatin = (token: string) => /[\p{Script=Latin}]/u.test(token);
+
+/**
+ * Split a cleaned sentence into voice runs: Arabic words stay on the Arabic
+ * voice, English technical terms are handed to the English voice, and ordinary
+ * French words keep the French voice.
+ */
+export function splitByVoice(text: string, lang: Lang): SpeechSegment[] {
+  if (lang === "en") return [{ text, latin: true }];
+
+  const segments: SpeechSegment[] = [];
+  const push = (raw: string, latin: boolean) => {
+    if (!raw) return;
+    const last = segments[segments.length - 1];
+    if (last && last.latin === latin) last.text += raw;
+    else segments.push({ text: raw, latin });
+  };
+
+  for (const match of text.matchAll(/\s*\S+/gu)) {
+    const token = match[0];
+    const bare = token.trim();
+    // Punctuation-only tokens follow the voice of the word they follow.
+    const latin =
+      /[\p{L}\p{N}]/u.test(bare) === false
+        ? (segments[segments.length - 1]?.latin ?? lang === "ar")
+        : lang === "ar"
+          ? !hasArabic(bare) && hasLatin(bare)
+          : isTechToken(bare);
+    push(token, latin);
+  }
+  return segments.filter((segment) => /[\p{L}\p{N}]/u.test(segment.text));
+}
+
 function configureUtterance(
   text: string,
   lang: Lang,
@@ -100,12 +164,30 @@ export function createUtterance(
   return configureUtterance(cleanForSpeech(text), lang, rate, voice);
 }
 
-/** Build one utterance per sentence, ready to be queued in order. */
+/**
+ * Build one utterance per sentence, ready to be queued in order.
+ *
+ * When an English `latinVoice` is supplied, each sentence is further split
+ * into voice runs: technical terms (React, JWT, Docker…) are spoken by the
+ * English voice while the surrounding French/Arabic words keep the visitor's
+ * voice — so the model names are pronounced correctly in every language.
+ */
 export function createUtterances(
   text: string,
   lang: Lang,
   rate: number,
   voice?: SpeechSynthesisVoice,
+  latinVoice?: SpeechSynthesisVoice,
 ): SpeechSynthesisUtterance[] {
-  return splitSentences(text).map((sentence) => configureUtterance(sentence, lang, rate, voice));
+  const sentences = splitSentences(text);
+  if (!latinVoice || latinVoice === voice || lang === "en") {
+    return sentences.map((sentence) => configureUtterance(sentence, lang, rate, voice));
+  }
+  return sentences.flatMap((sentence) =>
+    splitByVoice(sentence, lang).map((segment) =>
+      segment.latin
+        ? configureUtterance(segment.text, "en", rate, latinVoice)
+        : configureUtterance(segment.text, lang, rate, voice),
+    ),
+  );
 }

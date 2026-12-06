@@ -5,6 +5,7 @@ import {
   hasVoiceFor,
   pickVoice,
   preferredLang,
+  splitByVoice,
   splitSentences,
   SPEECH_LOCALE,
 } from "./speech";
@@ -109,6 +110,89 @@ describe("createUtterances", () => {
     expect(utterances[0]?.pitch).toBe(1.12);
     expect(utterances[0]?.rate).toBe(1.04);
     expect(utterances[0]?.volume).toBe(1);
+  });
+
+  it("hands technical terms to the English voice, the rest to the local voice", () => {
+    class UtteranceStub {
+      text: string;
+      lang = "";
+      pitch = 1;
+      rate = 1;
+      volume = 1;
+      voice?: SpeechSynthesisVoice;
+      constructor(text: string) {
+        this.text = text;
+      }
+    }
+    vi.stubGlobal("SpeechSynthesisUtterance", UtteranceStub);
+
+    const french = voice("fr-FR", true, "Microsoft Hortense");
+    const english = voice("en-US", false, "Google US English");
+    const utterances = createUtterances(
+      "Elle utilise React et Docker.",
+      "fr",
+      1.04,
+      french,
+      english,
+    );
+
+    const tech = utterances.filter((item) => item.voice === english);
+    const local = utterances.filter((item) => item.voice === french);
+    expect(tech.length).toBeGreaterThan(0);
+    expect(local.length).toBeGreaterThan(0);
+    expect(tech.every((item) => item.lang === "en-US")).toBe(true);
+    expect(local.every((item) => item.lang === "fr-FR")).toBe(true);
+    expect(utterances.map((item) => item.text).join("")).toContain("React");
+  });
+
+  it("keeps a single voice when no English voice is available", () => {
+    class UtteranceStub {
+      text: string;
+      lang = "";
+      pitch = 1;
+      rate = 1;
+      volume = 1;
+      voice?: SpeechSynthesisVoice;
+      constructor(text: string) {
+        this.text = text;
+      }
+    }
+    vi.stubGlobal("SpeechSynthesisUtterance", UtteranceStub);
+
+    const french = voice("fr-FR", true, "Microsoft Hortense");
+    const utterances = createUtterances("Elle utilise React et Docker.", "fr", 1.04, french);
+    expect(utterances).toHaveLength(1);
+    expect(utterances[0]?.voice).toBe(french);
+  });
+});
+
+describe("splitByVoice", () => {
+  it("marks technical terms as English in a French sentence", () => {
+    const segments = splitByVoice("Elle utilise React et Docker.", "fr");
+    expect(segments.map((segment) => segment.latin)).toEqual([false, true, false, true]);
+    expect(segments.map((segment) => segment.text.trim())).toEqual([
+      "Elle utilise",
+      "React",
+      "et",
+      "Docker.",
+    ]);
+  });
+
+  it("keeps ordinary French words on the French voice", () => {
+    const segments = splitByVoice("Elle recherche un stage en 2027.", "fr");
+    expect(segments.every((segment) => !segment.latin)).toBe(true);
+  });
+
+  it("sends Latin technical terms to the English voice inside Arabic", () => {
+    const segments = splitByVoice("تستخدم React و Spring Boot.", "ar");
+    expect(segments.some((segment) => segment.latin)).toBe(true);
+    expect(segments.some((segment) => !segment.latin)).toBe(true);
+  });
+
+  it("marks every English sentence as English", () => {
+    expect(splitByVoice("She uses React.", "en")).toEqual([
+      { text: "She uses React.", latin: true },
+    ]);
   });
 });
 

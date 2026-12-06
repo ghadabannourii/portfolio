@@ -29,6 +29,7 @@ import {
   pickBestModel,
 } from "@/lib/assistant/ollama";
 import { playOnlineVoice } from "@/lib/assistant/onlineSpeech";
+import { riskRefusal } from "@/lib/assistant/safety";
 import {
   createUtterances,
   hasVoiceFor,
@@ -438,7 +439,9 @@ export function AIAssistant({
     }
 
     const voice = pickVoice(voices, language);
-    const utterances = createUtterances(text, language, voiceRate, voice);
+    // Technical terms stay in English: hand them to an English voice.
+    const latinVoice = language === "en" ? voice : pickVoice(voices, "en");
+    const utterances = createUtterances(text, language, voiceRate, voice, latinVoice);
     if (utterances.length === 0) return;
     if (id !== undefined) setSpeakingId(id);
     utterances.forEach((utterance, index) => {
@@ -478,6 +481,26 @@ export function AIAssistant({
     requestRef.current = requestId;
 
     try {
+      // Security guard rail: risky questions are refused before any model call.
+      const refusal = riskRefusal(question, detected);
+      if (refusal) {
+        if (requestRef.current !== requestId) return;
+        setMessages((current) => [
+          ...current,
+          {
+            id: nextId(),
+            role: "assistant",
+            text: refusal,
+            sources: [],
+            suggestions: [],
+            notice: "",
+          },
+        ]);
+        setThinking(false);
+        speak(refusal, detected);
+        return;
+      }
+
       if (engine === "ollama" && model) {
         const context = buildContext(question, detected);
         const text = await askOllama({

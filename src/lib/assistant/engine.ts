@@ -5,8 +5,10 @@ import {
   profile,
   projects,
   skillGroups,
+  type Project,
 } from "@/data/portfolio";
 import { knowledgeBase, type KnowledgeDoc, type Lang } from "./knowledge";
+import { riskRefusal } from "./safety";
 
 export type { Lang } from "./knowledge";
 
@@ -114,14 +116,54 @@ export function retrieveDocs(query: string, lang: Lang, limit = 3): KnowledgeDoc
   return retrieve(query, lang, limit);
 }
 
+const stripArabicArticle = (token: string) => (token.startsWith("ال") ? token.slice(2) : token);
+
+/** id + title + the natural-language aliases declared next to each project. */
+const projectAliases = projects.map((project) => ({
+  project,
+  aliases: [
+    normalize(project.id),
+    normalize(project.title),
+    ...(project.aliases ?? []).map(normalize),
+  ].filter((alias) => alias.length > 1),
+}));
+
+function aliasInQuery(query: string, alias: string): boolean {
+  if (alias.includes(" ")) return query.includes(alias);
+  const candidates = query.split(" ").flatMap((token) => [token, stripArabicArticle(token)]);
+  return candidates.some(
+    (token) =>
+      token === alias ||
+      (alias.length >= 4 &&
+        token.length >= 4 &&
+        (token.startsWith(alias) || alias.startsWith(token))),
+  );
+}
+
+/** The project a question is really about — longest alias wins, so names beat generic words. */
+function matchProject(query: string): Project | null {
+  const q = normalize(query);
+  let best: { project: Project; length: number } | null = null;
+  for (const entry of projectAliases) {
+    for (const alias of entry.aliases) {
+      if (!aliasInQuery(q, alias)) continue;
+      if (!best || alias.length > best.length)
+        best = { project: entry.project, length: alias.length };
+    }
+  }
+  return best?.project ?? null;
+}
+
 function detectIntent(query: string): Intent {
   const q = normalize(query);
   if (/^(salut|bonjour|hello|hi|hey|salam|مرحبا|السلام)/.test(q) && q.length < 24)
     return "greeting";
   if (/^(merci|thanks|thank you|شكرا)/.test(q) && q.length < 24) return "thanks";
+  // A question naming a project (title, id or natural alias) always wins.
+  if (matchProject(q)) return "project";
   if (/skinbeauty|skincare|soin|peau|بشرة/.test(q)) return "project";
   if (/smart.?site|construction|chantier|qhse|procurement|inventaire/.test(q)) return "project";
-  if (/techhub|e.?learning|elearning|quiz|certificat|chromadb|دورة|شهادة/.test(q)) return "project";
+  if (/techhub|e.?learning|elearning|quiz|chromadb|دورة/.test(q)) return "project";
   if (/aquasecure|water|eau|financement|financing|groq|ماء|تمويل/.test(q)) return "project";
   if (/solarx|smart grid|sparql|owl|ontolog|jena|solar|طاقة|شبكة/.test(q)) return "project";
   if (/hackflow|hackathon|workshop|atelier|fpdf|هاكاثون|ورشة|حجز/.test(q)) return "project";
@@ -140,19 +182,23 @@ function detectIntent(query: string): Intent {
   )
     return "skills";
   if (
-    /stage|intern|expérience|experience|career|parcours|travail|excellia|cloud|fintech|خبرة|تدريب/.test(
+    /stage|intern|expérience|experience|career|parcours|travail|excellia|cloud|fintech|تدرب|خبرة|تدريب/.test(
       q,
     )
   )
     return "experience";
   if (
-    /étude|etude|education|école|ecole|universit|diplôme|diplome|degree|دراسة|تعليم|جامعة/.test(q)
+    /étude|etude|education|école|ecole|universit|diplôme|diplome|degree|study|studies|studied|university|school|دراس|تعليم|جامعة/.test(
+      q,
+    )
   )
     return "education";
   if (/certificat|certification|certified|certifie|udemy|coursera|award|شهادات|شهادة/.test(q))
     return "certificates";
   if (
-    /contact|email|e mail|mail|joindre|reach|github|linkedin|écrire|ecrire|تواصل|بريد|ايميل/.test(q)
+    /contact|email|e mail|mail|joindre|reach|github|linkedin|écrire|ecrire|phone|t[ée]l[ée]phone|num[ée]ro|تواصل|بريد|ايميل|هاتف|رقم/.test(
+      q,
+    )
   )
     return "contact";
   if (
@@ -162,7 +208,7 @@ function detectIntent(query: string): Intent {
   )
     return "contact";
   if (
-    /qui es|who are|about you|présente|presente|overview|global|parle moi|parle-moi|tell me|نبذة|تعرف علي|من انت/.test(
+    /qui es|who are|who is|about you|présente|presente|overview|global|parle moi|parle-moi|tell me|نبذة|تعرف علي|من انت|من هي/.test(
       q,
     )
   )
@@ -171,16 +217,7 @@ function detectIntent(query: string): Intent {
 }
 
 const projectAnswerFor = (query: string, lang: Lang): string | null => {
-  const q = normalize(query);
-  const match = projects.find((project) => {
-    const id = normalize(project.id);
-    const title = normalize(project.title);
-    return (
-      q.includes(id.replace("e-commerce", "ecommerce")) ||
-      q.includes(title) ||
-      q.includes(normalize(project.title.replace(/[^a-z]/gi, "")))
-    );
-  });
+  const match = matchProject(query);
   if (!match) return null;
 
   const label = { fr: "Projet", en: "Project", ar: "مشروع" }[lang];
@@ -433,21 +470,21 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   },
   experience: {
     fr: {
-      text: () => `Son parcours récent :\n\n${experienceLines("fr")}\n\n${profile.summary}`,
+      text: () => `Son parcours récent :\n\n${experienceLines("fr")}\n\n${summaryFor("fr")}`,
       suggestions: [
         { label: "Études", prompt: "Parle-moi de ses études" },
         { label: "Compétences", prompt: "Quelles sont ses compétences ?" },
       ],
     },
     en: {
-      text: () => `Her recent background:\n\n${experienceLines("en")}\n\n${profile.summary}`,
+      text: () => `Her recent background:\n\n${experienceLines("en")}\n\n${summaryFor("en")}`,
       suggestions: [
         { label: "Education", prompt: "Tell me about her education" },
         { label: "Skills", prompt: "What are her skills?" },
       ],
     },
     ar: {
-      text: () => `مسارها الأخير:\n\n${experienceLines("ar")}\n\n${profile.summary}`,
+      text: () => `مسارها الأخير:\n\n${experienceLines("ar")}\n\n${summaryFor("ar")}`,
       suggestions: [
         { label: "التعليم", prompt: "حدثني عن دراستها" },
         { label: "المهارات", prompt: "ما هي مهاراتها؟" },
@@ -457,7 +494,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   education: {
     fr: {
       text: () =>
-        `**${education.degree}** — ${education.school}, ${education.period}.\n\n${education.detail}`,
+        `**${education.degree}** — ${education.school}, ${education.period}.\n\n${education.detailFr}`,
       suggestions: [
         { label: "Le stage", prompt: "Parle-moi de son stage" },
         { label: "Certifications", prompt: "Quelles certifications a-t-elle ?" },
@@ -473,7 +510,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     ar: {
       text: () =>
-        `**${education.degree}** — ${education.school}، ${education.period}.\n\n${education.detail}`,
+        `**${education.degree}** — ${education.school}، ${education.period}.\n\n${education.detailAr}`,
       suggestions: [
         { label: "التدريب", prompt: "حدثني عن تدريبها" },
         { label: "الشهادات", prompt: "ما هي شهاداتها؟" },
@@ -565,11 +602,21 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
 
 function experienceLines(lang: Lang): string {
   return experience
-    .map(
-      (item) =>
-        `• **${item.role}** — ${item.company} (${item.period})${lang === "fr" ? " : " : ": "}${item.detail}`,
-    )
+    .map((item) => {
+      const role =
+        (lang === "fr" ? item.roleFr : lang === "ar" ? item.roleAr : item.role) ?? item.role;
+      const detail =
+        (lang === "fr" ? item.detailFr : lang === "ar" ? item.detailAr : item.detail) ??
+        item.detail;
+      return `• **${role}** — ${item.company} (${item.period})${lang === "fr" ? " : " : ": "}${detail}`;
+    })
     .join("\n");
+}
+
+function summaryFor(lang: Lang): string {
+  if (lang === "fr") return profile.summary;
+  if (lang === "ar") return profile.summaryAr;
+  return profile.summaryEn;
 }
 
 const DEFAULT_SUGGESTIONS: Record<Lang, Suggestion[]> = {
@@ -615,16 +662,22 @@ export function detectLang(text: string, fallback: Lang = "fr"): Lang {
 }
 
 export function answer(query: string, lang: Lang): AssistantAnswer {
+  // Security guard rail: risky questions are refused before any retrieval.
+  const refusal = riskRefusal(query, lang);
+  if (refusal) {
+    return { text: refusal, sources: [], suggestions: [], intent: "unknown" };
+  }
+
   const hits = retrieve(query, lang);
   const intent = detectIntent(query);
 
   if (intent === "project") {
     const projectText = projectAnswerFor(query, lang);
     if (projectText) {
-      const source = hits.find((hit) => hit.id.startsWith("project-"))?.source ?? "Projects";
+      const match = matchProject(query);
       return {
         text: projectText,
-        sources: [source],
+        sources: match ? [`Projects / ${match.title}`] : ["Projects"],
         suggestions: copy.projects[lang].suggestions,
         intent,
       };

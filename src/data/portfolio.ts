@@ -23,6 +23,10 @@ export const profile = {
   headline: "Building intelligent, scalable & modern web applications.",
   summary:
     "Je construis des applications web intelligentes et évolutives — des microservices Spring Boot et de la sécurité Keycloak aux assistants RAG et à la vision par ordinateur. Je recherche un stage de fin d'études (PFE) pour 2027.",
+  summaryEn:
+    "I build intelligent, scalable web applications — from Spring Boot microservices and Keycloak security to RAG assistants and computer vision. I'm looking for a final-year internship (PFE) in 2027.",
+  summaryAr:
+    "أبني تطبيقات ويب ذكية وقابلة للتوسع — من الخدمات المصغرة Spring Boot وأمان Keycloak إلى مساعدي RAG والرؤية الحاسوبية. أبحث عن تدريب نهاية الدراسة (PFE) لعام 2027.",
   status: "Final year · PFE 2027",
   current: "Seeking a 2027 Final-Year Internship (PFE)",
   email: "ghadabannouri.221@gmail.com",
@@ -54,6 +58,12 @@ export type Project = {
   /** Every technology used on the project — powers the clickable skill filter. */
   stack: string[];
   image: string;
+  /**
+   * Natural-language aliases used by the assistant: how a visitor would actually
+   * ask about this project ("le projet bancaire", "المنصة المصرفية"). Matched
+   * after the id/title, so they never hijack another project's question.
+   */
+  aliases?: string[];
   highlights: string[];
   highlightsFr?: string[];
   highlightsAr?: string[];
@@ -150,6 +160,26 @@ export const projects: Project[] = [
       "Microservices",
     ],
     image: bankingPlatformImg,
+    aliases: [
+      "bancaire",
+      "plateforme bancaire",
+      "projet bancaire",
+      "digital banking",
+      "banking",
+      "bank",
+      "fintech",
+      "kyc",
+      "ocr",
+      "scoring",
+      "scoring crédit",
+      "xgboost",
+      "virement",
+      "excellia",
+      "المنصة المصرفية",
+      "المشروع البنكي",
+      "البنكي",
+      "المصرفية",
+    ],
     highlights: [
       "15 microservices + 3 AI services",
       "22 Docker containers orchestrated",
@@ -343,6 +373,17 @@ export const projects: Project[] = [
       "Docker",
     ],
     image: skinbeautyImg,
+    aliases: [
+      "skin beauty",
+      "skincare",
+      "skin care",
+      "soin de la peau",
+      "soins",
+      "peau",
+      "beauté",
+      "العناية بالبشرة",
+      "البشرة",
+    ],
     highlights: [
       "OAuth 2.0 / OIDC with Keycloak",
       "Stripe checkout and webhooks",
@@ -487,6 +528,18 @@ export const projects: Project[] = [
       "CI/CD",
     ],
     image: smartsiteImg,
+    aliases: [
+      "smart site",
+      "construction",
+      "chantier",
+      "procurement",
+      "achats",
+      "inventaire",
+      "qhse",
+      "مشاريع البناء",
+      "المشتريات",
+      "المخزون",
+    ],
     highlights: [
       "25 NestJS modules",
       "7 roles · 54 permissions",
@@ -634,6 +687,19 @@ export const projects: Project[] = [
       "Docker",
     ],
     image: techhubImg,
+    aliases: [
+      "tech hub",
+      "e-learning",
+      "elearning",
+      "apprentissage",
+      "cours en ligne",
+      "cours",
+      "quiz",
+      "lms",
+      "التعلم الإلكتروني",
+      "الدورات",
+      "دورة",
+    ],
     highlights: [
       "Course, quiz and certificate workflows",
       "RAG assistant over ChromaDB",
@@ -768,6 +834,18 @@ export const projects: Project[] = [
     tags: ["Laravel", "MySQL", "Tailwind CSS", "Groq API", "RAG", "RBAC"],
     stack: ["Laravel", "MySQL", "Tailwind CSS", "Groq API", "RAG", "RBAC", "Docker"],
     image: aquasecureImg,
+    aliases: [
+      "aqua secure",
+      "réseau de l'eau",
+      "reseau de l eau",
+      "eau",
+      "water",
+      "financement",
+      "surveillance de l'eau",
+      "شبكة المياه",
+      "المياه",
+      "التمويل",
+    ],
     highlights: [
       "Project and financing management",
       "RAG + tool calling assistant",
@@ -913,6 +991,19 @@ export const projects: Project[] = [
       "spaCy",
     ],
     image: solarxImg,
+    aliases: [
+      "solar x",
+      "smart grid",
+      "réseau électrique",
+      "reseau electrique",
+      "énergie",
+      "energie",
+      "ontologie",
+      "sparql",
+      "الشبكة الذكية",
+      "الطاقة",
+      "الأنطولوجيا",
+    ],
     highlights: [
       "OWL 2 ontology in Protégé",
       "Apache Jena Fuseki triple store",
@@ -1053,6 +1144,17 @@ export const projects: Project[] = [
       "fpdf2",
     ],
     image: hackflowImg,
+    aliases: [
+      "hack flow",
+      "hackathon",
+      "atelier",
+      "workshop",
+      "réservation d'atelier",
+      "reservation atelier",
+      "الهاكاثون",
+      "ورشة",
+      "الحجوزات",
+    ],
     highlights: [
       "Multi-role hackathon workflows",
       "Secure workshop bookings",
@@ -1277,6 +1379,12 @@ export const experience = [
     period: "07/2026 — 09/2026",
     detail:
       "Developed a banking platform on a microservices architecture: 15 Spring Boot services and 3 Python/FastAPI AI services. Integrated PaddleOCR, XGBoost/SHAP credit risk scoring and an AI assistant combining RAG and tool calling. Contributed to Keycloak security (OAuth 2.0/OIDC, JWT, RBAC), Kafka messaging, a React frontend and Docker Compose.",
+    roleFr: "Stage d'ingénierie · Développement Full-Stack & IA",
+    roleAr: "تدريب هندسي · تطوير متكامل وذكاء اصطناعي",
+    detailFr:
+      "Développement d'une plateforme bancaire en architecture microservices : 15 services Spring Boot et 3 services IA Python/FastAPI. Intégration de PaddleOCR, du scoring de risque crédit XGBoost/SHAP et d'un assistant IA combinant RAG et tool calling. Contribution à la sécurité Keycloak (OAuth 2.0/OIDC, JWT, RBAC), à la messagerie Kafka, au frontend React et à Docker Compose.",
+    detailAr:
+      "تطوير منصة مصرفية ببنية خدمات مصغرة: 15 خدمة Spring Boot و3 خدمات ذكاء اصطناعي Python/FastAPI. دمج PaddleOCR وتصنييم مخاطر الائتمان XGBoost/SHAP ومساعد ذكاء اصطناعي يجمع RAG واستدعاء الأدوات. المساهمة في أمان Keycloak (OAuth 2.0/OIDC، JWT، RBAC) ورسائل Kafka وواجهة React وDocker Compose.",
     highlights: ["Spring Boot", "FastAPI", "Keycloak", "Kafka", "React", "Docker Compose"],
     tag: "Recent",
   },
@@ -1286,6 +1394,12 @@ export const experience = [
     period: "07/2025 — 09/2025",
     detail:
       "Developed web applications using Angular and Spring Boot. Designed RESTful APIs, integrated database operations and collaborated on scalable application architecture and deployment workflows.",
+    roleFr: "Stage d'été · Développement Full-Stack",
+    roleAr: "تدريب صيفي · تطوير متكامل",
+    detailFr:
+      "Développement d'applications web avec Angular et Spring Boot. Conception d'API RESTful, intégration des opérations de base de données et collaboration sur l'architecture applicative évolutive et les flux de déploiement.",
+    detailAr:
+      "تطوير تطبيقات ويب باستخدام Angular وSpring Boot. تصميم واجهات RESTful ودمج عمليات قواعد البيانات والتعاون على معمارية تطبيقات قابلة للتوسع وسير نشر التطبيقات.",
     highlights: ["Angular", "Spring Boot", "REST APIs", "Databases"],
     tag: "Internship",
   },
@@ -1295,6 +1409,12 @@ export const experience = [
     period: "07/2024 — 09/2024",
     detail:
       "Built responsive web interfaces with React.js and developed backend services with Express.js while participating in practical projects and collaborative development activities.",
+    roleFr: "Stage d'été · Développement Web",
+    roleAr: "تدريب صيفي · تطوير الويب",
+    detailFr:
+      "Conception d'interfaces web responsives avec React.js et développement de services backend avec Express.js, tout en participant à des projets pratiques et à des activités collaboratives.",
+    detailAr:
+      "بناء واجهات ويب متجاوبة مع React.js وتطوير خدمات الخلفية مع Express.js مع المشاركة في مشاريع عملية وأنشطة تطوير تعاونية.",
     highlights: ["React.js", "Express.js", "Responsive UI"],
     tag: "Internship",
   },
@@ -1304,6 +1424,12 @@ export const experience = [
     period: "07/2022 — 08/2022",
     detail:
       "Introduction to network infrastructure and telecommunications systems. Configured networking equipment and practiced troubleshooting basics.",
+    roleFr: "Stage d'été · Réseaux & Télécommunications",
+    roleAr: "تدريب صيفي · شبكات واتصالات",
+    detailFr:
+      "Introduction aux infrastructures réseau et aux systèmes de télécommunications. Configuration d'équipements réseau et pratique du diagnostic de pannes.",
+    detailAr:
+      "مقدمة إلى بنية الشبكات وأنظمة الاتصالات. تهيئة معدات الشبكات والتدرب على أساسيات استكشاف الأخطاء.",
     highlights: ["Networking", "Telecom", "Troubleshooting"],
     tag: "Internship",
   },
@@ -1315,6 +1441,9 @@ export const education = {
   period: "09/2022 — 2027 (expected)",
   detail:
     "Full-stack development, software engineering and artificial intelligence, in Tunis, Tunisia.",
+  detailFr:
+    "Développement full-stack, génie logiciel et intelligence artificielle, à Tunis, Tunisie.",
+  detailAr: "تطوير شامل وهندسة البرمجيات والذكاء الاصطناعي، في تونس العاصمة، تونس.",
 } as const;
 
 export type Certificate = {

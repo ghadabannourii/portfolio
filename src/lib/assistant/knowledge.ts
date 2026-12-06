@@ -22,6 +22,19 @@ export type KnowledgeDoc = {
   boost?: number;
 };
 
+/** Picks the visitor's language for an optional project field, falling back to English. */
+function localizedText(lang: Lang, base?: string, fr?: string, ar?: string): string | undefined {
+  if (lang === "fr") return fr || base;
+  if (lang === "ar") return ar || base;
+  return base;
+}
+
+function localizedWorkflow(project: Project, lang: Lang) {
+  if (lang === "fr") return project.workflowFr || project.workflow;
+  if (lang === "ar") return project.workflowAr || project.workflow;
+  return project.workflow;
+}
+
 /** Extra case-study details, kept in the same single source of truth. */
 const caseStudy = (project: Project, lang: Lang) => {
   const labels = {
@@ -47,13 +60,29 @@ const caseStudy = (project: Project, lang: Lang) => {
       status: "الحالة:",
     },
   }[lang];
-  const steps = project.workflow?.map((step) => step.title).join(" → ");
+  const steps = localizedWorkflow(project, lang)
+    ?.map((step) => step.title)
+    .join(" → ");
+  const challenge = localizedText(
+    lang,
+    project.challenge,
+    project.challengeFr,
+    project.challengeAr,
+  );
+  const contribution = localizedText(
+    lang,
+    project.contribution,
+    project.contributionFr,
+    project.contributionAr,
+  );
+  const outcome = localizedText(lang, project.outcome, project.outcomeFr, project.outcomeAr);
+  const status = localizedText(lang, project.status, project.statusFr, project.statusAr);
   return [
-    project.challenge && `${labels.challenge} ${project.challenge}`,
-    project.contribution && `${labels.contribution} ${project.contribution}`,
+    challenge && `${labels.challenge} ${challenge}`,
+    contribution && `${labels.contribution} ${contribution}`,
     steps && `${labels.workflow} ${steps}`,
-    project.outcome && `${labels.outcome} ${project.outcome}`,
-    project.status && `${labels.status} ${project.status}`,
+    outcome && `${labels.outcome} ${outcome}`,
+    status && `${labels.status} ${status}`,
   ]
     .filter(Boolean)
     .join(" ");
@@ -76,7 +105,11 @@ const projectDoc = (
     }[lang];
     const stackLabel = { fr: "Stack", en: "Stack", ar: "الأدوات" }[lang];
     const separator = lang === "fr" ? " : " : ": ";
-    return `${intro[lang]} ${project.detail} ${highlightsLabel}${separator}${project.highlights.join(
+    const detail = localizedText(lang, project.detail, project.detailFr, project.detailAr) ?? "";
+    const highlights =
+      (lang === "fr" ? project.highlightsFr : lang === "ar" ? project.highlightsAr : null) ??
+      project.highlights;
+    return `${intro[lang]} ${detail} ${highlightsLabel}${separator}${highlights.join(
       lang === "ar" ? "، " : ", ",
     )}. ${stackLabel}${separator}${project.tags.join(", ")}. ${caseStudy(project, lang)}`;
   };
@@ -248,9 +281,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "عمل",
     ],
     content: {
-      fr: `${experience[0]!.role} chez ${experience[0]!.company} (${experience[0]!.period}). ${experience[0]!.detail} Elle a aussi été en stage chez IRONHoster Academy (Angular + Spring Boot), chez 9antra.tn — The Bridge (React + Express.js) et en réseaux & télécommunications en 2022.`,
+      fr: `${experience[0]!.roleFr} chez ${experience[0]!.company} (${experience[0]!.period}). ${experience[0]!.detailFr} Elle a aussi été en stage chez IRONHoster Academy (Angular + Spring Boot), chez 9antra.tn — The Bridge (React + Express.js) et en réseaux & télécommunications en 2022.`,
       en: `${experience[0]!.role} at ${experience[0]!.company} (${experience[0]!.period}). ${experience[0]!.detail} She also interned at IRONHoster Academy (Angular + Spring Boot), 9antra.tn — The Bridge (React + Express.js) and in networks & telecommunications in 2022.`,
-      ar: `${experience[0]!.role} في ${experience[0]!.company} (${experience[0]!.period}). ${experience[0]!.detail}. تدربت أيضاً لدى IRONHoster Academy (Angular + Spring Boot) و9antra.tn — The Bridge (React + Express.js) وفي الشبكات والاتصالات عام 2022.`,
+      ar: `${experience[0]!.roleAr} في ${experience[0]!.company} (${experience[0]!.period}). ${experience[0]!.detailAr}. تدربت أيضاً لدى IRONHoster Academy (Angular + Spring Boot) و9antra.tn — The Bridge (React + Express.js) وفي الشبكات والاتصالات عام 2022.`,
     },
   },
   {
@@ -287,9 +320,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "علوم",
     ],
     content: {
-      fr: `${education.degree} — ${education.school}, ${education.period}. ${education.detail} Sa formation couvre les systèmes logiciels, les architectures web, l'intelligence artificielle appliquée et l'ingénierie cloud. Elle est en dernière année et prépare son stage de fin d'études (PFE) pour 2027.`,
+      fr: `${education.degree} — ${education.school}, ${education.period}. ${education.detailFr} Sa formation couvre les systèmes logiciels, les architectures web, l'intelligence artificielle appliquée et l'ingénierie cloud. Elle est en dernière année et prépare son stage de fin d'études (PFE) pour 2027.`,
       en: `${education.degree} — ${education.school}, ${education.period}. ${education.detail} Her curriculum covers software systems, web architectures, applied AI and cloud engineering. She is in her final year and preparing her 2027 graduation internship (PFE).`,
-      ar: `${education.degree} — ${education.school}، ${education.period}. ${education.detail} يغطي منهجها أنظمة البرمجيات ومعماريات الويب والذكاء الاصطناعي التطبيقي وهندسة السحابة. هي في سنتها النهائية وتحضّر تدريب نهاية الدراسة (PFE) لعام 2027.`,
+      ar: `${education.degree} — ${education.school}، ${education.period}. ${education.detailAr} يغطي منهجها أنظمة البرمجيات ومعماريات الويب والذكاء الاصطناعي التطبيقي وهندسة السحابة. هي في سنتها النهائية وتحضّر تدريب نهاية الدراسة (PFE) لعام 2027.`,
     },
   },
   {
