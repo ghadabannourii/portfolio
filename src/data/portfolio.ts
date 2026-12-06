@@ -1437,8 +1437,14 @@ export const experience = [
 
 export const education = {
   degree: "Software Engineering Degree",
+  degreeFr: "Diplôme d'ingénieur en génie logiciel",
+  degreeAr: "شهادة هندسة في هندسة البرمجيات",
   school: "ESPRIT — Private Higher School of Engineering and Technology",
+  schoolFr: "ESPRIT — École supérieure privée d'ingénierie et de technologie",
+  schoolAr: "ESPRIT — المدرسة العليا الخاصة للهندسة والتكنولوجيا",
   period: "09/2022 — 2027 (expected)",
+  periodFr: "09/2022 — 2027 (attendu)",
+  periodAr: "09/2022 — 2027 (متوقع)",
   detail:
     "Full-stack development, software engineering and artificial intelligence, in Tunis, Tunisia.",
   detailFr:

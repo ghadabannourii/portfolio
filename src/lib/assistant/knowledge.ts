@@ -320,9 +320,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "علوم",
     ],
     content: {
-      fr: `${education.degree} — ${education.school}, ${education.period}. ${education.detailFr} Sa formation couvre les systèmes logiciels, les architectures web, l'intelligence artificielle appliquée et l'ingénierie cloud. Elle est en dernière année et prépare son stage de fin d'études (PFE) pour 2027.`,
+      fr: `${education.degreeFr} — ${education.schoolFr}, ${education.periodFr}. ${education.detailFr} Sa formation couvre les systèmes logiciels, les architectures web, l'intelligence artificielle appliquée et l'ingénierie cloud. Elle est en dernière année et prépare son stage de fin d'études (PFE) pour 2027.`,
       en: `${education.degree} — ${education.school}, ${education.period}. ${education.detail} Her curriculum covers software systems, web architectures, applied AI and cloud engineering. She is in her final year and preparing her 2027 graduation internship (PFE).`,
-      ar: `${education.degree} — ${education.school}، ${education.period}. ${education.detailAr} يغطي منهجها أنظمة البرمجيات ومعماريات الويب والذكاء الاصطناعي التطبيقي وهندسة السحابة. هي في سنتها النهائية وتحضّر تدريب نهاية الدراسة (PFE) لعام 2027.`,
+      ar: `${education.degreeAr} — ${education.schoolAr}، ${education.periodAr}. ${education.detailAr} يغطي منهجها أنظمة البرمجيات ومعماريات الويب والذكاء الاصطناعي التطبيقي وهندسة السحابة. هي في سنتها النهائية وتحضّر تدريب نهاية الدراسة (PFE) لعام 2027.`,
     },
   },
   {
