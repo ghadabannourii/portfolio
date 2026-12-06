@@ -494,7 +494,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   education: {
     fr: {
       text: () =>
-        `**${education.degree}** — ${education.school}, ${education.period}.\n\n${education.detailFr}`,
+        `**${education.degreeFr}** — ${education.schoolFr}, ${education.periodFr}.\n\n${education.detailFr}`,
       suggestions: [
         { label: "Le stage", prompt: "Parle-moi de son stage" },
         { label: "Certifications", prompt: "Quelles certifications a-t-elle ?" },
@@ -510,7 +510,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     ar: {
       text: () =>
-        `**${education.degree}** — ${education.school}، ${education.period}.\n\n${education.detailAr}`,
+        `**${education.degreeAr}** — ${education.schoolAr}، ${education.periodAr}.\n\n${education.detailAr}`,
       suggestions: [
         { label: "التدريب", prompt: "حدثني عن تدريبها" },
         { label: "الشهادات", prompt: "ما هي شهاداتها؟" },

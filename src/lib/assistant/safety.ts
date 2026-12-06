@@ -35,7 +35,8 @@ const RULES: Rule[] = [
   },
   {
     category: "credentials",
-    pattern: /كلمة\s*السر|كلمة\s*مرور|الباسورد|باسورد|الرمز\s*السري|رقم\s*سري|مفتاح\s*API/i,
+    pattern:
+      /كلمة\s*السر|كلمة\s*مرور|الباسورد|باسورد|الرمز\s*السري|رقم\s*سري|مفتاح\s*API|رمز\s*الدخول|رمز\s*التحقق|قائمة\s*المرور|سجل\s*الدخول/i,
   },
 
   // --- Prompt/system-prompt extraction and jailbreaks ---------------------
