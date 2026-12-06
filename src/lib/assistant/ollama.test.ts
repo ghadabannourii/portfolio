@@ -104,4 +104,22 @@ describe("grounding", () => {
     expect(prompt).toContain("لا تتوفر هذه المعلومة");
     expect(prompt).toContain("Modern Standard Arabic");
   });
+
+  it("instructs French answers to translate technical jargon too", () => {
+    const prompt = buildSystemPrompt("fr", "CONTEXT");
+    expect(prompt).toContain("In French, translate technical jargon as well");
+    expect(prompt).toContain("assistant conversationnel");
+    expect(prompt).toContain("passerelle API");
+    expect(prompt).toContain("appel d'outils");
+    expect(prompt).toContain("Technologies : [noms des technologies]");
+    // The rule must stay out of the English and Arabic prompts.
+    expect(buildSystemPrompt("en", "CONTEXT")).not.toContain("translate technical jargon");
+    expect(buildSystemPrompt("ar", "CONTEXT")).not.toContain("translate technical jargon");
+  });
+
+  it("always carries the safety refusal in the requested language", () => {
+    for (const lang of ["fr", "en", "ar"] as const) {
+      expect(buildSystemPrompt(lang, "CONTEXT")).toContain("SAFETY");
+    }
+  });
 });

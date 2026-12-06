@@ -378,7 +378,7 @@ export function AIAssistant({
     if (messages.length === 1 && messages[0]?.role === "assistant") {
       const extra =
         signalsFound === 5
-          ? `\n\n🔓 Tous les signaux trouvés : demande-moi le briefing complet !`
+          ? `\n\n🔓 Tous les signaux trouvés : demande-moi le résumé complet !`
           : "";
       setMessages([
         { ...messages[0], text: welcome[lang] + extra, suggestions: quickPrompts[lang] },

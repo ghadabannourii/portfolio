@@ -246,7 +246,7 @@ const projectAnswerFor = (query: string, lang: Lang): string | null => {
     },
   }[lang];
   const separator = lang === "fr" ? " : " : ": ";
-  const stack = { fr: "Stack", en: "Stack", ar: "الأدوات" }[lang];
+  const stack = { fr: "Technologies", en: "Stack", ar: "الأدوات" }[lang];
 
   // Get localized content
   const detail =
@@ -311,6 +311,12 @@ const projectAnswerFor = (query: string, lang: Lang): string | null => {
   return lines.join("\n");
 };
 
+/** The status word under a certification, translated but never the certificate name itself. */
+function certificateStatus(value: string, lang: Lang): string {
+  if (value.toLowerCase() !== "certified") return value;
+  return { fr: "Certifiée", en: "Certified", ar: "معتمدة" }[lang];
+}
+
 type Copy = Record<Lang, { text: (hits: KnowledgeDoc[]) => string; suggestions: Suggestion[] }>;
 
 const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
@@ -357,18 +363,20 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   overview: {
     fr: {
       text: () =>
-        `Voici le briefing sur **${profile.name}** 👋\n\n• **Qui ?** Étudiante en dernière année de génie logiciel à l'ESPRIT — à la recherche d'un stage de fin d'études (PFE) pour 2027. Dernier stage : Full-Stack & AI chez Excellia Solutions.\n• **Ce qu'elle construit** — Applications web intelligentes : ${profile.focus.slice(0, 3).join(", ")}.\n• **Stack** — ${skillGroups
+        `Voici le résumé sur **${profile.name}** 👋\n\n• **Qui ?** Étudiante en dernière année de génie logiciel à l'ESPRIT — à la recherche d'un stage de fin d'études (PFE) pour 2027. Dernier stage : Développement complet & IA chez Excellia Solutions.\n• **Ce qu'elle construit** — Applications web intelligentes : ${profile.focusFr.slice(0, 3).join(", ")}.\n• **Technologies** — ${skillGroups
           .find((group) => group.title === "Backend")!
           .items.slice(0, 4)
-          .join(", ")} côté backend · ${skillGroups
-          .find((group) => group.title === "AI & Data")!
-          .items.slice(0, 6)
+          .join(", ")} côté serveur · ${(
+          skillGroups.find((group) => group.title === "AI & Data")!.itemsFr ??
+          skillGroups.find((group) => group.title === "AI & Data")!.items
+        )
+          .slice(0, 6)
           .join(
             ", ",
-          )} côté IA.\n• **Projets** — ${projects.length} projets : microservices, RBAC, RAG, ontologie sémantique et recommandation ML.\n\nTu veux que j'approfondisse un point ?`,
+          )} côté IA.\n• **Projets** — ${projects.length} projets : microservices, RBAC, RAG, ontologie sémantique et recommandation par apprentissage automatique.\n\nTu veux que j'approfondisse un point ?`,
       suggestions: [
         { label: "Ses projets", prompt: "Parle-moi de ses projets" },
-        { label: "Stack & IA", prompt: "Quelles sont ses compétences ?" },
+        { label: "Technologies & IA", prompt: "Quelles sont ses compétences ?" },
         { label: "La contacter", prompt: "Comment contacter Ghada ?" },
       ],
     },
@@ -391,12 +399,14 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     ar: {
       text: () =>
-        `إليك نبذة عن **${profile.name}** 👋\n\n• **من هي؟** طالبة في السنة النهائية هندسة برمجيات في ESPRIT — تبحث عن تدريب نهاية الدراسة (PFE) لعام 2027. آخر تدريب: التطوير الشامل والذكاء الاصطناعي لدى Excellia Solutions.\n• **ما تبنيه** — تطبيقات ويب ذكية: ${profile.focus.slice(0, 3).join("، ")}.\n• **الأدوات** — ${skillGroups
+        `إليك نبذة عن **${profile.name}** 👋\n\n• **من هي؟** طالبة في السنة النهائية هندسة برمجيات في ESPRIT — تبحث عن تدريب نهاية الدراسة (PFE) لعام 2027. آخر تدريب: التطوير الشامل والذكاء الاصطناعي لدى Excellia Solutions.\n• **ما تبنيه** — تطبيقات ويب ذكية: ${profile.focusAr.slice(0, 3).join("، ")}.\n• **الأدوات** — ${skillGroups
           .find((group) => group.title === "Backend")!
           .items.slice(0, 4)
-          .join("، ")} في الخوادم · ${skillGroups
-          .find((group) => group.title === "AI & Data")!
-          .items.slice(0, 6)
+          .join("، ")} في الخوادم · ${(
+          skillGroups.find((group) => group.title === "AI & Data")!.itemsAr ??
+          skillGroups.find((group) => group.title === "AI & Data")!.items
+        )
+          .slice(0, 6)
           .join(
             "، ",
           )} في الذكاء الاصطناعي.\n• **المشاريع** — ${projects.length} مشاريع: خدمات مصغرة وصلاحيات وRAG وأنطولوجيا دلالية وتوصيات ML.\n\nهل تريد التعمق في نقطة معينة؟`,
@@ -445,7 +455,14 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   skills: {
     fr: {
       text: () =>
-        `Sa stack, en un coup d'œil :\n\n${skillGroups.map((group) => `• **${group.title}** — ${group.items.join(", ")}`).join("\n")}\n\nElle aime particulièrement comprendre comment les pièces s'assemblent, du modèle à l'interface.`,
+        `Ses technologies, en un coup d'œil :\n\n${skillGroups
+          .map(
+            (group) =>
+              `• **${group.titleFr ?? group.title}** — ${(group.itemsFr ?? group.items).join(", ")}`,
+          )
+          .join(
+            "\n",
+          )}\n\nElle aime particulièrement comprendre comment les pièces s'assemblent, du modèle à l'interface.`,
       suggestions: [
         { label: "Ses projets", prompt: "Parle-moi de ses projets" },
         { label: "Le stage", prompt: "Parle-moi de son stage" },
@@ -461,7 +478,12 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     ar: {
       text: () =>
-        `أدواتها في لمحة:\n\n${skillGroups.map((group) => `• **${group.title}** — ${group.items.join("، ")}`).join("\n")}\n\nتحب تحديداً فهم كيف تتكامل الأجزاء، من النموذج إلى الواجهة.`,
+        `أدواتها في لمحة:\n\n${skillGroups
+          .map(
+            (group) =>
+              `• **${group.titleAr ?? group.title}** — ${(group.itemsAr ?? group.items).join("، ")}`,
+          )
+          .join("\n")}\n\nتحب تحديداً فهم كيف تتكامل الأجزاء، من النموذج إلى الواجهة.`,
       suggestions: [
         { label: "مشاريعها", prompt: "حدثني عن مشاريعها" },
         { label: "التدريب", prompt: "حدثني عن تدريبها" },
@@ -520,7 +542,9 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   certificates: {
     fr: {
       text: () =>
-        `Ses certifications :\n\n${certificates.map((c) => `• **${c.title}** — ${c.issuer}, ${c.year}`).join("\n")}\n\nUne preuve de plus qu'elle apprend en continu.`,
+        `Ses certifications :\n\n${certificates
+          .map((c) => `• **${c.title}** — ${c.issuer}, ${certificateStatus(c.year, "fr")}`)
+          .join("\n")}\n\nUne preuve de plus qu'elle apprend en continu.`,
       suggestions: [
         { label: "Compétences", prompt: "Quelles sont ses compétences ?" },
         { label: "Contact", prompt: "Comment contacter Ghada ?" },
@@ -528,7 +552,9 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     en: {
       text: () =>
-        `Her certifications:\n\n${certificates.map((c) => `• **${c.title}** — ${c.issuer}, ${c.year}`).join("\n")}\n\nAnother sign that she never stops learning.`,
+        `Her certifications:\n\n${certificates
+          .map((c) => `• **${c.title}** — ${c.issuer}, ${certificateStatus(c.year, "en")}`)
+          .join("\n")}\n\nAnother sign that she never stops learning.`,
       suggestions: [
         { label: "Skills", prompt: "What are her skills?" },
         { label: "Contact", prompt: "How can I contact Ghada?" },
@@ -536,7 +562,9 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     ar: {
       text: () =>
-        `شهاداتها:\n\n${certificates.map((c) => `• **${c.title}** — ${c.issuer}، ${c.year}`).join("\n")}\n\nدليل آخر على أنها لا تتوقف عن التعلّم.`,
+        `شهاداتها:\n\n${certificates
+          .map((c) => `• **${c.title}** — ${c.issuer}، ${certificateStatus(c.year, "ar")}`)
+          .join("\n")}\n\nدليل آخر على أنها لا تتوقف عن التعلّم.`,
       suggestions: [
         { label: "المهارات", prompt: "ما هي مهاراتها؟" },
         { label: "التواصل", prompt: "كيف أتواصل مع غادة؟" },
@@ -546,7 +574,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   contact: {
     fr: {
       text: () =>
-        `Pour échanger avec Ghada :\n\n• **Email** — ${profile.email}\n• **Email universitaire** — ${profile.outlook}\n• **Téléphone** — ${profile.phone}\n• **LinkedIn** — ${profile.linkedin}\n• **GitHub** — ${profile.github}\n\nSon CV est téléchargeable directement depuis le portfolio.`,
+        `Pour échanger avec Ghada :\n\n• **Courriel** — ${profile.email}\n• **Courriel universitaire** — ${profile.outlook}\n• **Téléphone** — ${profile.phone}\n• **LinkedIn** — ${profile.linkedin}\n• **GitHub** — ${profile.github}\n\nSon CV est téléchargeable directement depuis le portfolio.`,
       suggestions: [
         { label: "Qui est Ghada ?", prompt: "Qui est Ghada ?" },
         { label: "Ses projets", prompt: "Parle-moi de ses projets" },
@@ -562,7 +590,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     ar: {
       text: () =>
-        `للتواصل مع غادة:\n\n• **البريد** — ${profile.email}\n• **البريد الجامعي** — ${profile.outlook}\n• **الهاتف** — ${profile.phone}\n• **لينكد إن** — ${profile.linkedin}\n• **جيت هاب** — ${profile.github}\n\nيمكن تحميل سيرتها الذاتية مباشرة من الموقع.`,
+        `للتواصل مع غادة:\n\n• **البريد** — ${profile.email}\n• **البريد الجامعي** — ${profile.outlook}\n• **الهاتف** — ${profile.phone}\n• **LinkedIn** — ${profile.linkedin}\n• **GitHub** — ${profile.github}\n\nيمكن تحميل سيرتها الذاتية مباشرة من الموقع.`,
       suggestions: [
         { label: "من هي غادة؟", prompt: "من هي غادة؟" },
         { label: "مشاريعها", prompt: "حدثني عن مشاريعها" },
@@ -576,7 +604,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
       suggestions: [
         { label: "Qui est Ghada ?", prompt: "Qui est Ghada ?" },
         { label: "Ses projets IA", prompt: "Parle-moi de ses projets IA" },
-        { label: "Sa stack AI", prompt: "Quelles sont ses compétences en IA ?" },
+        { label: "Ses technologies IA", prompt: "Quelles sont ses compétences en IA ?" },
       ],
     },
     en: {
@@ -590,7 +618,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     },
     ar: {
       text: () =>
-        `أنا **نوفا** 🤖 — مساعد RAG بناته غادة لمحفظتها.\n\nأسترجع مقاطع من قاعدة معرفتها (الملف الشخصي والمشاريع والمهارات والمسار والشهادات) وأبني الإجابات من هذه المصادر فقط. لا مفتاح API، لا نداء خارجي — كل شيء يعمل محلياً في متصفحك.\n\nأتحدث الفرنسية والإنجليزية والعربية ويمكنني قراءة إجاباتي بصوت عالٍ. أنا دليل حي على أنها تعرف كيف تبني أنظمة ذكاء اصطناعي تعمل.`,
+        `أنا **نوفا** 🤖 — مساعد RAG أنشأته غادة لمحفظتها.\n\nأسترجع مقاطع من قاعدة معرفتها (الملف الشخصي والمشاريع والمهارات والمسار والشهادات) وأبني الإجابات من هذه المصادر فقط. لا مفتاح API، لا نداء خارجي — كل شيء يعمل محلياً في متصفحك.\n\nأتحدث الفرنسية والإنجليزية والعربية ويمكنني قراءة إجاباتي بصوت عالٍ. أنا دليل حي على أنها تعرف كيف تبني أنظمة ذكاء اصطناعي تعمل.`,
       suggestions: [
         { label: "من هي غادة؟", prompt: "من هي غادة؟" },
         { label: "مشاريع الذكاء الاصطناعي", prompt: "حدثني عن مشاريعها في الذكاء الاصطناعي" },
@@ -608,7 +636,9 @@ function experienceLines(lang: Lang): string {
       const detail =
         (lang === "fr" ? item.detailFr : lang === "ar" ? item.detailAr : item.detail) ??
         item.detail;
-      return `• **${role}** — ${item.company} (${item.period})${lang === "fr" ? " : " : ": "}${detail}`;
+      const company =
+        (lang === "fr" ? item.companyFr : lang === "ar" ? item.companyAr : null) ?? item.company;
+      return `• **${role}** — ${company} (${item.period})${lang === "fr" ? " : " : ": "}${detail}`;
     })
     .join("\n");
 }
@@ -623,7 +653,7 @@ const DEFAULT_SUGGESTIONS: Record<Lang, Suggestion[]> = {
   fr: [
     { label: "Qui est Ghada ?", prompt: "Qui est Ghada ?" },
     { label: "Ses projets", prompt: "Parle-moi de ses projets" },
-    { label: "Stack & IA", prompt: "Quelles sont ses compétences en IA ?" },
+    { label: "Technologies & IA", prompt: "Quelles sont ses compétences en IA ?" },
     { label: "La contacter", prompt: "Comment contacter Ghada ?" },
   ],
   en: [
@@ -712,7 +742,7 @@ export function answer(query: string, lang: Lang): AssistantAnswer {
   }
 
   const fallback = {
-    fr: `Je n'ai pas cette information dans le portfolio de Ghada 🤔 Je peux te parler de ses projets, de sa stack, de son parcours ou de ses certifications.`,
+    fr: `Je n'ai pas cette information dans le portfolio de Ghada 🤔 Je peux te parler de ses projets, de ses technologies, de son parcours ou de ses certifications.`,
     en: `I don't have that in Ghada's portfolio 🤔 I can tell you about her projects, stack, background or certifications.`,
     ar: `لا تتوفر هذه المعلومة في موقع غادة 🤔 يمكنني الحديث عن مشاريعها أو أدواتها أو مسارها أو شهاداتها.`,
   }[lang];

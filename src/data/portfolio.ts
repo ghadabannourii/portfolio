@@ -39,7 +39,21 @@ export const profile = {
   portrait,
   banner,
   focus: ["Web Development", "Microservices", "AI & Machine Learning", "LLM & RAG"] as const,
+  focusFr: [
+    "Développement Web",
+    "Microservices",
+    "IA & Apprentissage automatique",
+    "LLM & RAG",
+  ] as const,
+  focusAr: ["تطوير الويب", "الخدمات المصغرة", "الذكاء الاصطناعي وتعلم الآلة", "LLM & RAG"] as const,
   traits: ["Problem Solver", "Fast Learner", "Team Player", "Dream Big"] as const,
+  traitsFr: [
+    "Résolveuse de problèmes",
+    "Apprend très vite",
+    "Esprit d'équipe",
+    "Grande rêveuse",
+  ] as const,
+  traitsAr: ["حلّازة للمشكلات", "تتعلم بسرعة", "روح الفريق", "تحلم بمقصود عظيم"] as const,
   caseNumber: "GB-2026",
 } as const;
 
@@ -131,7 +145,7 @@ export const projects: Project[] = [
     detail:
       "A modern digital banking platform built on a microservices architecture with integrated AI. Three distinct spaces — Client, Agent and Admin — with automatic OCR document processing, ML credit scoring and an intelligent chatbot.",
     detailFr:
-      "Plateforme bancaire digitale moderne basée sur une architecture microservices avec intelligence artificielle intégrée. Trois espaces distincts (Client, Agent, Admin) avec OCR automatique, scoring crédit ML et chatbot intelligent.",
+      "Plateforme bancaire digitale moderne basée sur une architecture microservices avec intelligence artificielle intégrée. Trois espaces distincts (Client, Agent, Admin) avec OCR automatique, notation de crédit par apprentissage automatique et assistant conversationnel intelligent.",
     detailAr:
       "منصة مصرفية رقمية حديثة مبنية على بنية خدمات مصغرة مع ذكاء اصطناعي مدمج. ثلاثة فضاءات متميزة (عميل، وسيط، مسؤول) مع معالجة OCR تلقائية وتصنييم ائتماني ML ومحادثة ذكية.",
     tags: ["Spring Boot", "Kafka", "Keycloak", "React", "XGBoost", "RAG", "Docker"],
@@ -189,8 +203,8 @@ export const projects: Project[] = [
     highlightsFr: [
       "15 microservices + 3 services IA",
       "22 conteneurs Docker orchestrés",
-      "OCR, scoring crédit et chatbot RAG",
-      "Keycloak OAuth2/OIDC derrière un API Gateway",
+      "OCR, notation de crédit et assistant RAG",
+      "Keycloak OAuth2/OIDC derrière une passerelle API",
     ],
     highlightsAr: [
       "15 خدمة مصغرة + 3 خدمات ذكاء اصطناعي",
@@ -201,19 +215,19 @@ export const projects: Project[] = [
     challenge:
       "Orchestrating 22 Docker containers with complex inter-service dependencies; keeping distributed transactions consistent between microservices; making AI decisions explainable for agents; and securing 15 microservices through a centralized API Gateway.",
     challengeFr:
-      "Orchestrer 22 conteneurs Docker avec des dépendances complexes ; gérer les transactions distribuées entre microservices ; rendre les décisions IA explicables pour les agents ; sécuriser 15 microservices via un API Gateway centralisé.",
+      "Orchestrer 22 conteneurs Docker avec des dépendances complexes ; gérer les transactions distribuées entre microservices ; rendre les décisions IA explicables pour les agents ; sécuriser 15 microservices via une passerelle API centralisée.",
     challengeAr:
       "تنسيق 22 حاوية Docker مع تبعيات معقدة بين الخدمات؛ ضمان اتساق المعاملات الموزعة بين الخدمات المصغرة؛ جعل قرارات الذكاء الاصطناعي قابلة للتفسير للوكلاء؛ وتأمين 15 خدمة عبر بوابة API مركزية.",
     solution:
       "15 microservices talking over REST for synchronous calls and Kafka for asynchronous events. The AI layer adds multilingual OCR (PaddleOCR FR/EN/AR), XGBoost credit scoring explained with SHAP and a RAG chatbot (LangChain + Llama 3.1 + ChromaDB) with 46 differentiated tools. Security runs through Keycloak OAuth2/OIDC, RS256 JWT, hierarchical RBAC and a MongoDB audit trail.",
     solutionFr:
-      "15 microservices communiquant via REST (synchrone) et Kafka (asynchrone). La couche IA ajoute l'OCR multilingue (PaddleOCR FR/EN/AR), le scoring crédit XGBoost avec explicabilité SHAP et un chatbot RAG (LangChain + Llama 3.1 + ChromaDB) avec 46 outils différenciés. La sécurité passe par Keycloak OAuth2/OIDC, JWT RS256, un RBAC hiérarchique et un audit trail MongoDB.",
+      "15 microservices communiquant via REST (synchrone) et Kafka (asynchrone). La couche IA ajoute l'OCR multilingue (PaddleOCR FR/EN/AR), la notation de crédit XGBoost avec explicabilité SHAP et un assistant RAG (LangChain + Llama 3.1 + ChromaDB) avec 46 outils différenciés. La sécurité passe par Keycloak OAuth2/OIDC, JWT RS256, un RBAC hiérarchique et un journal d'audit MongoDB.",
     solutionAr:
       "15 خدمة مصغرة تتواصل عبر REST للمزامنة وKafka للأحداث غير المتزامنة. تضيف طبقة الذكاء الاصطناعي معالجة OCR متعددة اللغات (PaddleOCR FR/EN/AR) وتصنييمائتماني XGBoost مع تفسير SHAP ومحادثة RAG (LangChain + Llama 3.1 + ChromaDB) مع 46 أداة متمايزة. وتمر الأمان عبر Keycloak OAuth2/OIDC وJWT RS256 وRBAC هرمي وسجل تدقيق في MongoDB.",
     contribution:
       "Backend: 15 Spring Boot microservices and 3 Python AI services (OCR, Scoring, Chatbot). Frontend: React 19 application with 40+ routes and optimistic state handling. DevOps: Docker orchestration of 22 containers with PostgreSQL, MongoDB, Kafka and Redis.",
     contributionFr:
-      "Backend : 15 microservices Spring Boot + 3 services IA Python (OCR, Scoring, Chatbot). Frontend : application React 19 avec 40+ routes et gestion d'état optimiste. DevOps : orchestration Docker de 22 conteneurs avec PostgreSQL, MongoDB, Kafka, Redis.",
+      "Côté serveur : 15 microservices Spring Boot + 3 services IA Python (OCR, notation, assistant conversationnel). Interface : application React 19 avec 40+ routes et gestion d'état optimiste. DevOps : orchestration Docker de 22 conteneurs avec PostgreSQL, MongoDB, Kafka, Redis.",
     contributionAr:
       "الخلفية: 15 خدمة Spring Boot و3 خدمات ذكاء اصطناعي بـPython (OCR، التقييم، المحادثة). الواجهة: تطبيق React 19 مع أكثر من 40 مساراً ومعالجة حالة تفاؤلية. DevOps: تنسيق Docker لـ22 حاوية مع PostgreSQL وMongoDB وKafka وRedis.",
     workflow: [
@@ -247,20 +261,20 @@ export const projects: Project[] = [
       },
       {
         title: "Appeler un service",
-        detail: "React → Gateway → Validation JWT → Microservice → Database.",
+        detail: "React → passerelle API → validation JWT → microservice → base de données.",
       },
       {
         title: "Publier les événements Kafka",
         detail:
-          'Un virement part sur le topic "transactions" et déclenche notification, audit et analytics.',
+          'Un virement part sur le sujet "transactions" et déclenche notification, audit et analyses.',
       },
       {
         title: "Traiter les documents en OCR",
-        detail: "Upload → MinIO → Service OCR → Extraction → Validation → Kafka.",
+        detail: "Envoi → MinIO → service OCR → extraction → validation → Kafka.",
       },
       {
-        title: "Scorer une demande de crédit",
-        detail: "Demande → Calcul features → XGBoost → Score + SHAP → Décision.",
+        title: "Noter une demande de crédit",
+        detail: "Demande → calcul des caractéristiques → XGBoost → note + SHAP → décision.",
       },
     ],
     workflowAr: [
@@ -288,7 +302,7 @@ export const projects: Project[] = [
     outcome:
       "15 microservices and 3 AI services operational, 22 containers orchestrated, 40+ frontend routes and 293 validated tests. KYC processing time cut by 80% thanks to OCR, and credit accuracy improved by 60% with ML.",
     outcomeFr:
-      "15 microservices + 3 services IA opérationnels, 22 conteneurs orchestrés, 40+ routes frontend et 293 tests validés. Réduction de 80% du temps de traitement KYC (OCR) et amélioration de 60% de la précision crédit (ML).",
+      "15 microservices + 3 services IA opérationnels, 22 conteneurs orchestrés, 40+ routes de l'interface et 293 tests validés. Réduction de 80% du temps de traitement KYC (OCR) et amélioration de 60% de la précision crédit grâce à l'apprentissage automatique.",
     outcomeAr:
       "15 خدمة مصغرة و3 خدمات ذكاء اصطناعي عاملة، و22 حاوية منسقة، وأكثر من 40 مساراً في الواجهة و293 اختباراً معتمداً. تقليص زمن معالجة KYC بنسبة 80% بفضل OCR وتحسين دقة الائتمان بنسبة 60% مع ML.",
     status: "Summer internship completed · Excellia Solutions · July–September 2026",
@@ -302,11 +316,11 @@ export const projects: Project[] = [
       "Running a full-stack project autonomously",
     ],
     learningsFr: [
-      "Architecture microservices scalable et event-driven",
-      "Intégration de modèles ML avec explicabilité (SHAP)",
-      "Sécurité multi-couches avec Keycloak et API Gateway",
-      "Orchestration Docker complexe avec healthchecks",
-      "Gestion d'un projet full-stack en autonomie",
+      "Architecture microservices scalable et pilotée par les événements",
+      "Intégration de modèles d'apprentissage automatique avec explicabilité (SHAP)",
+      "Sécurité multi-couches avec Keycloak et passerelle API",
+      "Orchestration Docker complexe avec vérifications de santé",
+      "Gestion autonome d'un projet complet",
     ],
     learningsAr: [
       "تصميم بنية خدمات مصغرة قابلة للتوسع وتعتمد على الأحداث",
@@ -327,9 +341,9 @@ export const projects: Project[] = [
       frontend: "React 19 + TypeScript, 40+ routes, gestion d'état optimiste",
       backend:
         "15 microservices Spring Boot 3.5 + 3 services IA Python/FastAPI derrière Spring Cloud Gateway",
-      database: "PostgreSQL, MongoDB, Redis, MinIO et l'event bus Kafka (20+ topics)",
+      database: "PostgreSQL, MongoDB, Redis, MinIO et le bus d'événements Kafka (20+ sujets)",
       infrastructure:
-        "22 conteneurs Docker avec healthchecks, Keycloak OAuth2/OIDC, audit trail MongoDB",
+        "22 conteneurs Docker avec vérifications de santé, Keycloak OAuth2/OIDC, journal d'audit MongoDB",
     },
     architectureAr: {
       frontend: "React 19 + TypeScript، أكثر من 40 مساراً، معالجة حالة تفاؤلية",
@@ -346,12 +360,12 @@ export const projects: Project[] = [
     year: "2026",
     description: "AI-powered skincare platform with a RAG chatbot and personalized routines.",
     descriptionFr:
-      "Plateforme de soins de la peau alimentée par l'IA avec un chatbot RAG et des routines personnalisées.",
+      "Plateforme de soins de la peau alimentée par l'IA avec un assistant RAG et des routines personnalisées.",
     descriptionAr: "منصة عناية بالبشرة مدعومة بالذكاء الاصطناعي مع مساعد RAG وروتينات مخصصة.",
     detail:
       "A microservices skincare platform built with Spring Boot and NestJS services, a React frontend and a FastAPI AI layer. It combines OAuth 2.0 authentication with Keycloak, Stripe payments, an Ollama-backed RAG chatbot and personalized routine recommendations.",
     detailFr:
-      "Une plateforme de soins de la peau en microservices construite avec des services Spring Boot et NestJS, un frontend React et une couche IA FastAPI. Elle combine l'authentification OAuth 2.0 avec Keycloak, les paiements Stripe, un chatbot RAG alimenté par Ollama et des recommandations de routines personnalisées.",
+      "Une plateforme de soins de la peau en microservices construite avec des services Spring Boot et NestJS, une interface React et une couche IA FastAPI. Elle combine l'authentification OAuth 2.0 avec Keycloak, les paiements Stripe, un assistant conversationnel RAG alimenté par Ollama et des recommandations de routines personnalisées.",
     detailAr:
       "منصة عناية بالبشرة قائمة على الخدمات المصغرة مبنية باستخدام Spring Boot وNestJS وواجهة React وطبقة ذكاء اصطناعي FastAPI. تجمع بين مصادقة OAuth 2.0 مع Keycloak ومدفوعات Stripe ومساعد RAG مدعوم بـOllama وتوصيات روتين مخصصة.",
     tags: ["Spring Boot", "NestJS", "React", "FastAPI", "Keycloak", "Stripe", "Ollama"],
@@ -393,7 +407,7 @@ export const projects: Project[] = [
     highlightsFr: [
       "OAuth 2.0 / OIDC avec Keycloak",
       "Paiement Stripe et webhooks",
-      "Chatbot RAG avec Ollama",
+      "Assistant RAG avec Ollama",
       "Routines de soins personnalisées",
     ],
     highlightsAr: [
@@ -511,7 +525,7 @@ export const projects: Project[] = [
     detail:
       "An AI-ready full-stack platform for construction projects, procurement, inventory and QHSE incidents. It includes multi-role dashboards, secure authentication with JWT, 2FA OTP, reCAPTCHA and brute-force protection, plus fine-grained RBAC across 25 NestJS modules.",
     detailFr:
-      "Une plateforme full-stack prête pour l'IA pour les projets de construction, les achats, l'inventaire et les incidents QHSE. Elle inclut des tableaux de bord multi-rôles, une authentification sécurisée avec JWT, 2FA OTP, reCAPTCHA et protection contre les attaques par force brute, plus un RBAC granulaire sur 25 modules NestJS.",
+      "Une plateforme complète prête pour l'IA pour les projets de construction, les achats, l'inventaire et les incidents QHSE. Elle inclut des tableaux de bord multi-rôles, une authentification sécurisée avec JWT, 2FA OTP, reCAPTCHA et protection contre les attaques par force brute, plus un RBAC granulaire sur 25 modules NestJS.",
     detailAr:
       "منصة متكاملة جاهزة للذكاء الاصطناعي لمشاريع البناء والمشتريات والمخزون وحوادث QHSE. تتضمن لوحات متعددة الأدوار ومصادقة آمنة مع JWT و2FA OTP وreCAPTCHA وحماية ضد الهجمات القوية وRBAC دقيق عبر 25 وحدة NestJS.",
     tags: ["React", "TypeScript", "NestJS", "MongoDB", "JWT", "RBAC", "CI/CD"],
@@ -561,19 +575,19 @@ export const projects: Project[] = [
     challenge:
       "A construction platform serves very different profiles — site managers, procurement, QHSE, finance — who must see only what concerns them. The security model had to cover password hashing, one-time codes, bot protection and repeated-login attempts without making the daily workflow painful.",
     challengeFr:
-      "Une plateforme de construction sert des profils très différents — chefs de chantier, achats, QHSE, finance — qui ne doivent voir que ce qui les concerne. Le modèle de sécurité devait couvrir le hachage des mots de passe, les codes à usage unique, la protection contre les bots et les tentatives de connexion répétées sans rendre le workflow quotidien pénible.",
+      "Une plateforme de construction sert des profils très différents — chefs de chantier, achats, QHSE, finance — qui ne doivent voir que ce qui les concerne. Le modèle de sécurité devait couvrir le hachage des mots de passe, les codes à usage unique, la protection contre les bots et les tentatives de connexion répétées sans rendre le flux de travail quotidien pénible.",
     challengeAr:
       "منصة البناء تخدم ملفات شخصية مختلفة جداً — مديرو المواقع والمشتريات وQHSE والمالية — الذين يجب أن يروا فقط ما يخصهم. كان يجب على نموذج الأمان تغطية تجزئة كلمات المرور والرموز لمرة واحدة والحماية من البوتات ومحاولات تسجيل الدخول المتكررة دون جعل سير العمل اليومي مؤلماً.",
     solution:
       "Modelled the domain into 25 NestJS modules with a centralized RBAC matrix of 7 roles and 54 permissions. Authentication combines JWT access tokens, Argon2id password hashing, 2FA OTP, reCAPTCHA and brute-force rate limiting. A typed React 18/TypeScript frontend consumes the APIs and exposes role-aware dashboards.",
     solutionFr:
-      "Modélisé le domaine en 25 modules NestJS avec une matrice RBAC centralisée de 7 rôles et 54 permissions. L'authentification combine des jetons d'accès JWT, le hachage de mots de passe Argon2id, 2FA OTP, reCAPTCHA et limitation du taux de force brute. Un frontend React 18/TypeScript typé consomme les API et expose des tableaux de bord sensibles aux rôles.",
+      "Modélisé le domaine en 25 modules NestJS avec une matrice RBAC centralisée de 7 rôles et 54 permissions. L'authentification combine des jetons d'accès JWT, le hachage de mots de passe Argon2id, 2FA OTP, reCAPTCHA et limitation du taux de force brute. Une interface React 18/TypeScript typée consomme les API et expose des tableaux de bord sensibles aux rôles.",
     solutionAr:
       "نمذجة المجال إلى 25 وحدة NestJS مع مصفوفة RBAC مركزية من 7 أدوار و54 صلاحية. تجمع المصادقة بين رموز وصول JWT وتجزئة كلمات المرور Argon2id و2FA OTP وreCAPTCHA وتحديد معدل الهجوم بالقوة. واجهة React 18/TypeScript مكتوبة تستهلك API وتعرض لوحات حساسة للأدوار.",
     contribution:
       "Designed the permission matrix and module decomposition, implemented the authentication and 2FA flows on the NestJS side, built the multi-role React dashboards and added Docker + GitHub Actions pipelines.",
     contributionFr:
-      "Conçu la matrice de permissions et la décomposition des modules, implémenté les flux d'authentification et 2FA côté NestJS, construit les tableaux de bord React multi-rôles et ajouté les pipelines Docker + GitHub Actions.",
+      "Conçu la matrice de permissions et la décomposition des modules, implémenté les flux d'authentification et 2FA côté NestJS, construit les tableaux de bord React multi-rôles et ajouté les chaînes d'intégration Docker + GitHub Actions.",
     contributionAr:
       "صممت مصفوفة الصلاحيات وتفكيك الوحدات ونفذت تدفقات المصادقة و2FA على جانب NestJS وبنيت لوحات React متعددة الأدوار وأضفت خطوط Docker + GitHub Actions.",
     workflow: [
@@ -611,12 +625,12 @@ export const projects: Project[] = [
       {
         title: "Appliquer la matrice RBAC",
         detail:
-          "7 rôles et 54 permissions décident de ce que chaque tableau de bord et endpoint peut faire.",
+          "7 rôles et 54 permissions décident de ce que chaque tableau de bord et chaque point de terminaison peuvent faire.",
       },
       {
         title: "Livrer en continu",
         detail:
-          "Les images Docker et GitHub Actions maintiennent les builds reproductibles du commit au déploiement.",
+          "Les images Docker et GitHub Actions maintiennent les compilations reproductibles du commit au déploiement.",
       },
     ],
     workflowAr: [
@@ -707,7 +721,7 @@ export const projects: Project[] = [
       "Analytics-aware answers",
     ],
     highlightsFr: [
-      "Workflows de cours, quiz et certificats",
+      "Flux de cours, quiz et certificats",
       "Assistant RAG sur ChromaDB",
       "Génération Ollama avec modèles locaux",
       "Réponses basées sur les analyses",
@@ -721,7 +735,7 @@ export const projects: Project[] = [
     challenge:
       "Learners ask the same questions about courses and deadlines, but answers live across lessons, quizzes and progress records. A generic chatbot would invent policies, so the assistant had to stay grounded in the platform's own content and data.",
     challengeFr:
-      "Les apprenants posent les mêmes questions sur les cours et les délais, mais les réponses se trouvent dans les leçons, les quiz et les dossiers de progression. Un chatbot générique inventerait des politiques, donc l'assistant devait rester ancré dans le propre contenu et les données de la plateforme.",
+      "Les apprenants posent les mêmes questions sur les cours et les délais, mais les réponses se trouvent dans les leçons, les quiz et les dossiers de progression. Un assistant conversationnel générique inventerait des politiques, donc l'assistant devait rester ancré dans le contenu propre de la plateforme et ses données.",
     challengeAr:
       "يطرح المتعلمون نفس الأسئلة حول الدورات والمواعيد النهائية، لكن الإجابات موجودة عبر الدروس والاختبارات وسجلات التقدم. روبوت محادثة عام سيخترع سياسات، لذا كان يجب على المساعد أن يبقى مؤسساً على محتوى المنصة وبياناتها الخاصة.",
     solution:
@@ -733,7 +747,7 @@ export const projects: Project[] = [
     contribution:
       "Built the RAG ingestion and retrieval service, connected ChromaDB and Ollama, linked the assistant to course analytics through NestJS, and integrated the chat experience into the Angular frontend.",
     contributionFr:
-      "Construit le service d'ingestion et de récupération RAG, connecté ChromaDB et Ollama, lié l'assistant aux analyses de cours via NestJS, et intégré l'expérience de chat dans le frontend Angular.",
+      "Construit le service d'ingestion et de récupération RAG, connecté ChromaDB et Ollama, lié l'assistant aux analyses de cours via NestJS, et intégré la conversation dans l'interface Angular.",
     contributionAr:
       "بنيت خدمة الاستيعاب والاسترجاع RAG وربطت ChromaDB وOllama وربطت المساعد بتحليلات الدورة عبر NestJS ودمجت تجربة الدردشة في واجهة Angular.",
     workflow: [
@@ -1012,8 +1026,8 @@ export const projects: Project[] = [
     ],
     highlightsFr: [
       "Ontologie OWL 2 dans Protégé",
-      "Triple store Apache Jena Fuseki",
-      "Pipeline de requêtes NLP vers SPARQL",
+      "Stockage triple Apache Jena Fuseki",
+      "Chaîne de requêtes en langage naturel vers SPARQL",
       "Tableau de bord énergétique React 19",
     ],
     highlightsAr: [
@@ -1031,13 +1045,13 @@ export const projects: Project[] = [
     solution:
       "Designed an OWL 2 ontology for the grid, loaded it into Apache Jena Fuseki and built a FastAPI pipeline where spaCy extracts entities and intent before a SPARQL query is generated and executed. React 19 visualizes both the graph results and the generated query.",
     solutionFr:
-      "Conçu une ontologie OWL 2 pour le réseau, chargée dans Apache Jena Fuseki et construit un pipeline FastAPI où spaCy extrait les entités et l'intention avant qu'une requête SPARQL soit générée et exécutée. React 19 visualise à la fois les résultats du graphe et la requête générée.",
+      "Conçu une ontologie OWL 2 pour le réseau, chargée dans Apache Jena Fuseki et construit une chaîne FastAPI où spaCy extrait les entités et l'intention avant qu'une requête SPARQL soit générée et exécutée. React 19 visualise à la fois les résultats du graphe et la requête générée.",
     solutionAr:
       "صممت أنطولوجيا OWL 2 للشبكة وحملتها في Apache Jena Fuseki وبنيت خط FastAPI حيث spaCy يستخرج الكيانات والنية قبل توليد وتنفيذ استعلام SPARQL. React 19 يصور كلاً من نتائج الرسم البياني والاستعلام المولد.",
     contribution:
       "Modelled the ontology in Protégé, set up the Fuseki endpoint, implemented the NLP-to-SPARQL translation in Python and built the React dashboard that inspects the results.",
     contributionFr:
-      "Modélisé l'ontologie dans Protégé, configuré le point de terminaison Fuseki, implémenté la traduction NLP vers SPARQL en Python et construit le tableau de bord React qui inspecte les résultats.",
+      "Modélisé l'ontologie dans Protégé, configuré le point de terminaison Fuseki, implémenté la traduction du langage naturel vers SPARQL en Python et construit le tableau de bord React qui inspecte les résultats.",
     contributionAr:
       "نمذجت الأنطولوجيا في Protégé وأعددت نقطة نهاية Fuseki ونفذت ترجمة NLP إلى SPARQL في Python وبنيت لوحة React التي تفحص النتائج.",
     workflow: [
@@ -1124,12 +1138,12 @@ export const projects: Project[] = [
     year: "2025",
     description: "Multi-role hackathon platform with secure bookings and ML recommendations.",
     descriptionFr:
-      "Plateforme multi-rôles de hackathons avec réservations sécurisées et recommandations ML.",
+      "Plateforme multi-rôles de hackathons avec réservations sécurisées et recommandations par apprentissage automatique.",
     descriptionAr: "منصة هاكاثونات متعددة الأدوار مع حجوزات آمنة وتوصيات ML.",
     detail:
       "A Django 5.2 platform for running hackathons: multi-role accounts, secure workshop bookings, REST APIs and ML-based workshop recommendations built with scikit-learn. Participants can also export their records as PDFs with fpdf2.",
     detailFr:
-      "Une plateforme Django 5.2 pour organiser des hackathons : comptes multi-rôles, réservations d'ateliers sécurisées, API REST et recommandations d'ateliers basées sur ML construites avec scikit-learn. Les participants peuvent également exporter leurs dossiers en PDF avec fpdf2.",
+      "Une plateforme Django 5.2 pour organiser des hackathons : comptes multi-rôles, réservations d'ateliers sécurisées, API REST et recommandations d'ateliers basées sur l'apprentissage automatique, construites avec scikit-learn. Les participants peuvent également exporter leurs dossiers en PDF avec fpdf2.",
     detailAr:
       "منصة Django 5.2 لإدارة الهاكاثونات: حسابات متعددة الأدوار وحجوزات ورش عمل آمنة وAPI REST وتوصيات ورش عمل قائمة على ML مبنية بـ scikit-learn. يمكن للمشاركين أيضاً تصدير سجلاتهم بصيغة PDF مع fpdf2.",
     tags: ["Django", "scikit-learn", "SQLite", "Bootstrap", "REST APIs"],
@@ -1162,7 +1176,7 @@ export const projects: Project[] = [
       "PDF export with fpdf2",
     ],
     highlightsFr: [
-      "Workflows de hackathon multi-rôles",
+      "Flux de hackathon multi-rôles",
       "Réservations d'ateliers sécurisées",
       "Recommandations avec scikit-learn",
       "Export PDF avec fpdf2",
@@ -1251,7 +1265,7 @@ export const projects: Project[] = [
     outcome:
       "A complete hackathon back office where bookings stay consistent and recommendations help participants discover relevant sessions.",
     outcomeFr:
-      "Un back-office de hackathon complet où les réservations restent cohérentes et les recommandations aident les participants à découvrir des sessions pertinentes.",
+      "Un espace d'administration de hackathon complet où les réservations restent cohérentes et les recommandations aident les participants à découvrir des sessions pertinentes.",
     outcomeAr:
       "مكتب خلفي كامل للهاكاثون حيث تبقى الحجوزات متسقة والتوصيات تساعد المشاركين على اكتشاف الجلسات ذات الصلة.",
     status: "Academic project",
@@ -1276,9 +1290,19 @@ export const projects: Project[] = [
  * Mirrors the CV skills section. Every technology used in a project stack must
  * appear here so the clickable filters and the assistant stay consistent.
  */
-export const skillGroups: { title: string; items: string[] }[] = [
+export const skillGroups: {
+  title: string;
+  titleFr?: string;
+  titleAr?: string;
+  items: string[];
+  /** Only set when the entries are prose rather than technology names. */
+  itemsFr?: string[];
+  itemsAr?: string[];
+}[] = [
   {
     title: "Frontend",
+    titleFr: "Interface",
+    titleAr: "الواجهة الأمامية",
     items: [
       "Angular",
       "React",
@@ -1292,6 +1316,8 @@ export const skillGroups: { title: string; items: string[] }[] = [
   },
   {
     title: "Backend",
+    titleFr: "Côté serveur",
+    titleAr: "الواجهة الخلفية",
     items: [
       "Java",
       "Spring Boot",
@@ -1310,6 +1336,8 @@ export const skillGroups: { title: string; items: string[] }[] = [
   },
   {
     title: "Databases",
+    titleFr: "Bases de données",
+    titleAr: "قواعد البيانات",
     items: [
       "MongoDB",
       "MongoDB Atlas",
@@ -1324,6 +1352,8 @@ export const skillGroups: { title: string; items: string[] }[] = [
   },
   {
     title: "AI & Data",
+    titleFr: "IA & Données",
+    titleAr: "الذكاء الاصطناعي والبيانات",
     items: [
       "Python",
       "Machine Learning",
@@ -1343,9 +1373,49 @@ export const skillGroups: { title: string; items: string[] }[] = [
       "OWL 2",
       "SPARQL",
     ],
+    itemsFr: [
+      "Python",
+      "Apprentissage automatique",
+      "XGBoost",
+      "SHAP",
+      "YOLOv8",
+      "Vision par ordinateur",
+      "OCR",
+      "PaddleOCR",
+      "RAG",
+      "LangChain",
+      "Ollama",
+      "Groq API",
+      "scikit-learn",
+      "spaCy",
+      "Protégé",
+      "OWL 2",
+      "SPARQL",
+    ],
+    itemsAr: [
+      "Python",
+      "تعلم الآلة",
+      "XGBoost",
+      "SHAP",
+      "YOLOv8",
+      "الرؤية الحاسوبية",
+      "OCR",
+      "PaddleOCR",
+      "RAG",
+      "LangChain",
+      "Ollama",
+      "Groq API",
+      "scikit-learn",
+      "spaCy",
+      "Protégé",
+      "OWL 2",
+      "SPARQL",
+    ],
   },
   {
     title: "DevOps & Cloud",
+    titleFr: "DevOps & Cloud",
+    titleAr: "DevOps والسحابة",
     items: [
       "Git",
       "GitHub",
@@ -1360,29 +1430,55 @@ export const skillGroups: { title: string; items: string[] }[] = [
   },
   {
     title: "Security & Architecture",
+    titleFr: "Sécurité & Architecture",
+    titleAr: "الأمان والمعمارية",
     items: ["OAuth 2.0 / OIDC", "JWT", "Keycloak", "RBAC", "Argon2id", "Microservices"],
   },
   {
     title: "Methodologies",
+    titleFr: "Méthodologies",
+    titleAr: "المنهجيات",
     items: ["Agile", "Scrum", "Object-Oriented Programming"],
+    itemsFr: ["Agile", "Scrum", "Programmation orientée objet"],
+    itemsAr: ["Agile", "Scrum", "البرمجة الكائنية التوجه"],
   },
   {
     title: "Languages",
+    titleFr: "Langues",
+    titleAr: "اللغات",
     items: ["Arabic — Native", "English — Intermediate", "French — Intermediate"],
+    itemsFr: ["Arabe — Natif", "Anglais — Intermédiaire", "Français — Intermédiaire"],
+    itemsAr: ["العربية — اللغة الأم", "الإنجليزية — متوسط", "الفرنسية — متوسط"],
   },
 ];
 
-export const experience = [
+export type Experience = {
+  role: string;
+  company: string;
+  /** Only set when the company/place name is prose rather than a proper noun. */
+  companyFr?: string;
+  companyAr?: string;
+  period: string;
+  detail: string;
+  roleFr?: string;
+  roleAr?: string;
+  detailFr?: string;
+  detailAr?: string;
+  highlights: readonly string[];
+  tag: string;
+};
+
+export const experience: Experience[] = [
   {
     role: "Engineering Internship · Full-Stack & AI Development",
     company: "Excellia Solutions",
     period: "07/2026 — 09/2026",
     detail:
       "Developed a banking platform on a microservices architecture: 15 Spring Boot services and 3 Python/FastAPI AI services. Integrated PaddleOCR, XGBoost/SHAP credit risk scoring and an AI assistant combining RAG and tool calling. Contributed to Keycloak security (OAuth 2.0/OIDC, JWT, RBAC), Kafka messaging, a React frontend and Docker Compose.",
-    roleFr: "Stage d'ingénierie · Développement Full-Stack & IA",
+    roleFr: "Stage d'ingénierie · Développement complet & IA",
     roleAr: "تدريب هندسي · تطوير متكامل وذكاء اصطناعي",
     detailFr:
-      "Développement d'une plateforme bancaire en architecture microservices : 15 services Spring Boot et 3 services IA Python/FastAPI. Intégration de PaddleOCR, du scoring de risque crédit XGBoost/SHAP et d'un assistant IA combinant RAG et tool calling. Contribution à la sécurité Keycloak (OAuth 2.0/OIDC, JWT, RBAC), à la messagerie Kafka, au frontend React et à Docker Compose.",
+      "Développement d'une plateforme bancaire en architecture microservices : 15 services Spring Boot et 3 services IA Python/FastAPI. Intégration de PaddleOCR, de la notation du risque de crédit XGBoost/SHAP et d'un assistant IA combinant RAG et appel d'outils. Contribution à la sécurité Keycloak (OAuth 2.0/OIDC, JWT, RBAC), à la messagerie Kafka, à l'interface React et à Docker Compose.",
     detailAr:
       "تطوير منصة مصرفية ببنية خدمات مصغرة: 15 خدمة Spring Boot و3 خدمات ذكاء اصطناعي Python/FastAPI. دمج PaddleOCR وتصنييم مخاطر الائتمان XGBoost/SHAP ومساعد ذكاء اصطناعي يجمع RAG واستدعاء الأدوات. المساهمة في أمان Keycloak (OAuth 2.0/OIDC، JWT، RBAC) ورسائل Kafka وواجهة React وDocker Compose.",
     highlights: ["Spring Boot", "FastAPI", "Keycloak", "Kafka", "React", "Docker Compose"],
@@ -1394,7 +1490,7 @@ export const experience = [
     period: "07/2025 — 09/2025",
     detail:
       "Developed web applications using Angular and Spring Boot. Designed RESTful APIs, integrated database operations and collaborated on scalable application architecture and deployment workflows.",
-    roleFr: "Stage d'été · Développement Full-Stack",
+    roleFr: "Stage d'été · Développement complet",
     roleAr: "تدريب صيفي · تطوير متكامل",
     detailFr:
       "Développement d'applications web avec Angular et Spring Boot. Conception d'API RESTful, intégration des opérations de base de données et collaboration sur l'architecture applicative évolutive et les flux de déploiement.",
@@ -1412,7 +1508,7 @@ export const experience = [
     roleFr: "Stage d'été · Développement Web",
     roleAr: "تدريب صيفي · تطوير الويب",
     detailFr:
-      "Conception d'interfaces web responsives avec React.js et développement de services backend avec Express.js, tout en participant à des projets pratiques et à des activités collaboratives.",
+      "Conception d'interfaces web responsives avec React.js et développement de services côté serveur avec Express.js, tout en participant à des projets pratiques et à des activités collaboratives.",
     detailAr:
       "بناء واجهات ويب متجاوبة مع React.js وتطوير خدمات الخلفية مع Express.js مع المشاركة في مشاريع عملية وأنشطة تطوير تعاونية.",
     highlights: ["React.js", "Express.js", "Responsive UI"],
@@ -1421,6 +1517,8 @@ export const experience = [
   {
     role: "Summer Internship · Networks & Telecommunications",
     company: "Network infrastructure",
+    companyFr: "Infrastructure réseau",
+    companyAr: "بنية الشبكة",
     period: "07/2022 — 08/2022",
     detail:
       "Introduction to network infrastructure and telecommunications systems. Configured networking equipment and practiced troubleshooting basics.",
@@ -1433,12 +1531,12 @@ export const experience = [
     highlights: ["Networking", "Telecom", "Troubleshooting"],
     tag: "Internship",
   },
-] as const;
+];
 
 export const education = {
   degree: "Software Engineering Degree",
   degreeFr: "Diplôme d'ingénieur en génie logiciel",
-  degreeAr: "شهادة هندسة في هندسة البرمجيات",
+  degreeAr: "شهادة في هندسة البرمجيات",
   school: "ESPRIT — Private Higher School of Engineering and Technology",
   schoolFr: "ESPRIT — École supérieure privée d'ingénierie et de technologie",
   schoolAr: "ESPRIT — المدرسة العليا الخاصة للهندسة والتكنولوجيا",
@@ -1447,8 +1545,7 @@ export const education = {
   periodAr: "09/2022 — 2027 (متوقع)",
   detail:
     "Full-stack development, software engineering and artificial intelligence, in Tunis, Tunisia.",
-  detailFr:
-    "Développement full-stack, génie logiciel et intelligence artificielle, à Tunis, Tunisie.",
+  detailFr: "Développement complet, génie logiciel et intelligence artificielle, à Tunis, Tunisie.",
   detailAr: "تطوير شامل وهندسة البرمجيات والذكاء الاصطناعي، في تونس العاصمة، تونس.",
 } as const;
 

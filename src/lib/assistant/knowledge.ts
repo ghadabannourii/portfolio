@@ -13,6 +13,13 @@ export type Lang = "fr" | "en" | "ar";
 /** Looks a skill group up by title so reordering the CV never breaks answers. */
 const skillGroup = (title: string) => skillGroups.find((group) => group.title === title)!;
 
+/** Localized items of a skill group (falls back to the English list). */
+const skillItems = (title: string, lang: Lang): string => {
+  const group = skillGroup(title);
+  const items = lang === "fr" ? group.itemsFr : lang === "ar" ? group.itemsAr : null;
+  return (items ?? group.items).join(lang === "ar" ? "، " : ", ");
+};
+
 export type KnowledgeDoc = {
   id: string;
   source: string;
@@ -103,7 +110,7 @@ const projectDoc = (
       en: "Highlights",
       ar: "أبرز النقاط",
     }[lang];
-    const stackLabel = { fr: "Stack", en: "Stack", ar: "الأدوات" }[lang];
+    const stackLabel = { fr: "Technologies", en: "Stack", ar: "الأدوات" }[lang];
     const separator = lang === "fr" ? " : " : ": ";
     const detail = localizedText(lang, project.detail, project.detailFr, project.detailAr) ?? "";
     const highlights =
@@ -169,7 +176,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "طالبة",
     ],
     content: {
-      fr: `${profile.name} est étudiante en dernière année de génie logiciel à l'ESPRIT et cherche un stage de fin d'études (PFE) pour 2027. Elle construit des applications web intelligentes et évolutives et a effectué un stage de développement Full-Stack & IA chez Excellia Solutions, où elle a combiné Spring Boot, NestJS, React, Python et des systèmes RAG. Elle est ouverte aux opportunités en développement full-stack, microservices ou IA.`,
+      fr: `${profile.name} est étudiante en dernière année de génie logiciel à l'ESPRIT et cherche un stage de fin d'études (PFE) pour 2027. Elle construit des applications web intelligentes et évolutives et a effectué un stage de développement complet et IA chez Excellia Solutions, où elle a combiné Spring Boot, NestJS, React, Python et des systèmes RAG. Elle est ouverte aux opportunités en développement complet, microservices ou IA.`,
       en: `${profile.name} is a final-year Software Engineering student at ESPRIT seeking a 2027 graduation internship (PFE). She builds intelligent, scalable web applications and interned in Full-Stack & AI Development at Excellia Solutions, combining Spring Boot, NestJS, React, Python and RAG systems. She is open to opportunities in full-stack development, microservices and AI.`,
       ar: `${profile.name} طالبة في السنة النهائية هندسة برمجيات في ESPRIT وتبحث عن تدريب نهاية الدراسة (PFE) لعام 2027. تبني تطبيقات ويب ذكية وقابلة للتوسع، وتدربت في تطوير الويب المتكامل والذكاء الاصطناعي لدى Excellia Solutions حيث جمعت بين Spring Boot وNestJS وReact وPython وأنظمة RAG. هي منفتحة على فرص التطوير الشامل والخدمات المصغرة والذكاء الاصطناعي.`,
     },
@@ -212,7 +219,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "طموحة",
     ],
     content: {
-      fr: `Ghada est connue comme Problem Solver, Fast Learner, Team Player et grande rêveuse. Elle croit que les meilleures solutions naissent de la curiosité et de la collaboration. Elle apprend vite, s'adapte facilement à de nouveaux stacks, et donne le meilleur d'elle-même en équipe. Son crédo : construire des systèmes qui raisonnent et des interfaces que les gens apprécient vraiment utiliser.`,
+      fr: `Ghada est connue comme ${profile.traitsFr.slice(0, 3).join(", ")} et grande rêveuse. Elle croit que les meilleures solutions naissent de la curiosité et de la collaboration. Elle apprend vite, s'adapte facilement à de nouvelles piles techniques, et donne le meilleur d'elle-même en équipe. Son crédo : construire des systèmes qui raisonnent et des interfaces que les gens apprécient vraiment utiliser.`,
       en: `Ghada is known as a Problem Solver, Fast Learner, Team Player and big dreamer. She believes the best solutions come from curiosity and collaboration. She learns quickly, adapts easily to new stacks, and brings her best self to a team. Her motto: build systems that reason and interfaces people genuinely enjoy using.`,
       ar: `غادة معروفة بكونها حلّالة مشكلات، سريعة التعلم، ولاعبة فريق وصاحبة أحلام كبيرة. تؤمن بأن أفضل الحلول تولد من الفضول والتعاون. تتعلم بسرعة وتتكيف بسهولة مع تقنيات جديدة وتعطي أفضل ما لديها في الفريق. شعارها: بناء أنظمة تفكر وواجهات يستمتع الناس باستخدامها.`,
     },
@@ -246,9 +253,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "ويب",
     ],
     content: {
-      fr: `Ses domaines de prédilection : ${profile.focus.join(", ")}. Elle aime transformer une idée ambitieuse en produit réel et utilisable. Ce qui la distingue : elle ne s'arrête pas au modèle — elle le connecte à une API, l'enveloppe dans une interface soignée, et le déploie.`,
+      fr: `Ses domaines de prédilection : ${profile.focusFr.join(", ")}. Elle aime transformer une idée ambitieuse en produit réel et utilisable. Ce qui la distingue : elle ne s'arrête pas au modèle — elle le connecte à une API, l'enveloppe dans une interface soignée, et le déploie.`,
       en: `Her focus areas: ${profile.focus.join(", ")}. She loves turning an ambitious idea into a real, usable product. What sets her apart: she doesn't stop at the model — she connects it to an API, wraps it in a polished interface, and ships it.`,
-      ar: `مجالات تركيزها: ${profile.focus.join("، ")}. تحوّل الأفكار الطموحة إلى منتجات حقيقية يمكن استخدامها. ما يميزها: لا تتوقف عند النموذج — بل تربطه بواجهة برمجية، وتلفّه بواجهة مصقولة، وتنشره.`,
+      ar: `مجالات تركيزها: ${profile.focusAr.join("، ")}. تحوّل الأفكار الطموحة إلى منتجات حقيقية يمكن استخدامها. ما يميزها: لا تتوقف عند النموذج — بل تربطه بواجهة برمجية، وتلفّه بواجهة مصقولة، وتنشره.`,
     },
   },
   {
@@ -359,9 +366,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "باكند",
     ],
     content: {
-      fr: `Côté backend et frameworks, elle utilise ${skillGroup("Backend").items.join(", ")}. Elle est à l'aise pour construire des API RESTful robustes, des microservices bien structurés et des services fiables capables de passer à l'échelle.`,
-      en: `On the backend and frameworks side, she uses ${skillGroup("Backend").items.join(", ")}. She is comfortable building robust RESTful APIs, well-structured microservices and reliable services that scale.`,
-      ar: `في مجال الخوادم والأطر، تستخدم ${skillGroup("Backend").items.join("، ")}. تبني بكفاءة واجهات برمجية RESTful قوية وخدمات مصغّرة منظمة جيداً وخدمات موثوقة قابلة للتوسع.`,
+      fr: `Côté serveur et frameworks, elle utilise ${skillItems("Backend", "fr")}. Elle est à l'aise pour construire des API RESTful robustes, des microservices bien structurés et des services fiables capables de passer à l'échelle.`,
+      en: `On the backend and frameworks side, she uses ${skillItems("Backend", "en")}. She is comfortable building robust RESTful APIs, well-structured microservices and reliable services that scale.`,
+      ar: `في مجال الخوادم والأطر، تستخدم ${skillItems("Backend", "ar")}. تبني بكفاءة واجهات برمجية RESTful قوية وخدمات مصغّرة منظمة جيداً وخدمات موثوقة قابلة للتوسع.`,
     },
   },
   {
@@ -422,9 +429,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "أدوات",
     ],
     content: {
-      fr: `Côté IA et LLM, sa stack comprend ${skillGroup("AI & Data").items.join(", ")}. Elle construit des systèmes où le modèle récupère le bon contexte via RAG et peut appeler des outils pour agir. Concrètement : pipelines RAG avec ChromaDB et Ollama, tool calling avec Groq, scoring XGBoost/SHAP et computer vision avec YOLOv8/PaddleOCR.`,
-      en: `On the AI and LLM side, her stack includes ${skillGroup("AI & Data").items.join(", ")}. She builds systems where the model retrieves the right context via RAG and can call tools to take action. Concretely: RAG pipelines with ChromaDB and Ollama, tool calling with Groq, XGBoost/SHAP scoring and computer vision with YOLOv8/PaddleOCR.`,
-      ar: `في الذكاء الاصطناعي وأنظمة LLM، تشمل أدواتها ${skillGroup("AI & Data").items.join("، ")}. تبني أنظمة يسترجع فيها النموذج السياق الصحيح عبر RAG ويمكنه استدعاء أدوات للتنفيذ. ملموساً: خطوط RAG مع ChromaDB وOllama، واستدعاء أدوات مع Groq، وتقييم XGBoost/SHAP، ورؤية حاسوبية بـYOLOv8/PaddleOCR.`,
+      fr: `Côté IA et LLM, sa pile technique comprend ${skillItems("AI & Data", "fr")}. Elle construit des systèmes où le modèle récupère le bon contexte via RAG et peut appeler des outils pour agir. Concrètement : chaînes RAG avec ChromaDB et Ollama, appel d'outils avec Groq, notation XGBoost/SHAP et vision par ordinateur avec YOLOv8/PaddleOCR.`,
+      en: `On the AI and LLM side, her stack includes ${skillItems("AI & Data", "en")}. She builds systems where the model retrieves the right context via RAG and can call tools to take action. Concretely: RAG pipelines with ChromaDB and Ollama, tool calling with Groq, XGBoost/SHAP scoring and computer vision with YOLOv8/PaddleOCR.`,
+      ar: `في الذكاء الاصطناعي وأنظمة LLM، تشمل أدواتها ${skillItems("AI & Data", "ar")}. تبني أنظمة يسترجع فيها النموذج السياق الصحيح عبر RAG ويمكنه استدعاء أدوات للتنفيذ. ملموساً: خطوط RAG مع ChromaDB وOllama، واستدعاء أدوات مع Groq، وتقييم XGBoost/SHAP، ورؤية حاسوبية بـYOLOv8/PaddleOCR.`,
     },
   },
   projectDoc(
@@ -467,7 +474,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "تدقيق",
     ],
     {
-      fr: `La Digital Banking Platform (2026) est une plateforme bancaire en microservices construite chez Excellia Solutions : 15 services Spring Boot, 3 services IA (OCR, scoring crédit, chatbot RAG) et 22 conteneurs Docker orchestrés.`,
+      fr: `La Digital Banking Platform (2026) est une plateforme bancaire en microservices construite chez Excellia Solutions : 15 services Spring Boot, 3 services IA (OCR, notation de crédit, assistant RAG) et 22 conteneurs Docker orchestrés.`,
       en: `The Digital Banking Platform (2026) is a microservices banking platform built at Excellia Solutions: 15 Spring Boot services, 3 AI services (OCR, credit scoring, RAG chatbot) and 22 orchestrated Docker containers.`,
       ar: `المنصة المصرفية الرقمية (2026) منصة مصرفية تعتمد على الخدمات المصغرة بُنيت في Excellia Solutions: 15 خدمة Spring Boot و3 خدمات ذكاء اصطناعي (OCR، تقييم الائتمان، محادثة RAG) و22 حاوية Docker منسقة.`,
     },
@@ -500,7 +507,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "دفع",
     ],
     {
-      fr: `SkinBeauty (2026) est une plateforme de soins de la peau alimentée par l'IA avec un chatbot RAG et des routines personnalisées.`,
+      fr: `SkinBeauty (2026) est une plateforme de soins de la peau alimentée par l'IA avec un assistant conversationnel RAG et des routines personnalisées.`,
       en: `SkinBeauty (2026) is an AI-powered skincare platform with a RAG chatbot and personalized routines.`,
       ar: `SkinBeauty (2026) منصة عناية بالبشرة مدعومة بالذكاء الاصطناعي مع مساعد RAG وروتينات مخصصة.`,
     },
@@ -655,7 +662,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "توصية",
     ],
     {
-      fr: `HackFlow est une plateforme multi-rôles de hackathons avec réservations sécurisées et recommandations ML.`,
+      fr: `HackFlow est une plateforme multi-rôles de hackathons avec réservations sécurisées et recommandations fondées sur l'apprentissage automatique.`,
       en: `HackFlow is a multi-role hackathon platform with secure bookings and ML recommendations.`,
       ar: `HackFlow منصة هاكاثونات متعددة الأدوار مع حجوزات آمنة وتوصيات ML.`,
     },
@@ -683,7 +690,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "أعمال",
     ],
     content: {
-      fr: `Ghada a construit sept projets qui montrent sa polyvalence : la Digital Banking Platform (15 microservices Spring Boot, OCR, scoring crédit XGBoost/SHAP et chatbot RAG chez Excellia Solutions), SkinBeauty (microservices, Keycloak, Stripe et RAG), SmartSite AI (25 modules, 7 rôles, 54 permissions), TechHub (apprentissage en ligne avec assistant RAG), AquaSecure (surveillance de l'eau, Groq et tool calling), SolarX (ontologie OWL 2 et NLP vers SPARQL) et HackFlow (hackathons et recommandations ML). Du modèle au frontend, chaque projet va jusqu'à une application utilisable.`,
+      fr: `Ghada a construit sept projets qui montrent sa polyvalence : la Digital Banking Platform (15 microservices Spring Boot, OCR, notation de crédit XGBoost/SHAP et assistant RAG chez Excellia Solutions), SkinBeauty (microservices, Keycloak, Stripe et RAG), SmartSite AI (25 modules, 7 rôles, 54 permissions), TechHub (apprentissage en ligne avec assistant RAG), AquaSecure (surveillance de l'eau, Groq et appel d'outils), SolarX (ontologie OWL 2 et langage naturel vers SPARQL) et HackFlow (hackathons et recommandations par apprentissage automatique). Du modèle à l'interface, chaque projet va jusqu'à une application utilisable.`,
       en: `Ghada built seven projects that show her versatility: the Digital Banking Platform (15 Spring Boot microservices, OCR, XGBoost/SHAP credit scoring and a RAG chatbot at Excellia Solutions), SkinBeauty (microservices, Keycloak, Stripe and RAG), SmartSite AI (25 modules, 7 roles, 54 permissions), TechHub (e-learning with a RAG assistant), AquaSecure (water monitoring, Groq and tool calling), SolarX (OWL 2 ontology and NLP-to-SPARQL) and HackFlow (hackathons and ML recommendations). From model to frontend, each project goes all the way to a usable application.`,
       ar: `أنجزت غادة سبعة مشاريع تُظهر تعدديتها: المنصة المصرفية الرقمية (15 خدمة Spring Boot وOCR وتصنييم ائتماني XGBoost/SHAP ومحادثة RAG في Excellia Solutions)، SkinBeauty (خدمات مصغرة وKeycloak وStripe وRAG)، SmartSite AI (25 وحدة و7 أدوار و54 صلاحية)، TechHub (تعلم إلكتروني بمساعد RAG)، AquaSecure (مراقبة المياه وGroq واستدعاء أدوات)، SolarX (أنطولوجيا OWL 2 وتحويل NLP إلى SPARQL)، وHackFlow (هاكاثونات وتوصيات ML). من النموذج إلى الواجهة، كل مشروع يصل إلى تطبيق قابل للاستخدام.`,
     },
@@ -714,7 +721,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "معتمدة",
     ],
     content: {
-      fr: `D'après son CV : ${certificates.map((c) => `${c.title} (${c.issuer})`).join(" ; ")}. Elle complète ces certifications par un apprentissage continu en développement full-stack, DevOps, IA et cloud.`,
+      fr: `D'après son CV : ${certificates.map((c) => `${c.title} (${c.issuer})`).join(" ; ")}. Elle complète ces certifications par un apprentissage continu en développement complet, DevOps, IA et cloud.`,
       en: `From her CV: ${certificates.map((c) => `${c.title} (${c.issuer})`).join("; ")}. She complements these certifications with continuous self-learning in full-stack development, DevOps, AI and cloud.`,
       ar: `حسب سيرتها الذاتية: ${certificates.map((c) => `${c.title} (${c.issuer})`).join("؛ ")}. وتكمل هذه الشهادات بتعلّم مستمر في التطوير الشامل وDevOps والذكاء الاصطناعي والسحابة.`,
     },
@@ -749,14 +756,15 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "بريد",
       "إيميل",
       "جيت هاب",
+      "github",
       "لينكد إن",
       "اتصال",
       "توظيف",
     ],
     content: {
-      fr: `Le meilleur moyen de contacter Ghada : ${profile.email}. Email universitaire : ${profile.outlook}. Téléphone : ${profile.phone}. LinkedIn : ${profile.linkedin}. GitHub : ${profile.github}. Le formulaire du portfolio envoie directement le message dans ses deux boîtes mail. Elle est ouverte aux stages (dont le PFE 2027) et aux collaborations sur des projets IA ou web. Son CV est téléchargeable depuis le portfolio.`,
+      fr: `Le meilleur moyen de contacter Ghada : ${profile.email}. Courriel universitaire : ${profile.outlook}. Téléphone : ${profile.phone}. LinkedIn : ${profile.linkedin}. GitHub : ${profile.github}. Le formulaire du portfolio envoie directement le message dans ses deux boîtes mail. Elle est ouverte aux stages (dont le PFE 2027) et aux collaborations sur des projets IA ou web. Son CV est téléchargeable depuis le portfolio.`,
       en: `The best way to reach Ghada: ${profile.email}. University email: ${profile.outlook}. Phone: ${profile.phone}. LinkedIn: ${profile.linkedin}. GitHub: ${profile.github}. The portfolio contact form delivers messages straight to both inboxes. She is open to internships (including a 2027 PFE) and collaboration on AI or web projects. Her CV is downloadable from the portfolio.`,
-      ar: `أفضل طريقة للتواصل مع غادة: ${profile.email}. البريد الجامعي: ${profile.outlook}. الهاتف: ${profile.phone}. لينكد إن: ${profile.linkedin}. جيت هاب: ${profile.github}. نموذج التواصل في الموقع يرسل الرسالة مباشرة إلى بريديها. منفتحة على التدريب (بما فيه PFE 2027) والتعاون في مشاريع الذكاء الاصطناعي أو الويب. يمكن تحميل سيرتها الذاتية من الموقع.`,
+      ar: `أفضل طريقة للتواصل مع غادة: ${profile.email}. البريد الجامعي: ${profile.outlook}. الهاتف: ${profile.phone}. LinkedIn: ${profile.linkedin}. GitHub: ${profile.github}. نموذج التواصل في الموقع يرسل الرسالة مباشرة إلى بريديها. منفتحة على التدريب (بما فيه PFE 2027) والتعاون في مشاريع الذكاء الاصطناعي أو الويب. يمكن تحميل سيرتها الذاتية من الموقع.`,
     },
   },
   {
@@ -789,9 +797,9 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "فريق",
     ],
     content: {
-      fr: `On la décrit comme ${profile.traits.join(", ").toLowerCase()}. Elle croit que les meilleures solutions viennent de la curiosité et de la collaboration. Elle apprend vite, s'adapte facilement à de nouveaux stacks, et donne le meilleur d'elle-même en équipe.`,
+      fr: `On la décrit comme ${profile.traitsFr.join(", ").toLowerCase()}. Elle croit que les meilleures solutions viennent de la curiosité et de la collaboration. Elle apprend vite, s'adapte facilement à de nouvelles piles techniques, et donne le meilleur d'elle-même en équipe.`,
       en: `She is described as ${profile.traits.join(", ").toLowerCase()}. She believes the best solutions come from curiosity and collaboration. She learns quickly, adapts easily to new stacks, and brings her best to a team.`,
-      ar: `تُوصف بأنها ${profile.traits.join("، ")}. تؤمن بأن أفضل الحلول تولد من الفضول والتعاون. تتعلم بسرعة وتتكيف بسهولة مع تقنيات جديدة وتعطي أفضل ما لديها في الفريق.`,
+      ar: `تُوصف بأنها ${profile.traitsAr.join("، ")}. تؤمن بأن أفضل الحلول تولد من الفضول والتعاون. تتعلم بسرعة وتتكيف بسهولة مع تقنيات جديدة وتعطي أفضل ما لديها في الفريق.`,
     },
   },
   {
@@ -826,7 +834,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "فرصة",
     ],
     content: {
-      fr: `Ghada est actuellement ouverte aux opportunités professionnelles. Elle est en dernière année et cherche un stage de fin d'études (PFE) pour 2027 en génie logiciel, développement full-stack ou IA. Elle souhaite rejoindre une équipe ambitieuse qui travaille sur des produits web intelligents, des systèmes IA ou des architectures cloud.`,
+      fr: `Ghada est actuellement ouverte aux opportunités professionnelles. Elle est en dernière année et cherche un stage de fin d'études (PFE) pour 2027 en génie logiciel, développement complet ou IA. Elle souhaite rejoindre une équipe ambitieuse qui travaille sur des produits web intelligents, des systèmes IA ou des architectures cloud.`,
       en: `Ghada is currently open to professional opportunities. She is in her final year and looking for a 2027 graduation internship (PFE) in software engineering, full-stack development or AI. She wants to join an ambitious team working on intelligent web products, AI systems or cloud architectures.`,
       ar: `غادة منفتحة حالياً على الفرص المهنية. هي في سنتها النهائية وتبحث عن تدريب نهاية الدراسة (PFE) لعام 2027 في هندسة البرمجيات أو التطوير الشامل أو الذكاء الاصطناعي. وتسعى للانضمام إلى فريق طموح يعمل على منتجات ويب ذكية أو أنظمة ذكاء اصطناعي أو معماريات سحابية.`,
     },
