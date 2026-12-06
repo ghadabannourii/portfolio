@@ -244,3 +244,69 @@ describe("language purity + security verification", () => {
     expect(findings).toEqual([]);
   });
 });
+
+/** Regression guards: the translatable labels must really be translated. */
+describe("translatable labels are localized", () => {
+  const skills = (lang: Lang) =>
+    answer(
+      lang === "fr"
+        ? "Quelles sont ses compétences ?"
+        : lang === "ar"
+          ? "ما هي مهاراتها؟"
+          : "What are her skills?",
+      lang,
+    ).text;
+
+  it("keeps only the technology names in English for a French answer", () => {
+    const text = skills("fr");
+    expect(text).toContain("Bases de données");
+    expect(text).toContain("Méthodologies");
+    expect(text).toContain("Langues");
+    expect(text).toContain("Sécurité & Architecture");
+    expect(text).toContain("Arabe — Natif");
+    expect(text).toContain("Programmation orientée objet");
+    expect(text).not.toContain("**Databases**");
+    expect(text).not.toContain("**Methodologies**");
+    expect(text).not.toContain("Arabic — Native");
+    expect(text).not.toContain("Object-Oriented Programming");
+  });
+
+  it("keeps only the technology names in English for an Arabic answer", () => {
+    const text = skills("ar");
+    expect(text).toContain("قواعد البيانات");
+    expect(text).toContain("اللغات");
+    expect(text).toContain("المنهجيات");
+    expect(text).toContain("العربية — اللغة الأم");
+    expect(text).not.toContain("**Databases**");
+    expect(text).not.toContain("Arabic — Native");
+    expect(text).not.toContain("Intermediate");
+  });
+
+  it("translates the certification status but not the certificate name", () => {
+    expect(answer("Quelles certifications a-t-elle ?", "fr").text).toContain("Hedera, Certifiée");
+    expect(answer("ما هي شهاداتها؟", "ar").text).toContain("Hedera، معتمدة");
+    expect(answer("What certificates does she have?", "en").text).toContain("Hedera, Certified");
+  });
+
+  it("translates the overview focus areas and the education block", () => {
+    expect(answer("Qui est Ghada ?", "fr").text).toContain("Développement Web");
+    expect(answer("من هي غادة؟", "ar").text).toContain("تطوير الويب");
+
+    const fr = answer("Quelles sont ses études ?", "fr").text;
+    expect(fr).toContain("Diplôme d'ingénieur");
+    expect(fr).toContain("(attendu)");
+    expect(fr).not.toContain("expected");
+
+    const ar = answer("ما هي دراستها؟", "ar").text;
+    expect(ar).toContain("(متوقع)");
+    expect(ar).not.toContain("expected");
+  });
+
+  it("translates the internship place name in French and Arabic", () => {
+    expect(answer("Où a-t-elle fait son stage ?", "fr").text).toContain("Infrastructure réseau");
+    expect(answer("أين تدربت؟", "ar").text).toContain("بنية الشبكة");
+    expect(answer("Où a-t-elle fait son stage ?", "fr").text).not.toContain(
+      "Network infrastructure",
+    );
+  });
+});

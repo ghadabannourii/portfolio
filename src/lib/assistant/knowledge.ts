@@ -749,6 +749,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "بريد",
       "إيميل",
       "جيت هاب",
+      "github",
       "لينكد إن",
       "اتصال",
       "توظيف",
@@ -756,7 +757,7 @@ export const knowledgeBase: KnowledgeDoc[] = [
     content: {
       fr: `Le meilleur moyen de contacter Ghada : ${profile.email}. Email universitaire : ${profile.outlook}. Téléphone : ${profile.phone}. LinkedIn : ${profile.linkedin}. GitHub : ${profile.github}. Le formulaire du portfolio envoie directement le message dans ses deux boîtes mail. Elle est ouverte aux stages (dont le PFE 2027) et aux collaborations sur des projets IA ou web. Son CV est téléchargeable depuis le portfolio.`,
       en: `The best way to reach Ghada: ${profile.email}. University email: ${profile.outlook}. Phone: ${profile.phone}. LinkedIn: ${profile.linkedin}. GitHub: ${profile.github}. The portfolio contact form delivers messages straight to both inboxes. She is open to internships (including a 2027 PFE) and collaboration on AI or web projects. Her CV is downloadable from the portfolio.`,
-      ar: `أفضل طريقة للتواصل مع غادة: ${profile.email}. البريد الجامعي: ${profile.outlook}. الهاتف: ${profile.phone}. لينكد إن: ${profile.linkedin}. جيت هاب: ${profile.github}. نموذج التواصل في الموقع يرسل الرسالة مباشرة إلى بريديها. منفتحة على التدريب (بما فيه PFE 2027) والتعاون في مشاريع الذكاء الاصطناعي أو الويب. يمكن تحميل سيرتها الذاتية من الموقع.`,
+      ar: `أفضل طريقة للتواصل مع غادة: ${profile.email}. البريد الجامعي: ${profile.outlook}. الهاتف: ${profile.phone}. LinkedIn: ${profile.linkedin}. GitHub: ${profile.github}. نموذج التواصل في الموقع يرسل الرسالة مباشرة إلى بريديها. منفتحة على التدريب (بما فيه PFE 2027) والتعاون في مشاريع الذكاء الاصطناعي أو الويب. يمكن تحميل سيرتها الذاتية من الموقع.`,
     },
   },
   {

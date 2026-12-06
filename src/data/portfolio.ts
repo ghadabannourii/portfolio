@@ -39,6 +39,8 @@ export const profile = {
   portrait,
   banner,
   focus: ["Web Development", "Microservices", "AI & Machine Learning", "LLM & RAG"] as const,
+  focusFr: ["Développement Web", "Microservices", "IA & Machine Learning", "LLM & RAG"] as const,
+  focusAr: ["تطوير الويب", "الخدمات المصغرة", "الذكاء الاصطناعي وتعلم الآلة", "LLM & RAG"] as const,
   traits: ["Problem Solver", "Fast Learner", "Team Player", "Dream Big"] as const,
   caseNumber: "GB-2026",
 } as const;
@@ -1276,9 +1278,19 @@ export const projects: Project[] = [
  * Mirrors the CV skills section. Every technology used in a project stack must
  * appear here so the clickable filters and the assistant stay consistent.
  */
-export const skillGroups: { title: string; items: string[] }[] = [
+export const skillGroups: {
+  title: string;
+  titleFr?: string;
+  titleAr?: string;
+  items: string[];
+  /** Only set when the entries are prose rather than technology names. */
+  itemsFr?: string[];
+  itemsAr?: string[];
+}[] = [
   {
     title: "Frontend",
+    titleFr: "Frontend",
+    titleAr: "الواجهة الأمامية",
     items: [
       "Angular",
       "React",
@@ -1292,6 +1304,8 @@ export const skillGroups: { title: string; items: string[] }[] = [
   },
   {
     title: "Backend",
+    titleFr: "Backend",
+    titleAr: "الواجهة الخلفية",
     items: [
       "Java",
       "Spring Boot",
@@ -1310,6 +1324,8 @@ export const skillGroups: { title: string; items: string[] }[] = [
   },
   {
     title: "Databases",
+    titleFr: "Bases de données",
+    titleAr: "قواعد البيانات",
     items: [
       "MongoDB",
       "MongoDB Atlas",
@@ -1324,6 +1340,8 @@ export const skillGroups: { title: string; items: string[] }[] = [
   },
   {
     title: "AI & Data",
+    titleFr: "IA & Data",
+    titleAr: "الذكاء الاصطناعي والبيانات",
     items: [
       "Python",
       "Machine Learning",
@@ -1346,6 +1364,8 @@ export const skillGroups: { title: string; items: string[] }[] = [
   },
   {
     title: "DevOps & Cloud",
+    titleFr: "DevOps & Cloud",
+    titleAr: "DevOps والسحابة",
     items: [
       "Git",
       "GitHub",
@@ -1360,19 +1380,45 @@ export const skillGroups: { title: string; items: string[] }[] = [
   },
   {
     title: "Security & Architecture",
+    titleFr: "Sécurité & Architecture",
+    titleAr: "الأمان والمعمارية",
     items: ["OAuth 2.0 / OIDC", "JWT", "Keycloak", "RBAC", "Argon2id", "Microservices"],
   },
   {
     title: "Methodologies",
+    titleFr: "Méthodologies",
+    titleAr: "المنهجيات",
     items: ["Agile", "Scrum", "Object-Oriented Programming"],
+    itemsFr: ["Agile", "Scrum", "Programmation orientée objet"],
+    itemsAr: ["Agile", "Scrum", "البرمجة الكائنية التوجه"],
   },
   {
     title: "Languages",
+    titleFr: "Langues",
+    titleAr: "اللغات",
     items: ["Arabic — Native", "English — Intermediate", "French — Intermediate"],
+    itemsFr: ["Arabe — Natif", "Anglais — Intermédiaire", "Français — Intermédiaire"],
+    itemsAr: ["العربية — اللغة الأم", "الإنجليزية — متوسط", "الفرنسية — متوسط"],
   },
 ];
 
-export const experience = [
+export type Experience = {
+  role: string;
+  company: string;
+  /** Only set when the company/place name is prose rather than a proper noun. */
+  companyFr?: string;
+  companyAr?: string;
+  period: string;
+  detail: string;
+  roleFr?: string;
+  roleAr?: string;
+  detailFr?: string;
+  detailAr?: string;
+  highlights: readonly string[];
+  tag: string;
+};
+
+export const experience: Experience[] = [
   {
     role: "Engineering Internship · Full-Stack & AI Development",
     company: "Excellia Solutions",
@@ -1421,6 +1467,8 @@ export const experience = [
   {
     role: "Summer Internship · Networks & Telecommunications",
     company: "Network infrastructure",
+    companyFr: "Infrastructure réseau",
+    companyAr: "بنية الشبكة",
     period: "07/2022 — 08/2022",
     detail:
       "Introduction to network infrastructure and telecommunications systems. Configured networking equipment and practiced troubleshooting basics.",
@@ -1433,12 +1481,12 @@ export const experience = [
     highlights: ["Networking", "Telecom", "Troubleshooting"],
     tag: "Internship",
   },
-] as const;
+];
 
 export const education = {
   degree: "Software Engineering Degree",
   degreeFr: "Diplôme d'ingénieur en génie logiciel",
-  degreeAr: "شهادة هندسة في هندسة البرمجيات",
+  degreeAr: "شهادة في هندسة البرمجيات",
   school: "ESPRIT — Private Higher School of Engineering and Technology",
   schoolFr: "ESPRIT — École supérieure privée d'ingénierie et de technologie",
   schoolAr: "ESPRIT — المدرسة العليا الخاصة للهندسة والتكنولوجيا",
