@@ -246,7 +246,7 @@ const projectAnswerFor = (query: string, lang: Lang): string | null => {
     },
   }[lang];
   const separator = lang === "fr" ? " : " : ": ";
-  const stack = { fr: "Stack", en: "Stack", ar: "الأدوات" }[lang];
+  const stack = { fr: "Technologies", en: "Stack", ar: "الأدوات" }[lang];
 
   // Get localized content
   const detail =
@@ -363,18 +363,20 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   overview: {
     fr: {
       text: () =>
-        `Voici le briefing sur **${profile.name}** 👋\n\n• **Qui ?** Étudiante en dernière année de génie logiciel à l'ESPRIT — à la recherche d'un stage de fin d'études (PFE) pour 2027. Dernier stage : Full-Stack & AI chez Excellia Solutions.\n• **Ce qu'elle construit** — Applications web intelligentes : ${profile.focusFr.slice(0, 3).join(", ")}.\n• **Stack** — ${skillGroups
+        `Voici le résumé sur **${profile.name}** 👋\n\n• **Qui ?** Étudiante en dernière année de génie logiciel à l'ESPRIT — à la recherche d'un stage de fin d'études (PFE) pour 2027. Dernier stage : Développement complet & IA chez Excellia Solutions.\n• **Ce qu'elle construit** — Applications web intelligentes : ${profile.focusFr.slice(0, 3).join(", ")}.\n• **Technologies** — ${skillGroups
           .find((group) => group.title === "Backend")!
           .items.slice(0, 4)
-          .join(", ")} côté backend · ${skillGroups
-          .find((group) => group.title === "AI & Data")!
-          .items.slice(0, 6)
+          .join(", ")} côté serveur · ${(
+          skillGroups.find((group) => group.title === "AI & Data")!.itemsFr ??
+          skillGroups.find((group) => group.title === "AI & Data")!.items
+        )
+          .slice(0, 6)
           .join(
             ", ",
-          )} côté IA.\n• **Projets** — ${projects.length} projets : microservices, RBAC, RAG, ontologie sémantique et recommandation ML.\n\nTu veux que j'approfondisse un point ?`,
+          )} côté IA.\n• **Projets** — ${projects.length} projets : microservices, RBAC, RAG, ontologie sémantique et recommandation par apprentissage automatique.\n\nTu veux que j'approfondisse un point ?`,
       suggestions: [
         { label: "Ses projets", prompt: "Parle-moi de ses projets" },
-        { label: "Stack & IA", prompt: "Quelles sont ses compétences ?" },
+        { label: "Technologies & IA", prompt: "Quelles sont ses compétences ?" },
         { label: "La contacter", prompt: "Comment contacter Ghada ?" },
       ],
     },
@@ -400,9 +402,11 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
         `إليك نبذة عن **${profile.name}** 👋\n\n• **من هي؟** طالبة في السنة النهائية هندسة برمجيات في ESPRIT — تبحث عن تدريب نهاية الدراسة (PFE) لعام 2027. آخر تدريب: التطوير الشامل والذكاء الاصطناعي لدى Excellia Solutions.\n• **ما تبنيه** — تطبيقات ويب ذكية: ${profile.focusAr.slice(0, 3).join("، ")}.\n• **الأدوات** — ${skillGroups
           .find((group) => group.title === "Backend")!
           .items.slice(0, 4)
-          .join("، ")} في الخوادم · ${skillGroups
-          .find((group) => group.title === "AI & Data")!
-          .items.slice(0, 6)
+          .join("، ")} في الخوادم · ${(
+          skillGroups.find((group) => group.title === "AI & Data")!.itemsAr ??
+          skillGroups.find((group) => group.title === "AI & Data")!.items
+        )
+          .slice(0, 6)
           .join(
             "، ",
           )} في الذكاء الاصطناعي.\n• **المشاريع** — ${projects.length} مشاريع: خدمات مصغرة وصلاحيات وRAG وأنطولوجيا دلالية وتوصيات ML.\n\nهل تريد التعمق في نقطة معينة؟`,
@@ -451,7 +455,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   skills: {
     fr: {
       text: () =>
-        `Sa stack, en un coup d'œil :\n\n${skillGroups
+        `Ses technologies, en un coup d'œil :\n\n${skillGroups
           .map(
             (group) =>
               `• **${group.titleFr ?? group.title}** — ${(group.itemsFr ?? group.items).join(", ")}`,
@@ -570,7 +574,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
   contact: {
     fr: {
       text: () =>
-        `Pour échanger avec Ghada :\n\n• **Email** — ${profile.email}\n• **Email universitaire** — ${profile.outlook}\n• **Téléphone** — ${profile.phone}\n• **LinkedIn** — ${profile.linkedin}\n• **GitHub** — ${profile.github}\n\nSon CV est téléchargeable directement depuis le portfolio.`,
+        `Pour échanger avec Ghada :\n\n• **Courriel** — ${profile.email}\n• **Courriel universitaire** — ${profile.outlook}\n• **Téléphone** — ${profile.phone}\n• **LinkedIn** — ${profile.linkedin}\n• **GitHub** — ${profile.github}\n\nSon CV est téléchargeable directement depuis le portfolio.`,
       suggestions: [
         { label: "Qui est Ghada ?", prompt: "Qui est Ghada ?" },
         { label: "Ses projets", prompt: "Parle-moi de ses projets" },
@@ -600,7 +604,7 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
       suggestions: [
         { label: "Qui est Ghada ?", prompt: "Qui est Ghada ?" },
         { label: "Ses projets IA", prompt: "Parle-moi de ses projets IA" },
-        { label: "Sa stack AI", prompt: "Quelles sont ses compétences en IA ?" },
+        { label: "Ses technologies IA", prompt: "Quelles sont ses compétences en IA ?" },
       ],
     },
     en: {
@@ -649,7 +653,7 @@ const DEFAULT_SUGGESTIONS: Record<Lang, Suggestion[]> = {
   fr: [
     { label: "Qui est Ghada ?", prompt: "Qui est Ghada ?" },
     { label: "Ses projets", prompt: "Parle-moi de ses projets" },
-    { label: "Stack & IA", prompt: "Quelles sont ses compétences en IA ?" },
+    { label: "Technologies & IA", prompt: "Quelles sont ses compétences en IA ?" },
     { label: "La contacter", prompt: "Comment contacter Ghada ?" },
   ],
   en: [
@@ -738,7 +742,7 @@ export function answer(query: string, lang: Lang): AssistantAnswer {
   }
 
   const fallback = {
-    fr: `Je n'ai pas cette information dans le portfolio de Ghada 🤔 Je peux te parler de ses projets, de sa stack, de son parcours ou de ses certifications.`,
+    fr: `Je n'ai pas cette information dans le portfolio de Ghada 🤔 Je peux te parler de ses projets, de ses technologies, de son parcours ou de ses certifications.`,
     en: `I don't have that in Ghada's portfolio 🤔 I can tell you about her projects, stack, background or certifications.`,
     ar: `لا تتوفر هذه المعلومة في موقع غادة 🤔 يمكنني الحديث عن مشاريعها أو أدواتها أو مسارها أو شهاداتها.`,
   }[lang];
