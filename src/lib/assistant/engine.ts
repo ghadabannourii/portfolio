@@ -317,6 +317,20 @@ function certificateStatus(value: string, lang: Lang): string {
   return { fr: "Certifiée", en: "Certified", ar: "معتمدة" }[lang];
 }
 
+/**
+ * One suggestion chip per project, generated from the portfolio so the chat
+ * always offers every project — never a hand-picked subset.
+ */
+function projectSuggestions(lang: Lang): Suggestion[] {
+  const prompt = (title: string) =>
+    lang === "fr"
+      ? `Parle-moi du projet ${title}`
+      : lang === "ar"
+        ? `حدثني عن ${title}`
+        : `Tell me about ${title}`;
+  return projects.map((project) => ({ label: project.title, prompt: prompt(project.title) }));
+}
+
 type Copy = Record<Lang, { text: (hits: KnowledgeDoc[]) => string; suggestions: Suggestion[] }>;
 
 const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
@@ -421,35 +435,17 @@ const copy: Record<Exclude<Intent, "project" | "unknown">, Copy> = {
     fr: {
       text: () =>
         `Voici ${projects.length} projets sélectionnés :\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.descriptionFr || p.description}`).join("\n")}\n\nDis-moi le nom d'un projet et je te donne les détails.`,
-      suggestions: [
-        { label: "Digital Banking Platform", prompt: "Parle-moi de la Digital Banking Platform" },
-        { label: "SkinBeauty", prompt: "Parle-moi de SkinBeauty" },
-        { label: "SmartSite AI", prompt: "Parle-moi de SmartSite AI" },
-        { label: "TechHub", prompt: "Parle-moi de TechHub" },
-        { label: "SolarX", prompt: "Parle-moi de SolarX" },
-      ],
+      suggestions: projectSuggestions("fr"),
     },
     en: {
       text: () =>
         `Here are ${projects.length} selected projects:\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.description}`).join("\n")}\n\nTell me a project name and I'll give you the details.`,
-      suggestions: [
-        { label: "Digital Banking Platform", prompt: "Tell me about the Digital Banking Platform" },
-        { label: "SkinBeauty", prompt: "Tell me about SkinBeauty" },
-        { label: "SmartSite AI", prompt: "Tell me about SmartSite AI" },
-        { label: "TechHub", prompt: "Tell me about TechHub" },
-        { label: "SolarX", prompt: "Tell me about SolarX" },
-      ],
+      suggestions: projectSuggestions("en"),
     },
     ar: {
       text: () =>
         `إليك ${projects.length} مشاريع مختارة:\n\n${projects.map((p) => `• **${p.title}** (${p.year}) — ${p.descriptionAr || p.description}`).join("\n")}\n\nقل لي اسم مشروع وسأعطيك التفاصيل.`,
-      suggestions: [
-        { label: "المنصة المصرفية", prompt: "حدثني عن المنصة المصرفية الرقمية" },
-        { label: "SkinBeauty", prompt: "حدثني عن SkinBeauty" },
-        { label: "SmartSite AI", prompt: "حدثني عن SmartSite AI" },
-        { label: "TechHub", prompt: "حدثني عن TechHub" },
-        { label: "SolarX", prompt: "حدثني عن SolarX" },
-      ],
+      suggestions: projectSuggestions("ar"),
     },
   },
   skills: {

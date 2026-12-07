@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { projects } from "@/data/portfolio";
 import { answer } from "./engine";
 import { REFUSAL } from "./safety";
 import type { Lang } from "./knowledge";
@@ -127,6 +128,36 @@ describe("assistant answers the seven projects", () => {
       }
     }
   });
+});
+
+/** How a visitor asks for the full project list, per language. */
+const PROJECTS_LIST_QUESTION: Record<Lang, string> = {
+  fr: "Parle-moi de ses projets",
+  en: "Tell me about her projects",
+  ar: "حدثني عن مشاريعها",
+};
+
+describe("chat offers every project as a suggestion", () => {
+  for (const lang of LANGS) {
+    it(`lists one chip per project in ${lang}`, () => {
+      const result = answer(PROJECTS_LIST_QUESTION[lang], lang);
+      expect(result.intent).toBe("projects");
+      const labels = result.suggestions.map((suggestion) => suggestion.label);
+      for (const project of projects) expect(labels).toContain(project.title);
+      expect(labels).toHaveLength(projects.length);
+    });
+
+    it(`answers each project chip in ${lang}`, () => {
+      const { suggestions } = answer(PROJECTS_LIST_QUESTION[lang], lang);
+      expect(suggestions.length).toBeGreaterThan(0);
+      for (const suggestion of suggestions) {
+        const chip = answer(suggestion.prompt, lang);
+        expect(chip.intent, `"${suggestion.prompt}" should target a project`).toBe("project");
+        expect(chip.sources[0]).toBe(`Projects / ${suggestion.label}`);
+        expect(chip.text.length).toBeGreaterThan(40);
+      }
+    });
+  }
 });
 
 describe("assistant answers profile questions", () => {
