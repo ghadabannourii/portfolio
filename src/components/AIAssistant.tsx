@@ -1,6 +1,9 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
+  Check,
+  ChevronDown,
+  Languages,
   Mic,
   MicOff,
   RotateCcw,
@@ -85,6 +88,7 @@ const ui = {
     thinking: "Nova analyse…",
     online: "en ligne",
     settings: "Réglages",
+    language: "Langue",
     engine: "Moteur de réponse",
     local: "RAG local",
     ollama: "Ollama",
@@ -117,6 +121,7 @@ const ui = {
     thinking: "Nova is thinking…",
     online: "online",
     settings: "Settings",
+    language: "Language",
     engine: "Answer engine",
     local: "Local RAG",
     ollama: "Ollama",
@@ -149,6 +154,7 @@ const ui = {
     thinking: "نوفا تفكر…",
     online: "متصل",
     settings: "الإعدادات",
+    language: "اللغة",
     engine: "محرك الإجابة",
     local: "بحث محلي",
     ollama: "أولاما",
@@ -169,6 +175,11 @@ const ui = {
 } as const;
 
 const languageName: Record<Lang, string> = { fr: "FR", en: "EN", ar: "AR" };
+const languageLabel: Record<Lang, string> = {
+  fr: "Français",
+  en: "English",
+  ar: "العربية",
+};
 let messageId = 0;
 const nextId = () => ++messageId;
 
@@ -272,6 +283,7 @@ export function AIAssistant({
   const [model, setModel] = useState("");
   const [ollamaState, setOllamaState] = useState<"idle" | "scanning" | "ready" | "offline">("idle");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const [voiceRate, setVoiceRate] = useState(1.04);
   const [speakingId, setSpeakingId] = useState<number | null>(null);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -279,6 +291,7 @@ export function AIAssistant({
   const [onlineArabic, setOnlineArabic] = useState(true);
   const [voiceError, setVoiceError] = useState(false);
   const recognitionRef = useRef<Recognition | null>(null);
+  const langRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const requestRef = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -300,6 +313,20 @@ export function AIAssistant({
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     };
   }, []);
+
+  // Close the language menu when clicking outside or collapsing the panel.
+  useEffect(() => {
+    if (!langOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (!langRef.current?.contains(event.target as Node)) setLangOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [langOpen]);
+
+  useEffect(() => {
+    setLangOpen(false);
+  }, [open]);
 
   // Voices are loaded asynchronously by the browser; Aya-style natural voices
   // are only usable once the voiceschanged event has fired.
@@ -741,18 +768,76 @@ export function AIAssistant({
                 </button>
 
                 {/* Language selector */}
-                <select
-                  value={lang}
-                  onChange={(e) => setLang(e.target.value as Lang)}
-                  aria-label="Language"
-                  className="cursor-pointer rounded-lg border border-border/60 bg-background/50 px-2 py-1 text-[10px] font-bold text-foreground outline-none transition-colors focus:border-primary hover:border-primary/60"
-                >
-                  {(Object.keys(languageName) as Lang[]).map((code) => (
-                    <option key={code} value={code}>
-                      {languageName[code]}
-                    </option>
-                  ))}
-                </select>
+                <div ref={langRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setLangOpen((value) => !value)}
+                    aria-label={t.language}
+                    aria-expanded={langOpen}
+                    aria-haspopup="listbox"
+                    title={t.language}
+                    className={`flex h-8 cursor-pointer items-center gap-1 rounded-lg border px-2 text-[10px] font-bold outline-none transition-colors ${
+                      langOpen
+                        ? "border-primary/70 bg-primary/15 text-primary-bright"
+                        : "border-border/60 bg-background/50 text-foreground hover:border-primary/60 hover:text-primary-bright"
+                    }`}
+                  >
+                    <Languages className="size-3.5" />
+                    {languageName[lang]}
+                    <ChevronDown
+                      className={`size-3 transition-transform duration-200 ${langOpen ? "rotate-180" : ""}`}
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {langOpen && (
+                      <motion.div
+                        role="listbox"
+                        aria-label={t.language}
+                        initial={{ opacity: 0, y: -6, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                        transition={{ duration: 0.16, ease: "easeOut" }}
+                        className="absolute end-0 top-full z-50 mt-1.5 w-40 origin-top-end rounded-xl border border-primary/30 bg-[oklch(0.13_0.04_317/97%)] p-1 shadow-neon backdrop-blur-xl"
+                      >
+                        {(Object.keys(languageName) as Lang[]).map((code) => {
+                          const active = code === lang;
+                          return (
+                            <button
+                              key={code}
+                              type="button"
+                              role="option"
+                              aria-selected={active}
+                              onClick={() => {
+                                setLang(code);
+                                setLangOpen(false);
+                              }}
+                              className={`flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-start text-[11px] font-semibold transition-colors ${
+                                active
+                                  ? "bg-primary/20 text-primary-bright"
+                                  : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                              }`}
+                            >
+                              <span
+                                className={`grid size-5 shrink-0 place-items-center rounded-md border text-[9px] font-bold tracking-wide ${
+                                  active
+                                    ? "border-primary/50 bg-primary/15 text-primary-bright"
+                                    : "border-border/60 bg-background/50 text-muted-foreground"
+                                }`}
+                              >
+                                {languageName[code]}
+                              </span>
+                              <span className="flex-1 truncate">{languageLabel[code]}</span>
+                              {active && (
+                                <Check className="size-3.5 shrink-0 text-primary-bright" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
 
                 <button
                   onClick={() => {
