@@ -466,8 +466,9 @@ export function AIAssistant({
     }
 
     const voice = pickVoice(voices, language);
-    // Technical terms stay in English: hand them to an English voice.
-    const latinVoice = language === "en" ? voice : pickVoice(voices, "en");
+    // French is read entirely by the French voice, technical terms included.
+    // Only Arabic hands Latin technical terms to an English voice.
+    const latinVoice = language === "ar" ? pickVoice(voices, "en") : undefined;
     const utterances = createUtterances(text, language, voiceRate, voice, latinVoice);
     if (utterances.length === 0) return;
     if (id !== undefined) setSpeakingId(id);

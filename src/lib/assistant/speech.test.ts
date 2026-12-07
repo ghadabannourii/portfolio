@@ -112,7 +112,7 @@ describe("createUtterances", () => {
     expect(utterances[0]?.volume).toBe(1);
   });
 
-  it("hands technical terms to the English voice, the rest to the local voice", () => {
+  it("reads French end to end with the French voice, technical words included", () => {
     class UtteranceStub {
       text: string;
       lang = "";
@@ -136,16 +136,14 @@ describe("createUtterances", () => {
       english,
     );
 
-    const tech = utterances.filter((item) => item.voice === english);
-    const local = utterances.filter((item) => item.voice === french);
-    expect(tech.length).toBeGreaterThan(0);
-    expect(local.length).toBeGreaterThan(0);
-    expect(tech.every((item) => item.lang === "en-US")).toBe(true);
-    expect(local.every((item) => item.lang === "fr-FR")).toBe(true);
-    expect(utterances.map((item) => item.text).join("")).toContain("React");
+    expect(utterances).toHaveLength(1);
+    expect(utterances[0]?.voice).toBe(french);
+    expect(utterances[0]?.lang).toBe("fr-FR");
+    expect(utterances[0]?.text).toContain("React");
+    expect(utterances.every((item) => item.voice === french)).toBe(true);
   });
 
-  it("keeps a single voice when no English voice is available", () => {
+  it("keeps a French sentence on the French voice even with no English voice", () => {
     class UtteranceStub {
       text: string;
       lang = "";
@@ -167,15 +165,9 @@ describe("createUtterances", () => {
 });
 
 describe("splitByVoice", () => {
-  it("marks technical terms as English in a French sentence", () => {
+  it("returns one single French run, technical words pronounced in French", () => {
     const segments = splitByVoice("Elle utilise React et Docker.", "fr");
-    expect(segments.map((segment) => segment.latin)).toEqual([false, true, false, true]);
-    expect(segments.map((segment) => segment.text.trim())).toEqual([
-      "Elle utilise",
-      "React",
-      "et",
-      "Docker.",
-    ]);
+    expect(segments).toEqual([{ text: "Elle utilise React et Docker.", latin: false }]);
   });
 
   it("keeps ordinary French words on the French voice", () => {
