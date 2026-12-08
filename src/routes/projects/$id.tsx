@@ -416,14 +416,14 @@ function ProjectCaseStudy() {
               evidence 01/01
             </span>
           </div>
-          <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-background via-muted/20 to-background rounded-lg border border-border/50">
+          <div className="relative aspect-[16/9] overflow-hidden bg-muted/30">
             <img
               src={project.image}
               alt={`Aperçu du projet ${project.title}`}
               loading="lazy"
               width="1024"
               height="640"
-              className="size-full object-contain transition-transform duration-700 hover:scale-[1.03]"
+              className="size-full object-cover transition-transform duration-700 hover:scale-[1.03]"
             />
             <div
               aria-hidden

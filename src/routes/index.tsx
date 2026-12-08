@@ -2177,14 +2177,14 @@ function ProjectCard({
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-purple/5 opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none" />
 
       {/* Image with overlay */}
-      <div className="relative z-10 aspect-[16/9] overflow-hidden bg-gradient-to-br from-background via-muted/20 to-background">
+      <div className="relative z-10 aspect-[16/9] overflow-hidden">
         <img
           src={project.image}
           alt={`Aperçu du projet ${project.title}`}
           loading="lazy"
           width="1024"
           height="640"
-          className="h-full w-full object-contain transition-all duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-all duration-500 group-hover:scale-110 group-hover:brightness-90"
         />
 
         {/* Browser chrome — evidence preview frame */}
