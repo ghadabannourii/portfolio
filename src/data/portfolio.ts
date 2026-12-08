@@ -677,7 +677,7 @@ export const projects: Project[] = [
     id: "techhub",
     title: "TechHub",
     category: "AI/ML",
-    year: "2026",
+    year: "2025",
     description: "E-learning platform with courses, quizzes, certificates and a RAG assistant.",
     descriptionFr:
       "Plateforme d'apprentissage en ligne avec cours, quiz, certificats et un assistant RAG.",
@@ -981,7 +981,7 @@ export const projects: Project[] = [
     id: "solarx",
     title: "SolarX",
     category: "AI/ML",
-    year: "2025",
+    year: "2026",
     description: "Semantic smart grid platform with an OWL 2 ontology and NLP-to-SPARQL queries.",
     descriptionFr:
       "Plateforme énergétique sémantique avec une ontologie OWL 2 et des requêtes de langage naturel vers SPARQL.",
@@ -1135,7 +1135,7 @@ export const projects: Project[] = [
     id: "hackflow",
     title: "HackFlow",
     category: "Web Apps",
-    year: "2025",
+    year: "2026",
     description: "Multi-role hackathon platform with secure bookings and ML recommendations.",
     descriptionFr:
       "Plateforme multi-rôles de hackathons avec réservations sécurisées et recommandations par apprentissage automatique.",

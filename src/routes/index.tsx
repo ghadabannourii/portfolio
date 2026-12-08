@@ -836,9 +836,11 @@ function Portfolio() {
           >
             I build intelligent, scalable web applications — from Spring Boot microservices and
             Keycloak security to RAG assistants and computer vision. Latest internship: full-stack
-            &amp; AI at{" "}
-            <strong className="font-semibold text-foreground">Excellia Solutions</strong> — now
-            seeking a 2027 final-year internship (PFE).
+            &amp; AI at Excellia Solutions — now seeking a{" "}
+            <strong className="font-semibold text-foreground">
+              2027 final-year internship (PFE)
+            </strong>
+            .
           </motion.p>
 
           {/* Focus tags — horizontal, spaced */}
