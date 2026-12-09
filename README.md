@@ -106,7 +106,7 @@ Développement full-stack, génie logiciel et intelligence artificielle.
   `engine.ts` (RAG local TF-IDF), `ollama.ts` (LLM local optionnel), `speech.ts`
   (synthèse/reconnaissance vocale). Sans clé API, tout fonctionne hors ligne.
 - **Contact** : [`src/functions/contact.ts`](src/functions/contact.ts) — server function
-  validée par Zod, envoi via Brevo, repli `mailto:` si la clé est absente.
+  validée par Zod, envoi via Brevo.
 - **Musique** : [`src/components/MusicPlayer.tsx`](src/components/MusicPlayer.tsx), monté
   dans la route racine pour rester actif pendant la navigation.
 
@@ -168,8 +168,7 @@ CONTACT_FROM_EMAIL=ghadabannouri.221@gmail.com
 CONTACT_FROM_NAME=Portfolio — Ghada Bannouri
 ```
 
-`.env` est ignoré par git. Sans `BREVO_API_KEY`, le formulaire bascule automatiquement
-sur `mailto:` avec les deux adresses préremplies.
+`.env` est ignoré par git.
 
 ---
 
