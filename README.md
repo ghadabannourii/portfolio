@@ -2,288 +2,187 @@
   <img src="src/assets/ghada-banner.webp" alt="Ghada Bannouri — Software Engineering Student" width="100%" />
 </p>
 
-<h1 align="center">Ghada Bannouri — Portfolio</h1>
+<h1 align="center">Ghada Bannouri · Portfolio</h1>
 
 <p align="center">
-  Portfolio <strong>one-page</strong> en dark mode violet/magenta néon — glassmorphism,
-  animations au scroll et assistant IA local.<br />
-  7 projets détaillés · <strong>Nova</strong> (RAG local + Ollama optionnel) · 3 langues (FR / EN / AR)
+  <strong>Élève ingénieure en génie logiciel — ESPRIT</strong><br />
+  Développement web · Microservices · IA & Machine Learning · LLM & RAG<br />
+  À la recherche d'un <strong>stage de fin d'études (PFE) 2027</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ghadabannourii/portfolio/actions/workflows/ci.yml"><img src="https://github.com/ghadabannourii/portfolio/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/tests-62%20passing-brightgreen" alt="62 tests passing" />
-  <img src="https://img.shields.io/badge/Node-24+-blue" alt="Node 24+" />
+  <a href="https://portfolio-ghada-bannouri.vercel.app">
+    <img src="https://img.shields.io/badge/live-portfolio--ghada--bannouri-7c3aed?logo=vercel&logoColor=white" alt="Site en ligne" />
+  </a>
+  <a href="https://github.com/ghadabannourii/portfolio/actions/workflows/ci.yml">
+    <img src="https://github.com/ghadabannourii/portfolio/actions/workflows/ci.yml/badge.svg" alt="CI" />
+  </a>
+  <img src="https://img.shields.io/badge/tests-148%20passing-brightgreen" alt="148 tests passing" />
+  <img src="https://img.shields.io/badge/Node-24+-blue?logo=node.js&logoColor=white" alt="Node 24+" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
-  <a href="https://lovable.dev"><img src="https://img.shields.io/badge/Built%20with-Lovable-EC4899" alt="Built with Lovable" /></a>
 </p>
 
 ---
 
-## ✨ Ce que contient le site
+## 👋 Profil
 
-| Section          | Contenu                                                                                     |
-| ---------------- | ------------------------------------------------------------------------------------------- |
-| **Home**         | Hero avec typing animation, badges flottants, CTA, photo en halo pulsé                      |
-| **About**        | Présentation, timeline éducation/expérience, traits (Problem Solver, Dream Big…)            |
-| **Skills**       | Grille de badges technologiques avec filtres cliquables par catégorie                       |
-| **Experience**   | Stages (Excellia Solutions, IRONHoster, 9antra.tn…) et projets personnels                   |
-| **Projects**     | 7 cartes glassmorphism, filtres par catégorie, page détaillée `/projects/:id`               |
-| **Certificates** | 6 certifications (Hedera HCDA/HBF/HCF, AWS, Cisco, English) + statut _Available on request_ |
-| **Ask Nova**     | Assistant IA vocal multilingue (voir ci-dessous)                                            |
-| **Contact**      | Formulaire e-mail réel (backend Brevo) + liens GitHub / LinkedIn / CV                       |
+Portfolio **one-page** en dark mode (violet/magenta néon) qui présente mon parcours, mes
+projets et mes compétences. Il embarque **Nova**, un assistant IA multilingue (FR / EN / AR)
+qui répond uniquement à partir des données publiées sur le site.
 
-### Fonctionnalités transversales
-
-- 🎵 **Lecteur de musique flottant** — bouton fixe en bas à droite, iframe YouTube IFrame API
-  en boucle, égaliseur animé, halo qui respire, volume au survol.
-- 🔍 **Signal hunt** — 5 signaux cachés dans les sections, compteur dans la navbar,
-  notifications toast, mémorisation dans la session.
-- ⌘K **Palette de commandes** (`⌘K` / `Ctrl+K`) — naviguer, ouvrir Nova, télécharger le CV,
-  envoyer un e-mail.
-- 📖 **Barre de progression de lecture** et indicateur de section actif dans la navbar
-  (menu hamburger + panneau latéral sur mobile).
-- 🌍 **Multilingue FR / EN / AR** — détection de la langue de la question pour Nova,
-  traductions disponibles pour les projets, les certificats et l'interface.
-- 📬 **Formulaire de contact réel** — envoi par API HTTPS vers les deux boîtes aux lettres,
-  repli automatique sur `mailto:` sans clé API.
+|                  |                                                                  |
+| ---------------- | ---------------------------------------------------------------- |
+| **Formation**    | Diplôme d'ingénieur en génie logiciel — **ESPRIT** (2022 → 2027) |
+| **Recherche**    | Stage de fin d'études (**PFE**) — 2027                           |
+| **Localisation** | Tunis, Tunisie                                                   |
+| **Focus**        | Web · Microservices · IA/ML · LLM & RAG                          |
+| **Langues**      | Français · Anglais · Arabe                                       |
 
 ---
 
-## 🧠 Nova — l'assistant IA
+## 🚀 Projets
 
-Nova est un assistant vocal qui connaît le profil de Ghada. **Par défaut, il fonctionne
-entièrement en local : aucune clé API, aucun appel réseau.**
+7 projets détaillés, chacun avec sa fiche (`/projects/:id`) : contexte, architecture,
+défis, décisions techniques et résultats.
 
-| Élément                   | Détail                                                                                                                     |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **Base de connaissances** | [`src/lib/assistant/knowledge.ts`](src/lib/assistant/knowledge.ts) — profil, projets, compétences, expérience, certificats |
-| **Moteur de recherche**   | [`src/lib/assistant/engine.ts`](src/lib/assistant/engine.ts) — mots-clés + TF-IDF, composition des réponses                |
-| **Langues**               | FR / EN / AR, avec détection automatique de la langue de la question                                                       |
-| **Voix**                  | Synthèse vocale du navigateur (`fr-FR`, `en-US`, `ar-SA`), découpage en phrases, vitesse réglable, rejeu par message       |
-| **Micro**                 | Reconnaissance vocale quand le navigateur la prend en charge (résultats intermédiaires inclus)                             |
+| Projet                       | Année | Catégorie  | Stack principale                                           | Points clés                                                                                                    |
+| ---------------------------- | ----- | ---------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Digital Banking Platform** | 2026  | Full Stack | Spring Boot · Kafka · Keycloak · React · FastAPI           | 15 services Spring Boot, 3 services IA, 22 conteneurs Docker ; OCR, scoring crédit XGBoost/SHAP, assistant RAG |
+| **SkinBeauty**               | 2026  | Full Stack | Spring Boot · NestJS · React · FastAPI · Keycloak · Stripe | Plateforme microservices + chatbot RAG Ollama, paiements Stripe, routines personnalisées                       |
+| **SmartSite AI**             | 2025  | Full Stack | React · TypeScript · NestJS · MongoDB                      | 25 modules, 7 rôles, 54 permissions ; JWT, 2FA OTP, RBAC granulaire                                            |
+| **TechHub**                  | 2025  | AI/ML      | Angular · NestJS · MongoDB Atlas · ChromaDB                | E-learning + assistant RAG (ChromaDB + Ollama) et analytics                                                    |
+| **AquaSecure**               | 2026  | Web Apps   | Laravel 12 · MySQL · Tailwind CSS · Groq API               | Suivi du réseau national de l'eau ; assistant IA avec RAG, tool calling et RBAC                                |
+| **SolarX**                   | 2026  | AI/ML      | Python · FastAPI · React 19 · OWL 2 · SPARQL               | Ontologie OWL 2 (Protégé), Apache Jena Fuseki, questions en langage naturel → SPARQL (spaCy)                   |
+| **HackFlow**                 | 2026  | Web Apps   | Django 5.2 · scikit-learn · REST APIs                      | Plateforme multi-rôles de hackathons, réservations sécurisées, recommandations ML, export PDF                  |
 
-### Moteur de réponse : RAG local ou Ollama
+---
 
-Le panneau **Réglages** de Nova permet de choisir le moteur :
+## 💼 Expérience
 
-- **RAG local** (par défaut) : réponses déterministes, hors ligne, sans clé API.
-- **Ollama** : si un démon Ollama tourne sur `http://localhost:11434`, Nova détecte
-  automatiquement les modèles installés et sélectionne le meilleur disponible. L'adresse
-  et le modèle sont mémorisés dans le navigateur. Le contexte envoyé au modèle vient
-  exactement du même index RAG que le mode local (`retrieveDocs`), et le prompt impose la
-  langue (FR / EN / AR) et interdit toute invention. Si Ollama ne répond pas, Nova revient
-  automatiquement au RAG local avec une notice discrète dans la conversation.
+| Période           | Entreprise                 | Rôle                               | Missions clés                                                                                                                                                 |
+| ----------------- | -------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 07/2026 → 09/2026 | **Excellia Solutions**     | Stage ingénierie — Full-Stack & IA | Plateforme bancaire microservices : 15 services Spring Boot, 3 services IA Python/FastAPI, Keycloak (OAuth 2.0/OIDC, JWT, RBAC), Kafka, React, Docker Compose |
+| 07/2025 → 09/2025 | **IRONHoster Academy**     | Stage — Full-Stack                 | Applications web Angular + Spring Boot, conception d'API REST, base de données et déploiement                                                                 |
+| 07/2024 → 09/2024 | **9antra.tn — The Bridge** | Stage — Web                        | Interfaces React.js, services backend Express.js                                                                                                              |
+| 07/2022 → 08/2022 | **Infrastructure réseau**  | Stage — Réseaux & Télécoms         | Configuration d'équipements réseau, diagnostic de pannes                                                                                                      |
 
-Modèles recommandés, par ordre de préférence : `qwen2.5:7b`, `qwen2.5:3b`, `qwen3:8b`,
-puis `llama3.3`, `llama3.2`, `mistral:latest`. Qwen est le meilleur choix pour le
-français, l'anglais et l'arabe (`ollama pull qwen2.5:3b`, ~2 Go) ; le modèle déjà
-présent (`llama3.2:latest`) fonctionne très bien en attendant.
+---
 
-La voix privilégie une voix **natural / online / google**, sinon une voix locale, puis
-décompose chaque réponse en phrases (pitch 1.12, rate 1.04) : la prononciation est plus
-naturelle et les longues réponses ne se figent plus dans Chrome. Le Markdown, les émojis
-et les tirets sont retirés avant lecture. Quand aucune voix arabe n'est installée dans le
-navigateur (cas fréquent sur Windows), Nova tente automatiquement une **voix arabe en
-ligne** — sans clé API — via [`src/lib/assistant/onlineSpeech.ts`](src/lib/assistant/onlineSpeech.ts) ;
-cette option est désactivable dans les réglages.
+## 🎓 Formation & certifications
+
+**ESPRIT** — Diplôme d'ingénieur en génie logiciel (09/2022 → 2027, attendu)
+Développement full-stack, génie logiciel et intelligence artificielle.
+
+- **Hedera** — Certified Developer Associate (HCDA), Business Foundation (HBF), Certified Foundation (HCF)
+- **AWS Academy** — Cloud Foundations
+- **Cisco** — Networking Academy
+- **Wall Street English** — Professional English Training
 
 ---
 
 ## 🛠 Stack technique
 
-| Couche      | Technologies                                                          |
-| ----------- | --------------------------------------------------------------------- |
-| Framework   | TanStack Start (file-based routing), React 19, TypeScript             |
-| Styles & UI | Tailwind CSS 4, shadcn/ui (Radix UI), `motion` (animations), Recharts |
-| Qualité     | Vitest + Testing Library, ESLint, Prettier, GitHub Actions            |
-| IA          | RAG local (mots-clés + TF-IDF), Ollama optionnel, Web Speech API      |
-| Backend     | Server functions TanStack Start, API HTTPS Brevo, Cloudflare Workers  |
-| Build       | Vite 8, Nitro, `nodejs_compat`                                        |
+| Couche       | Technologies                                                                                                     |
+| ------------ | ---------------------------------------------------------------------------------------------------------------- |
+| **Frontend** | TanStack Start (routing file-based), React 19, TypeScript, Tailwind CSS 4, shadcn/ui (Radix), `motion`, Recharts |
+| **Backend**  | Server functions TanStack Start, API HTTPS Brevo, Nitro (Vercel / Workers)                                       |
+| **IA**       | RAG local (mots-clés + TF-IDF), Ollama optionnel, Web Speech API (voix + micro)                                  |
+| **Qualité**  | Vitest + Testing Library (148 tests), ESLint, Prettier, GitHub Actions                                           |
+| **Build**    | Vite 8, Nitro, `nodejs_compat`                                                                                   |
 
 ---
 
-## 📁 Structure du projet
+## 🏗 Architecture
+
+- **Rendu** : TanStack Start (SSR) + Nitro ; en production, Vercel exécute la server
+  function du formulaire comme fonction serverless.
+- **Routage** : `src/routes/` — `index.tsx` (page unique) et `projects/$id.tsx` (fiche projet).
+  Ne jamais créer `src/pages/` ; `routeTree.gen.ts` est auto-généré.
+- **Source unique de vérité** : [`src/data/portfolio.ts`](src/data/portfolio.ts) alimente
+  **l'interface et Nova** (profil, projets, compétences, expérience, certificats).
+  Chaque techno d'un projet doit exister dans `skillGroups` (test dédié).
+- **Nova** : [`src/lib/assistant/`](src/lib/assistant/) — `knowledge.ts` (base),
+  `engine.ts` (RAG local TF-IDF), `ollama.ts` (LLM local optionnel), `speech.ts`
+  (synthèse/reconnaissance vocale). Sans clé API, tout fonctionne hors ligne.
+- **Contact** : [`src/functions/contact.ts`](src/functions/contact.ts) — server function
+  validée par Zod, envoi via Brevo, repli `mailto:` si la clé est absente.
+- **Musique** : [`src/components/MusicPlayer.tsx`](src/components/MusicPlayer.tsx), monté
+  dans la route racine pour rester actif pendant la navigation.
 
 ```
 src/
-├── routes/                 # Routage TanStack Start (fichiers = routes)
-│   ├── __root.tsx          #   layout racine (shell de l'application)
-│   ├── index.tsx           #   page unique : Hero → … → Contact
-│   └── projects/$id.tsx    #   fiche détaillée d'un projet
-├── components/             # Nova, SignalHunt, CommandPalette, RecruiterDock,
-│   │                       # VisualEffects + composants ui/ (shadcn)
-├── data/
-│   └── portfolio.ts        # ⭐ SOURCE UNIQUE DE VÉRITÉ (voir plus bas)
-├── lib/
-│   ├── assistant/          # knowledge.ts, engine.ts, ollama.ts,
-│   │                       # speech.ts, onlineSpeech.ts (+ tests)
-│   └── …                   # utils, mailto, capture d'erreurs
-├── assets/                 # images des projets, portrait, bannière, CV
-└── functions/contact.ts    # fonction serveur du formulaire (Brevo)
-
-.github/workflows/ci.yml    # CI : typecheck + lint + tests + build
-docs/lovable-prompt.md      # prompt initial (cahier des charges)
-.lovable/plan/              # plans de développement Lovable
+├── routes/                 # __root.tsx · index.tsx · projects/$id.tsx
+├── components/             # Nova, MusicPlayer, CommandPalette, RecruiterDock, ui/
+├── data/portfolio.ts       # source unique de vérité
+├── lib/assistant/          # knowledge · engine · ollama · speech
+├── functions/contact.ts    # formulaire → Brevo
+└── assets/                 # images, portrait, bannière, CV
 ```
-
-> Voir aussi [`src/routes/README.md`](src/routes/README.md) pour les conventions de routage
-> (ne jamais créer `src/pages/`, `routeTree.gen.ts` est auto-généré).
 
 ---
 
-## 🚀 Démarrage rapide
+## ⚡ Démarrage
 
-Prérequis : **Node.js 24+** et npm — [installer avec nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Prérequis : **Node.js 24+** et npm.
 
 ```sh
 git clone https://github.com/ghadabannourii/portfolio.git
 cd portfolio
-npm i
-npm run dev        # ouvrir l'URL affichée dans le terminal
+npm install
+npm run dev
 ```
 
-| Commande            | Rôle                                                      |
-| ------------------- | --------------------------------------------------------- |
-| `npm run dev`       | serveur de développement (HMR)                            |
-| `npm run build`     | build de production                                       |
-| `npm run preview`   | prévisualiser le build                                    |
-| `npm run typecheck` | vérification TypeScript (`tsc --noEmit`)                  |
-| `npm run lint`      | analyse ESLint sur `src/`                                 |
-| `npm run test`      | tests unitaires (Vitest) — `test:watch` en mode watch     |
-| `npm run format`    | formatage Prettier de tout le dépôt                       |
-| `npm run verify`    | **typecheck + lint + tests + build** (une seule commande) |
+| Commande            | Rôle                                 |
+| ------------------- | ------------------------------------ |
+| `npm run dev`       | Serveur de développement (HMR)       |
+| `npm run build`     | Build de production                  |
+| `npm run preview`   | Prévisualiser le build               |
+| `npm run typecheck` | Vérification TypeScript              |
+| `npm run lint`      | ESLint sur `src/`                    |
+| `npm run test`      | Tests unitaires (Vitest)             |
+| `npm run verify`    | **typecheck + lint + tests + build** |
 
 ---
 
 ## ✅ Qualité & CI
 
-```sh
-npm run verify      # typecheck + lint + tests + build (62 tests unitaires)
-```
-
-La CI [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute exactement cette
-commande sur **chaque pull request** et sur **chaque push vers `main` et `dev`** (Node 24,
-`npm ci`), et échoue si une seule étape échoue. Le badge en haut du fichier reflète son
-état en direct.
+`npm run verify` exécute typecheck, lint, **148 tests** (12 fichiers) et le build.
+La CI [`.github/workflows/ci.yml`](.github/workflows/ci.yml) lance exactement cette
+commande sur chaque PR et chaque push vers `main` / `dev` (Node 24, `npm ci`).
 
 ---
 
-## 🔁 Source unique de vérité
+## 📬 Formulaire de contact
 
-Toutes les informations affichées — profil, projets, compétences, expérience,
-certificats, signaux — vivent dans **[`src/data/portfolio.ts`](src/data/portfolio.ts)**.
+Le formulaire envoie le message à **ghadabannouri.221@gmail.com** et
+**ghada.bannouri@esprit.tn** via l'API HTTPS de [Brevo](https://www.brevo.com)
+(fonctionne sur Vercel et Cloudflare Workers, contrairement au SMTP classique).
 
-L'interface **et** l'assistant Nova lisent ce fichier : modifiez-le une seule fois et les
-deux se mettent à jour (y compris les traductions FR / AR, les filtres de compétences et
-les réponses de Nova).
-
-Points d'attention :
-
-- Chaque technologie d'un `stack` de projet **doit** exister dans `skillGroups`,
-  sinon le test _« defines every project technology in the skills catalogue »_ échoue.
-- Les images des projets sont posées dans `src/assets/` puis importées en haut du fichier.
-- Le fil des projets est trié dans l'ordre du tableau : `banking-platform`,
-  `skinbeauty`, `smartsite`, `techhub`, `aquasecure`, `solarx`, `hackflow`.
-
----
-
-## 📬 Formulaire de contact (backend e-mail)
-
-Le formulaire n'ouvre plus l'application mail : il envoie la demande à
-`ghadabannouri.221@gmail.com` **et** `ghada.bannouri@esprit.tn` via l'API HTTPS de
-[Brevo](https://www.brevo.com). Ce choix fonctionne sur Cloudflare Workers (le runtime de
-build de ce projet) et sur Vercel, contrairement au SMTP classique (Gmail/nodemailer) qui
-ne peut pas ouvrir de socket TCP sur Workers.
-
-### Configuration locale
-
-1. Créer un compte Brevo gratuit.
-2. Vérifier l'adresse expéditrice dans **Senders & IP** (par exemple votre Gmail).
-3. Créer une clé API dans **SMTP & API → API Keys**.
-4. Copier `.env.example` en `.env` et renseigner :
+Variables d'environnement (voir [`.env.example`](.env.example)) :
 
 ```sh
-BREVO_API_KEY=xkeysib-...
+BREVO_API_KEY=xkeysib-...          # requis pour un envoi réel
 CONTACT_TO=ghadabannouri.221@gmail.com,ghada.bannouri@esprit.tn
 CONTACT_FROM_EMAIL=ghadabannouri.221@gmail.com
 CONTACT_FROM_NAME=Portfolio — Ghada Bannouri
 ```
 
-`.env` est ignoré par git : la clé ne sera jamais committée.
-
-### Déploiement
-
-Sur Vercel ou Cloudflare, ajouter les mêmes variables dans les réglages d'environnement du
-projet (ne pas uploader `.env`). Sans `BREVO_API_KEY`, le formulaire retombe
-automatiquement sur `mailto:` avec les deux adresses préremplies au lieu d'échouer
-silencieusement.
-
-Sur Cloudflare Workers (la cible de build actuelle), déclarer la clé comme secret du
-Worker plutôt que dans le code :
-
-```sh
-npx wrangler secret put BREVO_API_KEY
-```
-
-Le build active `nodejs_compat`, donc `process.env.BREVO_API_KEY` est bien lu à
-l'exécution (les autres variables `CONTACT_*` sont optionnelles).
-
-> Le quota gratuit Brevo permet 300 e-mails par jour, largement suffisant pour un portfolio.
+`.env` est ignoré par git. Sans `BREVO_API_KEY`, le formulaire bascule automatiquement
+sur `mailto:` avec les deux adresses préremplies.
 
 ---
 
-## 🌐 Déploiement
+## 🌐 Déploiement (Vercel)
 
-### Cloudflare Workers (cible actuelle)
-
-Le build produit un bundle Nitro prêt à déployer (`.output/`) :
-
-```sh
-npm run build
-npx nitro deploy --prebuilt
-```
-
-### Vercel
-
-Aucune configuration Vercel n'est versionnée dans ce dépôt : le réglage se fait ensuite
-directement dans le dashboard Vercel, une fois la CI verte.
-
-1. Attendre que `npm run verify` passe sur `dev` / `main`.
-2. Sur [vercel.com/new](https://vercel.com/new), importer le dépôt GitHub.
-3. Laisser Vercel détecter TanStack Start / Nitro et utiliser `npm run build`.
-   Seule `BREVO_API_KEY` est nécessaire pour le formulaire de contact (facultative :
-   sans elle, le formulaire bascule sur `mailto:`).
-4. Déployer depuis la branche `dev`. Les _preview deployments_ sont activés pour chaque PR.
+1. Importer le dépôt sur [vercel.com/new](https://vercel.com/new).
+2. Preset **TanStack Start**, Root `./` — laisser Build / Output / Install par défaut.
+3. Ajouter les variables d'environnement ci-dessus (Production + Preview).
+4. Déployer : Nitro génère `.vercel/output` et publie la server function.
 
 ---
 
-## 🔗 Built with Lovable
-
-This project was built with [Lovable](https://lovable.dev).
-
-Continuez à développer dans l'[éditeur Lovable](https://lovable.dev/projects/67693a06-1ec4-47bd-91e1-23ad5cc94dec).
-
-- **Ship faster** : décrivez ce que vous voulez construire, Lovable génère le code.
-- **Stay in sync** : chaque changement fait dans Lovable est committé dans ce dépôt.
-- **Full ownership** : ce code vous appartient — poussez sur `main` et vos changements
-  remontent dans Lovable, prêts pour le prompt suivant.
-
-> ⚠️ N'écrasez jamais l'historique déjà poussé (pas de force-push ni de rebase sur les
-> commits publiés) : cela réécrirait l'historique côté Lovable.
-
----
-
-## 📄 Annexe
-
-- [`docs/lovable-prompt.md`](docs/lovable-prompt.md) — prompt initial (cahier des charges
-  complet : direction artistique, sections, animations, contenus).
-- [`.lovable/plan/`](.lovable/plan/) — plans de développement successifs.
-
----
-
-## 📇 Coordonnées
+## 📇 Contact
 
 |                        |                                                                                   |
 | ---------------------- | --------------------------------------------------------------------------------- |
@@ -292,5 +191,6 @@ Continuez à développer dans l'[éditeur Lovable](https://lovable.dev/projects/
 | 📱 Téléphone           | [+216 92 000 071](tel:+21692000071)                                               |
 | 💼 LinkedIn            | [ghada-bannouri-9082392b4](https://www.linkedin.com/in/ghada-bannouri-9082392b4/) |
 | 🐙 GitHub              | [ghadabannourii](https://github.com/ghadabannourii)                               |
+| 📄 CV                  | [`src/assets/GHADA_BANNOURI_CV.pdf`](src/assets/GHADA_BANNOURI_CV.pdf)            |
 
 <p align="center">Code · Learn · Build · Grow ♡</p>
