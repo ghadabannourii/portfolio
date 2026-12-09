@@ -2,14 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion, useReducedMotion, useScroll } from "motion/react";
 import novaChatbot from "@/assets/ai-assistant.png";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type FormEvent,
-  type MouseEvent,
-  type ReactNode,
-} from "react";
+import { useEffect, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import {
   Activity,
   ArrowRight,
@@ -40,9 +33,7 @@ import {
   Menu,
   Mic2,
   Minus,
-  Music2,
   Phone,
-  Play,
   Radio,
   Rocket,
   Send,
@@ -286,8 +277,6 @@ function Portfolio() {
   const [active, setActive] = useState("home");
   const [videoOpen, setVideoOpen] = useState(false);
   const [portraitFailed, setPortraitFailed] = useState(false);
-  const [musicPlaying, setMusicPlaying] = useState(false);
-  const [volume, setVolume] = useState(45);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [assistantPrompt, setAssistantPrompt] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -297,7 +286,6 @@ function Portfolio() {
   const [sending, setSending] = useState(false);
   const [sendStatus, setSendStatus] = useState<"idle" | "success" | "error">("idle");
   const sendContact = useServerFn(submitContact);
-  const playerRef = useRef<HTMLIFrameElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const hunt = useSignalHunt();
@@ -347,20 +335,6 @@ function Portfolio() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const playerCommand = (func: string, args: number[] = []) =>
-    playerRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: "command", func, args }),
-      "*",
-    );
-  const toggleMusic = () => {
-    if (musicPlaying) playerCommand("pauseVideo");
-    else playerCommand("playVideo");
-    setMusicPlaying((value) => !value);
-  };
-  const changeVolume = (next: number) => {
-    setVolume(next);
-    playerCommand("setVolume", [next]);
-  };
   const askNova = (prompt?: string) => {
     if (prompt) setAssistantPrompt(prompt);
     setAssistantOpen(true);
@@ -1899,52 +1873,6 @@ function Portfolio() {
         suppressed={assistantOpen || videoOpen || menuOpen || paletteOpen || mapOpen}
         onCopyEmail={copyEmail}
         onAsk={() => askNova()}
-      />
-
-      <div className="group fixed bottom-14 left-5 z-[60] flex items-center gap-2">
-        <div className="glass-panel pointer-events-none w-0 overflow-hidden rounded-full opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:w-28 group-hover:px-3 group-hover:opacity-100">
-          <input
-            aria-label="Music volume"
-            type="range"
-            min="0"
-            max="100"
-            value={volume}
-            onChange={(event) => changeVolume(Number(event.target.value))}
-            className="w-20 accent-primary"
-          />
-        </div>
-        <Button
-          variant="icon"
-          size="icon"
-          onClick={toggleMusic}
-          aria-label={musicPlaying ? "Pause background music" : "Play background music"}
-          className="animate-pulse-ring size-12"
-        >
-          {musicPlaying ? (
-            <>
-              <Music2 />
-              <span className="flex h-4 items-end gap-0.5">
-                {[0, 1, 2].map((bar) => (
-                  <i
-                    key={bar}
-                    className="animate-equalize w-0.5 bg-primary-bright"
-                    style={{ animationDelay: `${bar * 0.15}s` }}
-                  />
-                ))}
-              </span>
-            </>
-          ) : (
-            <Play className="fill-current" />
-          )}
-        </Button>
-      </div>
-      <iframe
-        ref={playerRef}
-        title="Background music"
-        aria-hidden
-        className="pointer-events-none fixed -left-[9999px] size-px opacity-0"
-        src="https://www.youtube.com/embed/xAR6N9N8e6U?enablejsapi=1&autoplay=0&loop=1&playlist=xAR6N9N8e6U&playsinline=1"
-        allow="autoplay"
       />
 
       <CommandPalette
